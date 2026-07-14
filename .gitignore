@@ -1,0 +1,24 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+api.properties
+/.kotlin
+/.vscode
+**/build
+**/.kotlin
+*.apk
+*.aab
+*.dm
+app/universalNoML/
+
+# Signing material (PQC hybrid signing, #901) — never commit
+new_release.jks
+*.lineage
+*.keystore
