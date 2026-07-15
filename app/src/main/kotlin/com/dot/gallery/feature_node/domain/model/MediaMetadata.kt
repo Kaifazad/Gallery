@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.domain.model
+﻿package com.dot.gallery.feature_node.domain.model
 
 import android.content.ContentUris
 import android.content.Context
@@ -7,11 +7,11 @@ import android.location.Geocoder
 import android.os.Bundle
 import android.provider.MediaStore
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Exposure
-import androidx.compose.material.icons.outlined.MotionPhotosOn
-import androidx.compose.material.icons.outlined.NightsStay
-import androidx.compose.material.icons.outlined.Panorama
-import androidx.compose.material.icons.outlined.PanoramaPhotosphere
+import androidx.compose.material.icons.rounded.Exposure
+import androidx.compose.material.icons.rounded.MotionPhotosOn
+import androidx.compose.material.icons.rounded.NightsStay
+import androidx.compose.material.icons.rounded.Panorama
+import androidx.compose.material.icons.rounded.PanoramaPhotosphere
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.room.ColumnInfo
 import androidx.room.Embedded
@@ -191,15 +191,15 @@ data class MediaMetadata(
 
 fun MediaMetadata.getIcon(): ImageVector? {
     return if (isNightMode) {
-        Icons.Outlined.NightsStay
+        Icons.Rounded.NightsStay
     } else if (isPanorama) {
-        Icons.Outlined.Panorama
+        Icons.Rounded.Panorama
     } else if (isPhotosphere) {
-        Icons.Outlined.PanoramaPhotosphere
+        Icons.Rounded.PanoramaPhotosphere
     } else if (isLongExposure) {
-        Icons.Outlined.Exposure
+        Icons.Rounded.Exposure
     } else if (isMotionPhoto) {
-        Icons.Outlined.MotionPhotosOn
+        Icons.Rounded.MotionPhotosOn
     } else {
         null
     }
@@ -281,7 +281,7 @@ private suspend fun mediaMetadataFromImageBundle(
 
     // BitmapFactory fallback runs in main process (needs ContentResolver)
     if (imgW == 0 || imgH == 0) {
-        // We need the URI again for the fallback — reconstruct from mediaId
+        // We need the URI again for the fallback â€” reconstruct from mediaId
         // This is a rare path so we tolerate the extra cost
         runCatching {
             val uri = ContentUris.withAppendedId(
@@ -443,3 +443,4 @@ fun FullMediaMetadata.toMediaMetadata(): MediaMetadata {
         isMotionPhoto = f?.isMotionPhoto ?: false
     )
 }
+

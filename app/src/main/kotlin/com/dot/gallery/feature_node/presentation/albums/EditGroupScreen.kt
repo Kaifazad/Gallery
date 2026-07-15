@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -28,7 +28,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -93,7 +93,7 @@ fun EditGroupScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = stringResource(R.string.edit_group) + " — " + (group?.group?.label ?: ""),
+                        text = stringResource(R.string.edit_group) + " â€” " + (group?.group?.label ?: ""),
                         style = MaterialTheme.typography.titleLarge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -213,7 +213,7 @@ private fun EditGroupAlbumItem(
         ) {
             if (album.isLocked) {
                 Icon(
-                    imageVector = Icons.Outlined.Lock,
+                    imageVector = Icons.Rounded.Lock,
                     contentDescription = stringResource(R.string.locked),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
@@ -295,3 +295,5 @@ private fun EditGroupAlbumItem(
         }
     }
 }
+
+

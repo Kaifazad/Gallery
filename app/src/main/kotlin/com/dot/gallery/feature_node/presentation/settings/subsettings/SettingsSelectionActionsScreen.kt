@@ -33,14 +33,14 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.DragHandle
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.RestartAlt
-import androidx.compose.material.icons.outlined.SelectAll
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DragHandle
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.material.icons.rounded.SelectAll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -148,7 +148,7 @@ fun SettingsSelectionActionsScreen() {
             ),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // ── Live Preview ──
+            // â”€â”€ Live Preview â”€â”€
             item(key = "preview") {
                 Box(
                     modifier = Modifier
@@ -164,7 +164,7 @@ fun SettingsSelectionActionsScreen() {
                 }
             }
 
-            // ── Description ──
+            // â”€â”€ Description â”€â”€
             item(key = "description") {
                 Text(
                     text = stringResource(R.string.selection_actions_description),
@@ -178,7 +178,7 @@ fun SettingsSelectionActionsScreen() {
                 )
             }
 
-            // ── Reset to Defaults ──
+            // â”€â”€ Reset to Defaults â”€â”€
             item(key = "reset") {
                 Row(
                     modifier = Modifier
@@ -192,7 +192,7 @@ fun SettingsSelectionActionsScreen() {
                         onClick = { config = SelectionSheetConfig() }
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.RestartAlt,
+                            imageVector = Icons.Rounded.RestartAlt,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp)
                         )
@@ -202,7 +202,7 @@ fun SettingsSelectionActionsScreen() {
                 }
             }
 
-            // ── Top Actions Header ──
+            // â”€â”€ Top Actions Header â”€â”€
             item(key = "top_header") {
                 SectionHeader(
                     title = stringResource(R.string.top_actions),
@@ -214,7 +214,7 @@ fun SettingsSelectionActionsScreen() {
                 )
             }
 
-            // ── Right-align toggle ──
+            // â”€â”€ Right-align toggle â”€â”€
             item(key = "top_right_align") {
                 SettingsItem(
                     item = SettingsEntity.SwitchPreference(
@@ -233,7 +233,7 @@ fun SettingsSelectionActionsScreen() {
                 )
             }
 
-            // ── Top Actions List ──
+            // â”€â”€ Top Actions List â”€â”€
             itemsIndexed(
                 items = sanitizedConfig.topActions,
                 key = { _, action -> "top_${action.name}" }
@@ -300,27 +300,23 @@ fun SettingsSelectionActionsScreen() {
                 )
             }
 
-            // ── Add Top Action Button ──
+            // â”€â”€ Add Top Action Button â”€â”€
             item(key = "add_top") {
                 val availableTop = remember(sanitizedConfig) {
                     SelectionAction.entries
                         .filter { it.zone == ActionZone.TOP && it !in sanitizedConfig.topActions }
                 }
-                if (availableTop.isNotEmpty()) {
-                    AddActionButton(
-                        onClick = { showAddTopSheet = true },
-                        modifier = Modifier
-                            .widthIn(max = 600.dp)
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp)
-                            .padding(top = 4.dp, bottom = 16.dp)
-                    )
-                } else {
-                    Spacer(modifier = Modifier.height(16.dp))
-                }
+                AddActionButton(
+                    onClick = { showAddTopSheet = true },
+                    modifier = Modifier
+                        .widthIn(max = 600.dp)
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .padding(top = 4.dp, bottom = 16.dp)
+                )
             }
 
-            // ── Middle Actions Header ──
+            // â”€â”€ Middle Actions Header â”€â”€
             item(key = "middle_header") {
                 SectionHeader(
                     title = stringResource(R.string.middle_actions),
@@ -332,7 +328,7 @@ fun SettingsSelectionActionsScreen() {
                 )
             }
 
-            // ── Middle Actions List ──
+            // â”€â”€ Middle Actions List â”€â”€
             itemsIndexed(
                 items = sanitizedConfig.middleActions,
                 key = { _, action -> "middle_${action.name}" }
@@ -391,27 +387,23 @@ fun SettingsSelectionActionsScreen() {
                 )
             }
 
-            // ── Add Middle Action Button ──
+            // â”€â”€ Add Middle Action Button â”€â”€
             item(key = "add_middle") {
                 val availableMiddle = remember(sanitizedConfig) {
                     SelectionAction.entries
                         .filter { it.zone == ActionZone.MIDDLE && it !in sanitizedConfig.middleActions }
                 }
-                if (availableMiddle.isNotEmpty()) {
-                    AddActionButton(
-                        onClick = { showAddMiddleSheet = true },
-                        modifier = Modifier
-                            .widthIn(max = 600.dp)
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp)
-                            .padding(top = 4.dp, bottom = 16.dp)
-                    )
-                } else {
-                    Spacer(modifier = Modifier.height(16.dp))
-                }
+                AddActionButton(
+                    onClick = { showAddMiddleSheet = true },
+                    modifier = Modifier
+                        .widthIn(max = 600.dp)
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .padding(top = 4.dp, bottom = 16.dp)
+                )
             }
 
-            // ── Bottom Actions Header ──
+            // â”€â”€ Bottom Actions Header â”€â”€
             item(key = "bottom_header") {
                 SectionHeader(
                     title = stringResource(R.string.action_bar),
@@ -423,7 +415,7 @@ fun SettingsSelectionActionsScreen() {
                 )
             }
 
-            // ── Bottom Actions List ──
+            // â”€â”€ Bottom Actions List â”€â”€
             itemsIndexed(
                 items = sanitizedConfig.bottomActions,
                 key = { _, action -> "bottom_${action.name}" }
@@ -484,27 +476,25 @@ fun SettingsSelectionActionsScreen() {
                 )
             }
 
-            // ── Add Bottom Action Button ──
+            // â”€â”€ Add Bottom Action Button â”€â”€
             item(key = "add_bottom") {
                 val availableBottom = remember(sanitizedConfig) {
                     SelectionAction.entries
                         .filter { it.zone == ActionZone.BOTTOM && it !in sanitizedConfig.bottomActions }
                 }
-                if (availableBottom.isNotEmpty()) {
-                    AddActionButton(
-                        onClick = { showAddBottomSheet = true },
-                        modifier = Modifier
-                            .widthIn(max = 600.dp)
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp)
-                            .padding(top = 4.dp, bottom = 16.dp)
-                    )
-                }
+                AddActionButton(
+                    onClick = { showAddBottomSheet = true },
+                    modifier = Modifier
+                        .widthIn(max = 600.dp)
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .padding(top = 4.dp, bottom = 16.dp)
+                )
             }
         }
     }
 
-    // ── Add Action Sheets ──
+    // â”€â”€ Add Action Sheets â”€â”€
     if (showAddTopSheet) {
         val availableTop = remember(sanitizedConfig) {
             SelectionAction.entries
@@ -560,10 +550,10 @@ private fun itemPosition(index: Int, size: Int): Position {
     }
 }
 
-// ────────────────────────────────────────────────────────────────────────────────
-// Live Preview — exact same dimensions/styling as SelectionSheet
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Live Preview â€” exact same dimensions/styling as SelectionSheet
 // Uses solid background (non-blur fallback)
-// ────────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @Composable
 internal fun SelectionSheetPreview(
@@ -583,7 +573,7 @@ internal fun SelectionSheetPreview(
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Top row: addon pills — matching SelectionAddon, scrollable with fade
+        // Top row: addon pills â€” matching SelectionAddon, scrollable with fade
         val topScrollState = rememberScrollState()
         val rightAligned = config.topActionsRightAligned
         Box(
@@ -626,7 +616,7 @@ internal fun SelectionSheetPreview(
                         ) {
                             Image(
                                 modifier = Modifier.size(24.dp),
-                                imageVector = Icons.Outlined.Close,
+                                imageVector = Icons.Rounded.Close,
                                 colorFilter = ColorFilter.tint(tintColor),
                                 contentDescription = null
                             )
@@ -703,7 +693,7 @@ internal fun SelectionSheetPreview(
                 )
             }
         }
-        // Bottom: action bar — matching SelectionBarColumn, scrollable
+        // Bottom: action bar â€” matching SelectionBarColumn, scrollable
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -794,10 +784,10 @@ private fun TopActionPreviewPill(
     }
 }
 
-// ────────────────────────────────────────────────────────────────────────────────
-// Action List Item — matches SettingsItem design: animated corner radii,
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Action List Item â€” matches SettingsItem design: animated corner radii,
 // Position-based shapes, surfaceContainer bg, swipe-to-delete, drag handle
-// ────────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -897,7 +887,7 @@ private fun ActionListItem(
                 ) {
                     // Drag handle
                     Icon(
-                        Icons.Outlined.DragHandle, null,
+                        Icons.Rounded.DragHandle, null,
                         modifier = Modifier
                             .padding(end = 12.dp)
                             .size(22.dp),
@@ -939,7 +929,7 @@ private fun ActionListItem(
                     // Locked indicator
                     if (isLocked) {
                         Icon(
-                            Icons.Outlined.Lock, stringResource(R.string.action_locked),
+                            Icons.Rounded.Lock, stringResource(R.string.action_locked),
                             modifier = Modifier.size(20.dp),
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
                         )
@@ -981,7 +971,7 @@ private fun ActionListItem(
                         contentAlignment = Alignment.CenterEnd
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Delete,
+                            imageVector = Icons.Rounded.Delete,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.error
                         )
@@ -997,9 +987,9 @@ private fun ActionListItem(
     }
 }
 
-// ────────────────────────────────────────────────────────────────────────────────
-// Add Action Button — matches SettingsItem Alone position style
-// ────────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Add Action Button â€” matches SettingsItem Alone position style
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @Composable
 private fun AddActionButton(
@@ -1016,7 +1006,7 @@ private fun AddActionButton(
         horizontalArrangement = Arrangement.Center
     ) {
         Icon(
-            Icons.Outlined.Add, null,
+            Icons.Rounded.Add, null,
             modifier = Modifier.size(22.dp),
             tint = MaterialTheme.colorScheme.primary
         )
@@ -1030,9 +1020,9 @@ private fun AddActionButton(
     }
 }
 
-// ────────────────────────────────────────────────────────────────────────────────
-// Section Header — matches SettingsEntity.Header style
-// ────────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Section Header â€” matches SettingsEntity.Header style
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @Composable
 private fun SectionHeader(title: String, modifier: Modifier = Modifier) {
@@ -1044,9 +1034,9 @@ private fun SectionHeader(title: String, modifier: Modifier = Modifier) {
     )
 }
 
-// ────────────────────────────────────────────────────────────────────────────────
-// Add Action Bottom Sheet — picker for available actions
-// ────────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Add Action Bottom Sheet â€” picker for available actions
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -1172,5 +1162,7 @@ private fun AddActionSheetItem(
         }
     }
 }
+
+
 
 

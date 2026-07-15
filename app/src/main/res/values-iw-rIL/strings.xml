@@ -50,7 +50,7 @@
     <string name="pinned_albums_title">אלבומים מוצמדים</string>
     <string name="unpin">ביטול הצמדה</string>
     <string name="pin">הצמדה</string>
-    <string name="nav_timeline">Photos</string>
+    <string name="nav_photos">Photos</string>
     <string name="location_cd">מיקום המדיה</string>
     <string name="location_map_cd">מפת מיקום</string>
     <string name="show_in_app">Show in app</string>
@@ -82,7 +82,7 @@
     <string name="settings_dark_mode_title">שימוש במצב כהה</string>
     <string name="selection_dialog_close_cd">סגירת חלון הבחירה</string>
     <string name="edit">עריכה</string>
-    <string name="trash_deletion_warning">תמונות וסרטונים שתמחקו יוסרו לאחר 30 יום.</string>
+    <string name="trash_deletion_warning">Items are permanently deleted after 30 days.</string>
     <string name="open_with">פתיחה באמצעות</string>
     <string name="select">בחירה</string>
     <string name="photos_and_videos">תמונות וסרטונים</string>
@@ -99,12 +99,12 @@
     <string name="reset">איפוס</string>
     <string name="set_wallpaper">טפט</string>
     <string name="set_wallpaper_error">לא ניתן להגדיר טפט, אין אפליקציה זמינה!</string>
-    <string name="monthly_timeline_title">ציר זמן חודשי</string>
-    <string name="monthly_timeline_summary">קיבוץ ציר הזמן לפי חודשים במקום לפי תאריך (מאתחל את האפליקציה)</string>
-    <string name="timeline_layout_type">פריסת ציר הזמן</string>
-    <string name="timeline_layout_type_summary">בחירה בין רשת אחידה לפריסת פסיפס</string>
-    <string name="timeline_layout_grid">רשת</string>
-    <string name="timeline_layout_mosaic">פסיפס</string>
+    <string name="monthly_photos_title">ציר זמן חודשי</string>
+    <string name="monthly_photos_summary">קיבוץ ציר הזמן לפי חודשים במקום לפי תאריך (מאתחל את האפליקציה)</string>
+    <string name="photos_layout_type">פריסת ציר הזמן</string>
+    <string name="photos_layout_type_summary">בחירה בין רשת אחידה לפריסת פסיפס</string>
+    <string name="photos_layout_grid">רשת</string>
+    <string name="photos_layout_mosaic">פסיפס</string>
     <string name="group_similar_media_title">קיבוץ תמונות דומות</string>
     <string name="group_similar_media_summary">קיבוץ של זוגות RAW+JPG, עריכות וצילומי רצף יחד בציר הזמן ובאלבומים</string>
     <string name="allow_gif_animation_title">הנפשת GIF ברשת</string>
@@ -156,8 +156,8 @@
     <string name="auto_contrast_description">דוגם את המסך באופן רציף כדי לזהות את בהירות התמונה ומתאים את צבעי ממשק מציג המדיה בהתאם. מעל אזורים כהים, הלחצנים והסמלים מופיעים בלבן עם רקע כהה. מעל אזורים בהירים, הם עוברים לשחור עם רקע בהיר. עובד בערכות נושא בהירות וכהות כאחד. סמלי שורת הסטטוס מסתגלים גם הם להתאמה לבהירות התמונה שמאחוריהם. מתעדכן בזמן אמת בעת זום, הזזה והחלקה בין פריטי מדיה.</string>
     <string name="old_navbar">שימוש בניווט Material</string>
     <string name="old_navbar_summary">הצגת ממשק שורת הניווט הישן (עם פסים למסכים גדולים יותר)</string>
-    <string name="hide_timeline_for_albums">הסתרת ציר הזמן באלבומים</string>
-    <string name="hide_timeline_for_album_summary">הסתרת כותרות תאריכים בעת פתיחת אלבום</string>
+    <string name="hide_photos_for_albums">הסתרת ציר הזמן באלבומים</string>
+    <string name="hide_photos_for_album_summary">הסתרת כותרות תאריכים בעת פתיחת אלבום</string>
     <string name="allow_vibrations">אפשור רטטים</string>
     <string name="allow_vibrations_summary">שליחת משוב כרטטים בעת ביצוע פעולות או מחוות מסוימות</string>
     <string name="album_name">שם האלבום</string>
@@ -195,9 +195,8 @@
     <string name="favorite">מועדף</string>
     <string name="set_default_launch_screen">הגדרת מסך פתיחה ברירת מחדל</string>
     <string name="use_last_opened_screen">שימוש במסך האחרון שנפתח</string>
-    <string name="timeline">Photos</string>
     <string name="albums">אלבומים</string>
-    <string name="launch_on_timeline">פתיחה בציר הזמן</string>
+    <string name="launch_on_photos">פתיחה בציר הזמן</string>
     <string name="launch_on_albums">פתיחה באלבומים</string>
     <string name="launch_auto">פתיחת המסך האחרון שהיה פתוח לפני סגירת האפליקציה</string>
     <string name="set_default_screen">הגדרת מסך ברירת מחדל</string>
@@ -229,7 +228,7 @@
     <string name="delete_vault">מחיקת כספת</string>
     <string name="unknown_vault">כספת לא ידועה</string>
     <string name="hide">הסתרה</string>
-    <string name="ignored_albums_text">בחר אילו אלבומים תרצה לא לראות בציר הזמן הראשי, בלשונית האלבומים או בשניהם.\n\nניתן לבחור אלבומים בודדים או ליצור תבנית עם תווים כלליים כדי להסתיר אוטומטית אלבומים שמתאימים לה.</string>
+    <string name="ignored_albums_text">Hide albums from Photos or Albums tabs.\nSelect individual albums or use a wildcard.</string>
     <string name="no_ignored_albums">אין אלבומים שהוסתרו</string>
     <string name="wildcard_summary_first">תו כללי: %1$s\nאלבומים מתאימים: %2$s</string>
     <string name="matched_albums">"אלבומים מתאימים: %1$s"</string>
@@ -240,7 +239,7 @@
     <string name="setup_location_location_title">היכן להסתיר</string>
     <string name="setup_location_location_subtitle">האלבום ותכניו יוסתרו בהתאם למיקום שייקבע</string>
     <string name="setup_location_options_albums">אלבומים</string>
-    <string name="setup_location_options_timeline">ציר זמן</string>
+    <string name="setup_location_options_photos">ציר זמן</string>
     <string name="setup_location_options_both">שניהם</string>
     <string name="setup_location_type_title">מה להסתיר</string>
     <string name="setup_location_type_subtitle">ניתן לבחור אלבום בודד, מספר אלבומים, או ליצור תבנית Regex כדי להתאים מספר אלבומים</string>
@@ -287,7 +286,7 @@
     <string name="action_continue">המשך</string>
     <string name="edit_location">עריכת מיקום</string>
     <string name="edit_albums">עריכת אלבומים</string>
-    <string name="albums_and_timeline">אלבומים וציר זמן יחד</string>
+    <string name="albums_and_photos">אלבומים וציר זמן יחד</string>
     <string name="filter_type_date">תאריך</string>
     <string name="filter_type_name">שם</string>
     <string name="sort">מיון</string>
@@ -520,7 +519,7 @@
     <string name="resolution_with_mp">%1$d × %2$d • %3$s מ״פ</string>
     <string name="ppi">PPI</string>
     <string name="ppcm">PPCM</string>
-    <string name="ppi_resolution_string">" • %.1f × %.1f %s"</string>
+    <string name="ppi_resolution_string" formatted="false">" • %.1f × %.1f %s"</string>
     <string name="at_kbps">" ב-%1$s"</string>
     <string name="video_fps">%.1f fps</string>
     <string name="collecting_metadata">אוסף מטא-נתונים…</string>
@@ -533,15 +532,15 @@
     <!-- Settings Overhaul: New Section Names & Summaries -->
     <string name="settings_appearance">מראה</string>
     <string name="settings_appearance_summary">ערכת נושא, צבעים, מצב כהה, אפקטים חזותיים</string>
-    <string name="settings_timeline_albums">ציר זמן ואלבומים</string>
-    <string name="settings_timeline_albums_summary">פריסה, קיבוץ, תבנית תאריך, התנהגות אלבומים</string>
+    <string name="settings_photos_albums">ציר זמן ואלבומים</string>
+    <string name="settings_photos_albums_summary">פריסה, קיבוץ, תבנית תאריך, התנהגות אלבומים</string>
     <string name="settings_display_header">Display</string>
     <string name="settings_media_viewer">מציג המדיה</string>
     <string name="settings_media_viewer_summary">חוויית הצפייה, עורך, ניגון וידאו</string>
     <string name="settings_navigation">ניווט</string>
     <string name="settings_navigation_summary">מסך פתיחה, שורות, התנהגות הממשק</string>
     <!-- Settings Overhaul: Extended Descriptions -->
-    <string name="monthly_timeline_description">מקבץ את כל התמונות והסרטונים שלך לפי חודשים במקום לפי תאריכים בודדים. זה נותן סקירה קומפקטית יותר בעת עיון בספריות גדולות, אך מאבד את ההפרדה היומית.\n\nשינוי הגדרה זו יפעיל מחדש את האפליקציה.</string>
+    <string name="monthly_photos_description">מקבץ את כל התמונות והסרטונים שלך לפי חודשים במקום לפי תאריכים בודדים. זה נותן סקירה קומפקטית יותר בעת עיון בספריות גדולות, אך מאבד את ההפרדה היומית.\n\nשינוי הגדרה זו יפעיל מחדש את האפליקציה.</string>
     <string name="group_similar_media_description">מקבץ אוטומטית תמונות קשורות יחד — זוגות RAW+JPG, עותקים ערוכים ורצפי צילום מהיר. כשמופעל, רק התמונה הראשית מוצגת ברשת; פריטים מקובצים מופיעים במציג המדיה.</string>
     <!-- Group similar: sub-type toggles -->
     <string name="group_raw_jpg_title">זוגות RAW+JPG</string>
@@ -553,7 +552,7 @@
     <string name="group_cloud_local_title">Cloud + local copies</string>
     <string name="group_cloud_local_summary">Groups cloud and local copies of the same file. Shows a cloud badge on the thumbnail to indicate a matched pair.</string>
     <string name="allow_gif_animation_description">כשמופעל, תמונות GIF מנגנות את האנימציה שלהן ישירות ברשתות ציר הזמן והאלבומים. כבה כדי להציג תמונות ממוזערות סטטיות במקום, מה שיכול להפחית עיכוב בתיקיות עם הרבה GIF.</string>
-    <string name="hide_timeline_for_albums_description">מסיר את כותרות מקטעי התאריכים בעת עיון בתוך אלבום, ומציג רשת רציפה ונקייה יותר של מדיה.</string>
+    <string name="hide_photos_for_albums_description">מסיר את כותרות מקטעי התאריכים בעת עיון בתוך אלבום, ומציג רשת רציפה ונקייה יותר של מדיה.</string>
     <string name="merge_albums_by_name_description">משלב אלבומים שחולקים את אותו שם ממיקומי אחסון שונים לאלבום אחד. שימושי אם יש לך מדיה הפזורה בין האחסון הפנימי לכרטיס SD.</string>
     <string name="full_brightness_view_description">מגדיר אוטומטית את בהירות המסך למקסימום בעת צפייה בתמונה או בסרטון במצב מסך מלא. הבהירות חוזרת לרמה הרגילה שלך כשאתה יוצא מהמציג.</string>
     <string name="show_date_header_description">מציג את התאריך והשעה של התמונה הנוכחית בראש מסך מציג המדיה.</string>
@@ -573,7 +572,7 @@
     <string name="follow_system_theme_description">כשמופעל, האפליקציה עוקבת אוטומטית אחר הגדרת המצב הבהיר/כהה של המכשיר שלך. כבה כדי לבחור ידנית מצב בהיר או כהה למטה.</string>
     <string name="dark_mode_description">מאלץ את האפליקציה להשתמש במצב כהה ללא קשר להגדרת המערכת שלך. זמין רק כש\"בהתאם לערכת המערכת\" כבוי.</string>
     <string name="amoled_mode_description">משתמש ברקע שחור טהור במקום אפור כהה, ומספק ניגודיות גבוהה יותר וחוסך סוללה במסכי AMOLED.</string>
-    <string name="timeline_layout_description">בחר כיצד התמונות מסודרות ברשת ציר הזמן. הרשת האחידה מציגה תמונות ממוזערות בגדלים שווים, בעוד שפריסת הפסיפס מגוונת את הגדלים למראה דינמי יותר.</string>
+    <string name="photos_layout_description">בחר כיצד התמונות מסודרות ברשת ציר הזמן. הרשת האחידה מציגה תמונות ממוזערות בגדלים שווים, בעוד שפריסת הפסיפס מגוונת את הגדלים למראה דינמי יותר.</string>
     <string name="favorite_icon_description">בחר היכן יופיע סמל הלב של המועדפים על התמונות הממוזערות ברשת, או הסתר אותו לחלוטין.</string>
     <string name="default_editor_description">בחר איזו אפליקציה נפתחת כשאתה לוחץ על לחצן העריכה. תוכל להשתמש בעורך המובנה או בכל עורך תמונות חיצוני תואם המותקן במכשירך.</string>
     <string name="launch_screen_description">בחר איזה מסך מופיע כשאתה פותח את האפליקציה. תוכל לבחור מסך ספציפי או לתת לאפליקציה לזכור את האחרון שבו השתמשת.</string>
@@ -833,7 +832,7 @@
     <string name="help_cat_basics">היסודות</string>
     <string name="help_cat_navigation">ניווט</string>
     <string name="help_cat_personalization">התאמה אישית</string>
-    <string name="help_cat_timeline_albums">הגדרות ציר זמן ואלבומים</string>
+    <string name="help_cat_photos_albums">הגדרות ציר זמן ואלבומים</string>
     <string name="help_cat_viewing">צפייה בתמונות וסרטונים</string>
     <string name="help_cat_viewer_actions">פעולות מציג המדיה</string>
     <string name="help_cat_viewer_settings">הגדרות מציג המדיה</string>
@@ -979,7 +978,7 @@
     <string name="private_folder_security_custom">סיסמה מותאמת</string>
     <string name="private_folder_unlock">פתיחת התיקייה הפרטית</string>
     <string name="private_folder_unlock_subtitle">אמת זהותך כדי לגשת לתיקייה הפרטית</string>
-    <!-- Timeline Filter -->
+    <!-- Photos Filter -->
     <string name="filter">סינון</string>
     <string name="filter_title">סינון</string>
     <string name="filter_type">סוג</string>
@@ -995,11 +994,11 @@
     <string name="show_filter_button_description">מציג סמל סינון בתוך שורת החיפוש במסך ציר הזמן. הקש עליו כדי לפתוח לוח שבו תוכל לצמצם את הגלריה שלך לפי סוג מדיה, מועדפים, שנה או אלבום.</string>
     <string name="show_searchbar_favorite_button">Favorite button</string>
     <string name="show_searchbar_favorite_button_summary">Show favorite button next to search bar</string>
-    <string name="show_searchbar_favorite_button_description">Shows a heart button next to the search bar on the timeline screen. Tap it to quickly open your favorites collection.</string>
+    <string name="show_searchbar_favorite_button_description">Shows a heart button next to the search bar on the photos screen. Tap it to quickly open your favorites collection.</string>
     <string name="trash_restore_all">שחזור הכל</string>
     <string name="trash_delete_all">מחיקת הכל</string>
     <string name="favorites_info_title">המועדפים שלך</string>
-    <string name="favorites_info_summary">לחץ לחיצה ארוכה על כל תמונה או סרטון כדי לבחור אותם, ואז הקש על סמל הלב כדי להוסיף למועדפים. פריטים שנוספים כאן הם קיצור דרך ולא יוסרו מהאלבום המקורי שלהם.</string>
+    <string name="favorites_info_summary">Tap the heart on media to save them here.</string>
     <string name="favorites_group_by_date">Group by date</string>
     <string name="favorites_group_by_date_on">Grouped by date</string>
     <string name="favorites_group_by_date_off">Showing all</string>
@@ -1007,7 +1006,7 @@
     <string name="date_headers_title">Date separators</string>
     <string name="date_headers_summary">Show or hide date separators per section</string>
     <string name="date_headers_description">Date separators organize your media into groups by date. Enable or disable them for each section of the app.</string>
-    <string name="date_headers_timeline">Timeline</string>
+    <string name="date_headers_photos">Photos</string>
     <string name="date_headers_albums">Albums</string>
     <string name="date_headers_favorites">Favorites</string>
     <string name="date_headers_vault">Vault</string>
@@ -1021,7 +1020,7 @@
     <string name="media_grouping_restart_note">Changes apply instantly across the app</string>
     <string name="group_method_monthly">Monthly</string>
     <string name="group_method_yearly">Yearly</string>
-    <string name="group_method_timeline">Timeline</string>
+    <string name="group_method_photos">Photos</string>
     <string name="group_method_albums">Albums</string>
     <string name="group_method_favorites">Favorites</string>
     <string name="group_method_vault">Vault</string>
@@ -1123,7 +1122,7 @@
     <string name="cloud_archive">Archive</string>
     <string name="cloud_archive_empty">No archived items</string>
     <string name="cloud_archive_info_title">Archive</string>
-    <string name="cloud_archive_info_summary">Archived photos and videos are hidden from your timeline but can still be found here</string>
+    <string name="cloud_archive_info_summary">Archived photos and videos are hidden from your photos but can still be found here</string>
     <string name="cloud_shared_links">Shared Links</string>
     <string name="cloud_shared_links_empty">No shared links</string>
     <string name="cloud_shared_links_delete_title">Delete shared link</string>
@@ -1334,3 +1333,5 @@
     <string name="cloud_net_external_hint">https://immich.example.com</string>
     <string name="cloud_net_remove">Remove</string>
 </resources>
+
+

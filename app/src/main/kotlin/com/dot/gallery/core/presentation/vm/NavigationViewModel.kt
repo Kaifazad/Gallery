@@ -32,7 +32,7 @@ class NavigationViewModel @Inject constructor(
         viewModelScope, SharingStarted.WhileSubscribed(), MediaState()
     )
 
-    val timelineMediaState = distributor.timelineMediaFlow.stateIn(
+    val photosMediaState = distributor.photosMediaFlow.stateIn(
         viewModelScope, Eagerly, MediaState()
     )
 

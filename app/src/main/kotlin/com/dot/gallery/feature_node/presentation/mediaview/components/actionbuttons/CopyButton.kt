@@ -1,7 +1,7 @@
-package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
+﻿package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CopyAll
+import androidx.compose.material.icons.rounded.CopyAll
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -25,7 +25,7 @@ fun <T : Media> RowScope.CopyButton(
     val scope = rememberCoroutineScope()
     MediaViewButton(
         currentMedia = media,
-        imageVector = Icons.Outlined.CopyAll,
+        imageVector = Icons.Rounded.CopyAll,
         followTheme = followTheme,
         title = stringResource(R.string.copy),
         enabled = enabled
@@ -42,3 +42,4 @@ fun <T : Media> RowScope.CopyButton(
         onFinish = { }
     )
 }
+

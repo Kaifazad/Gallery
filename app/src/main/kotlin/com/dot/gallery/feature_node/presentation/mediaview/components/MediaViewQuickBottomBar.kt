@@ -1,9 +1,9 @@
-package com.dot.gallery.feature_node.presentation.mediaview.components
+﻿package com.dot.gallery.feature_node.presentation.mediaview.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.RestoreFromTrash
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.RestoreFromTrash
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -85,7 +85,7 @@ fun <T : Media> RowScope.MediaViewQuickBottomBar(
             // Restore Component
             MediaViewButton(
                 currentMedia = currentMedia,
-                imageVector = Icons.Outlined.RestoreFromTrash,
+                imageVector = Icons.Rounded.RestoreFromTrash,
                 title = stringResource(id = R.string.trash_restore),
                 followTheme = followTheme,
                 enabled = enabled
@@ -97,7 +97,7 @@ fun <T : Media> RowScope.MediaViewQuickBottomBar(
             // Delete Component
             MediaViewButton(
                 currentMedia = currentMedia,
-                imageVector = Icons.Outlined.DeleteOutline,
+                imageVector = Icons.Rounded.Delete,
                 title = stringResource(id = R.string.trash_delete),
                 enabled = enabled
             ) {
@@ -169,3 +169,6 @@ fun <T : Media> RowScope.MediaViewQuickBottomBar(
     }
     }
 }
+
+
+

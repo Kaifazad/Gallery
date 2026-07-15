@@ -1,10 +1,10 @@
-package com.dot.gallery.feature_node.domain.model.editor
+﻿package com.dot.gallery.feature_node.domain.model.editor
 
 import androidx.annotation.Keep
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CropDin
-import androidx.compose.material.icons.outlined.GridOn
-import androidx.compose.material.icons.outlined.Texture
+import androidx.compose.material.icons.rounded.CropDin
+import androidx.compose.material.icons.rounded.GridOn
+import androidx.compose.material.icons.rounded.Texture
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -28,8 +28,10 @@ enum class EffectTool {
 
     val icon: ImageVector
         get() = when (this) {
-            Posterize -> Icons.Outlined.Texture
-            Edges -> Icons.Outlined.GridOn
-            Borders -> Icons.Outlined.CropDin
+            Posterize -> Icons.Rounded.Texture
+            Edges -> Icons.Rounded.GridOn
+            Borders -> Icons.Rounded.CropDin
         }
 }
+
+

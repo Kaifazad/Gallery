@@ -94,6 +94,7 @@ fun VaultSetup(
                     nameError = ""
                     newVault = newVault.copy(name = newName.filter { it.isLetterOrDigit() })
                 },
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
                 label = { Text(text = stringResource(R.string.vault_setup_name)) },
                 singleLine = true,
                 isError = nameError.isNotEmpty(),

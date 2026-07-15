@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -24,9 +24,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.SelectAll
-import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.SelectAll
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -242,7 +242,7 @@ fun GroupMemberSelectionBar(
     ) {
         IconButton(onClick = onClose) {
             Icon(
-                imageVector = Icons.Outlined.Close,
+                imageVector = Icons.Rounded.Close,
                 contentDescription = stringResource(R.string.selection_dialog_close_cd),
                 tint = Color.White
             )
@@ -254,7 +254,7 @@ fun GroupMemberSelectionBar(
         )
         IconButton(onClick = onSelectAll) {
             Icon(
-                imageVector = Icons.Outlined.SelectAll,
+                imageVector = Icons.Rounded.SelectAll,
                 contentDescription = stringResource(R.string.select_all),
                 tint = Color.White
             )
@@ -264,10 +264,12 @@ fun GroupMemberSelectionBar(
             enabled = selectedCount > 0
         ) {
             Icon(
-                imageVector = Icons.Outlined.Share,
+                imageVector = Icons.Rounded.Share,
                 contentDescription = stringResource(R.string.share),
                 tint = if (selectedCount > 0) Color.White else Color.White.copy(alpha = 0.38f)
             )
         }
     }
 }
+
+

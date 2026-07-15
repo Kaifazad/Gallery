@@ -33,15 +33,7 @@ fun WorkManager.updateDatabase() {
         .setRequiresStorageNotLow(true)
         .build()
 
-    val searchIndexerWork = OneTimeWorkRequestBuilder<SearchIndexerUpdaterWorker>()
-        .setConstraints(constraints)
-        .apply {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
-            }
-        }
-        .addTag("SearchIndexerUpdater")
-        .build()
+
 
     val databaseUpdaterWork = OneTimeWorkRequestBuilder<DatabaseUpdaterWorker>()
         .setConstraints(constraints)
@@ -57,7 +49,7 @@ fun WorkManager.updateDatabase() {
         .addTag("MetadataCollection")
         .build()
 
-    enqueueUniqueWork("SearchIndexerUpdater", workPolicy, searchIndexerWork)
+
     enqueueUniqueWork("DatabaseUpdaterWorker", workPolicy, databaseUpdaterWork)
     enqueueUniqueWork("MetadataCollection", workPolicy, metadataWork)
 }
@@ -85,7 +77,7 @@ class DatabaseUpdaterWorker @AssistedInject constructor(
                 printDebug("Database is not up to date. Updating to version $mediaVersion")
                 database.getMediaDao().setMediaVersion(MediaVersion(mediaVersion))
                 database.getMediaDao().updateMedia(it)
-                database.getClassifierDao().deleteDeclassifiedImages(it.fastMap { m -> m.id })
+
             }
         }
 

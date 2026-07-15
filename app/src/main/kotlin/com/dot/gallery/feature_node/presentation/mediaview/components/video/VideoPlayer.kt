@@ -273,7 +273,7 @@ fun <T : Media> VideoPlayer(
                     do {
                         // Poll on the Initial pass so the pinch claims the gesture
                         // before the HorizontalPager / overlay can start a swipe,
-                        // mirroring the timeline's prioritized pinch handling.
+                        // mirroring the photos's prioritized pinch handling.
                         val event = awaitPointerEvent(PointerEventPass.Initial)
                         val pointerCount = event.changes.count { it.pressed }
                         if (pointerCount >= 2) {

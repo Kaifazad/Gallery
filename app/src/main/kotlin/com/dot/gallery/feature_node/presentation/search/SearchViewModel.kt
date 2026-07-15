@@ -3,7 +3,7 @@ package com.dot.gallery.feature_node.presentation.search
 import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.runtime.Stable
-import com.dot.gallery.feature_node.data.data_source.CategoryWithMediaCount
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.WorkInfo
@@ -55,10 +55,7 @@ data class SearchResultsState(
 )
 
 
-data class CategoryMedia(
-    val category: CategoryWithMediaCount,
-    val thumbnailMedia: Media.UriMedia? = null
-)
+
 
 @HiltViewModel
 class SearchViewModel @Inject constructor(
@@ -89,23 +86,7 @@ class SearchViewModel @Inject constructor(
 
     private val dateFormats = mediaDistributor.dateFormatsFlow
 
-    // Top categories for the search screen carousel (matching LibraryScreen style)
-    val topCategories: StateFlow<ImmutableList<CategoryMedia>> = combine(
-        repository.getTopCategories(8),
-        mediaDistributor.timelineMediaFlow
-    ) { categories, mediaState ->
-        val mediaMap = mediaState.media.associateBy { it.id }
-        categories.map { category ->
-            CategoryMedia(
-                category = category,
-                thumbnailMedia = category.thumbnailMediaId?.let { mediaMap[it] }
-            )
-        }.toImmutableList()
-    }.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5000),
-        initialValue = persistentListOf()
-    )
+
 
     // Top locations for the search screen carousel (matching LibraryScreen style)
     val topLocations: StateFlow<ImmutableList<LocationMedia>> = mediaDistributor.locationsMediaFlow
@@ -117,7 +98,7 @@ class SearchViewModel @Inject constructor(
         )
 
     // Top MIME types carousel – grouped by mimeType, readable labels
-    val topMimeTypes: StateFlow<ImmutableList<SearchMediaItem>> = mediaDistributor.timelineMediaFlow
+    val topMimeTypes: StateFlow<ImmutableList<SearchMediaItem>> = mediaDistributor.photosMediaFlow
         .map { mediaState ->
             mediaState.media
                 .groupBy { it.mimeType }
@@ -142,7 +123,7 @@ class SearchViewModel @Inject constructor(
     // Top camera/lens models – grouped by manufacturer + model
     val topLensModels: StateFlow<ImmutableList<SearchMediaItem>> = combine(
         mediaDistributor.metadataFlow,
-        mediaDistributor.timelineMediaFlow
+        mediaDistributor.photosMediaFlow
     ) { metadataState, mediaState ->
         val mediaMap = mediaState.media.associateBy { it.id }
         metadataState.metadata
@@ -183,7 +164,7 @@ class SearchViewModel @Inject constructor(
 
     val topMediaModes: StateFlow<ImmutableList<SearchMediaItem>> = combine(
         mediaDistributor.metadataFlow,
-        mediaDistributor.timelineMediaFlow
+        mediaDistributor.photosMediaFlow
     ) { metadataState, mediaState ->
         val mediaMap = mediaState.media.associateBy { it.id }
         mediaModeSpecs.mapNotNull { spec ->
@@ -215,7 +196,7 @@ class SearchViewModel @Inject constructor(
         GroupTypeSpec(MediaGroupType.EDITS, "edits", R.string.group_type_edits),
     )
 
-    val topGroupTypes: StateFlow<ImmutableList<SearchMediaItem>> = mediaDistributor.timelineMediaFlow
+    val topGroupTypes: StateFlow<ImmutableList<SearchMediaItem>> = mediaDistributor.photosMediaFlow
         .map { mediaState ->
             val groups = mediaState.media
                 .groupBy { it.groupKey }
@@ -244,7 +225,7 @@ class SearchViewModel @Inject constructor(
         )
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    private val allMedia = mediaDistributor.timelineMediaFlow
+    private val allMedia = mediaDistributor.photosMediaFlow
         .mapLatest { state ->
             updateQueriedMedia(state)
             state

@@ -194,7 +194,7 @@ open class PickerViewModel @Inject constructor(
     }
 
     private fun IgnoredAlbum.shouldIgnore(media: Media) =
-        matchesMedia(media) && (hiddenInTimeline && albumId == -1L || hiddenInAlbums && albumId != -1L)
+        matchesMedia(media) && (hiddenInPhotos && albumId == -1L || hiddenInAlbums && albumId != -1L)
 }
 
 enum class AllowedMedia {

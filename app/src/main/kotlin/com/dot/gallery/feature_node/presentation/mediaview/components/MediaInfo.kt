@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -19,13 +19,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CalendarToday
-import androidx.compose.material.icons.outlined.Camera
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.ImageSearch
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Photo
-import androidx.compose.material.icons.outlined.VideoFile
+import androidx.compose.material.icons.rounded.CalendarToday
+import androidx.compose.material.icons.rounded.Camera
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.ImageSearch
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Photo
+import androidx.compose.material.icons.rounded.VideoFile
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -143,8 +143,8 @@ fun Media.retrieveMetadata(
 
     // 1) Label (editable)
     info += InfoRow(
-        icon = Icons.Outlined.Photo,
-        trailingIcon = Icons.Outlined.Edit,
+        icon = Icons.Rounded.Photo,
+        trailingIcon = Icons.Rounded.Edit,
         label = context.getString(R.string.label),
         onClick = onLabelClick,
         content = label
@@ -152,7 +152,7 @@ fun Media.retrieveMetadata(
 
     // 2) Full path
     info += InfoRow(
-        icon = Icons.Outlined.Info,
+        icon = Icons.Rounded.Info,
         label = context.getString(R.string.path),
         content = path.substringBeforeLast("/")
     )
@@ -171,7 +171,7 @@ fun Media.retrieveMetadata(
                 it
             }
             info += InfoRow(
-                icon = Icons.Outlined.CalendarToday,
+                icon = Icons.Rounded.CalendarToday,
                 label = context.getString(R.string.taken_on),
                 content = formattedDate
             )
@@ -214,10 +214,10 @@ fun Media.retrieveMetadata(
             },
             formatExposureTime(md.exposureTime),
             md.iso?.let { "ISO $it" }
-        ).joinToString(" • ")
+        ).joinToString(" â€¢ ")
         if (cam.isNotBlank()) {
             info += InfoRow(
-                icon = Icons.Outlined.Camera,
+                icon = Icons.Rounded.Camera,
                 label = cam,
                 content = camDetails
             )
@@ -245,10 +245,10 @@ fun Media.retrieveMetadata(
                 )
             }
             if (size > 0) {
-                content += " • ${formatSize(size)}"
+                content += " â€¢ ${formatSize(size)}"
             }
             info += InfoRow(
-                icon = Icons.Outlined.ImageSearch,
+                icon = Icons.Rounded.ImageSearch,
                 label = context.getString(R.string.dimensions),
                 content = content
             )
@@ -256,7 +256,7 @@ fun Media.retrieveMetadata(
             // If no dimensions, just show size if available
             if (size > 0) {
                 info += InfoRow(
-                    icon = Icons.Outlined.Info,
+                    icon = Icons.Rounded.Info,
                     label = context.getString(R.string.type_size),
                     content = formatSize(size)
                 )
@@ -267,16 +267,16 @@ fun Media.retrieveMetadata(
         if (isVideo) {
             md.durationMs?.takeIf { it > 0 }?.let {
                 info += InfoRow(
-                    icon = Icons.Outlined.VideoFile,
+                    icon = Icons.Rounded.VideoFile,
                     label = context.getString(R.string.duration),
                     content = it.formatMinSec()
                 )
             }
             if (md.videoWidth != null && md.videoHeight != null) {
                 info += InfoRow(
-                    icon = Icons.Outlined.VideoFile,
+                    icon = Icons.Rounded.VideoFile,
                     label = context.getString(R.string.dimensions),
-                    content = "${md.videoWidth} × ${md.videoHeight}"
+                    content = "${md.videoWidth} Ã— ${md.videoHeight}"
                 )
             }
             md.frameRate?.let {
@@ -285,7 +285,7 @@ fun Media.retrieveMetadata(
                     content += context.getString(R.string.at_kbps, it.toBitrateString())
                 }
                 info += InfoRow(
-                    icon = Icons.Outlined.Info,
+                    icon = Icons.Rounded.Info,
                     label = context.getString(R.string.frame_rate),
                     content = content
                 )
@@ -296,3 +296,4 @@ fun Media.retrieveMetadata(
 
     return info
 }
+

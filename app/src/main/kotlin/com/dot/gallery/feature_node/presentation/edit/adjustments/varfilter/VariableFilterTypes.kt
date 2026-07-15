@@ -1,28 +1,28 @@
-package com.dot.gallery.feature_node.presentation.edit.adjustments.varfilter
+﻿package com.dot.gallery.feature_node.presentation.edit.adjustments.varfilter
 
 import androidx.annotation.Keep
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Brightness4
-import androidx.compose.material.icons.outlined.Brightness5
-import androidx.compose.material.icons.outlined.Circle
-import androidx.compose.material.icons.outlined.Contrast
-import androidx.compose.material.icons.outlined.CropDin
-import androidx.compose.material.icons.outlined.Details
-import androidx.compose.material.icons.outlined.FilterDrama
-import androidx.compose.material.icons.outlined.FilterBAndW
-import androidx.compose.material.icons.outlined.GridOn
-import androidx.compose.material.icons.outlined.Gradient
-import androidx.compose.material.icons.outlined.InvertColors
-import androidx.compose.material.icons.outlined.Layers
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.RadioButtonUnchecked
-import androidx.compose.material.icons.outlined.Rotate90DegreesCcw
-import androidx.compose.material.icons.outlined.Texture
-import androidx.compose.material.icons.outlined.Thermostat
-import androidx.compose.material.icons.outlined.Tonality
-import androidx.compose.material.icons.outlined.Vignette
-import androidx.compose.material.icons.outlined.WaterDrop
-import androidx.compose.material.icons.outlined.Waves
+import androidx.compose.material.icons.rounded.Brightness4
+import androidx.compose.material.icons.rounded.Brightness5
+import androidx.compose.material.icons.rounded.Circle
+import androidx.compose.material.icons.rounded.Contrast
+import androidx.compose.material.icons.rounded.CropDin
+import androidx.compose.material.icons.rounded.Details
+import androidx.compose.material.icons.rounded.FilterDrama
+import androidx.compose.material.icons.rounded.FilterBAndW
+import androidx.compose.material.icons.rounded.GridOn
+import androidx.compose.material.icons.rounded.Gradient
+import androidx.compose.material.icons.rounded.InvertColors
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
+import androidx.compose.material.icons.rounded.Rotate90DegreesCcw
+import androidx.compose.material.icons.rounded.Texture
+import androidx.compose.material.icons.rounded.Thermostat
+import androidx.compose.material.icons.rounded.Tonality
+import androidx.compose.material.icons.rounded.Vignette
+import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.Waves
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.dot.gallery.feature_node.domain.model.editor.VariableFilter
 import kotlinx.serialization.Serializable
@@ -95,27 +95,29 @@ enum class VariableFilterTypes {
 
     val icon: ImageVector get() =
         when (this) {
-            Brightness -> Icons.Outlined.Brightness5
-            Contrast -> Icons.Outlined.Contrast
-            Saturation -> Icons.Outlined.WaterDrop
-            Rotate -> Icons.Outlined.Rotate90DegreesCcw
-            Tone -> Icons.Outlined.Tonality
-            BlackPoint -> Icons.Outlined.RadioButtonUnchecked
-            WhitePoint -> Icons.Outlined.Circle
-            Highlights -> Icons.Outlined.Layers
-            Shadows -> Icons.Outlined.FilterDrama
-            Vignette -> Icons.Outlined.Vignette
-            Warmth -> Icons.Outlined.Thermostat
-            Tint -> Icons.Outlined.Palette
-            SkinTone -> Icons.Outlined.InvertColors
-            BlueTone -> Icons.Outlined.Waves
-            Hue -> Icons.Outlined.Gradient
-            BlackWhite -> Icons.Outlined.FilterBAndW
-            Posterize -> Icons.Outlined.Texture
-            Edges -> Icons.Outlined.GridOn
-            Borders -> Icons.Outlined.CropDin
-            Pop -> Icons.Outlined.Contrast
-            Sharpen -> Icons.Outlined.Details
-            Denoise -> Icons.Outlined.Brightness4
+            Brightness -> Icons.Rounded.Brightness5
+            Contrast -> Icons.Rounded.Contrast
+            Saturation -> Icons.Rounded.WaterDrop
+            Rotate -> Icons.Rounded.Rotate90DegreesCcw
+            Tone -> Icons.Rounded.Tonality
+            BlackPoint -> Icons.Rounded.RadioButtonUnchecked
+            WhitePoint -> Icons.Rounded.Circle
+            Highlights -> Icons.Rounded.Layers
+            Shadows -> Icons.Rounded.FilterDrama
+            Vignette -> Icons.Rounded.Vignette
+            Warmth -> Icons.Rounded.Thermostat
+            Tint -> Icons.Rounded.Palette
+            SkinTone -> Icons.Rounded.InvertColors
+            BlueTone -> Icons.Rounded.Waves
+            Hue -> Icons.Rounded.Gradient
+            BlackWhite -> Icons.Rounded.FilterBAndW
+            Posterize -> Icons.Rounded.Texture
+            Edges -> Icons.Rounded.GridOn
+            Borders -> Icons.Rounded.CropDin
+            Pop -> Icons.Rounded.Contrast
+            Sharpen -> Icons.Rounded.Details
+            Denoise -> Icons.Rounded.Brightness4
         }
 }
+
+

@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -15,8 +15,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
@@ -68,7 +68,7 @@ fun FavoriteScreen(
                               _: ActivityResultLauncher<IntentSenderRequest> ->
             IconButton(onClick = { groupByDate = !groupByDate }) {
                 Icon(
-                    imageVector = Icons.Outlined.CalendarMonth,
+                    imageVector = Icons.Rounded.CalendarMonth,
                     contentDescription = stringResource(R.string.favorites_group_by_date),
                     tint = if (groupByDate) {
                         androidx.compose.material3.MaterialTheme.colorScheme.primary
@@ -85,7 +85,7 @@ fun FavoriteScreen(
                     .fillMaxWidth()
                     .padding(top = 16.dp),
                 item = SettingsEntity.Preference(
-                    icon = Icons.Outlined.FavoriteBorder,
+                    icon = Icons.Rounded.Favorite,
                     title = stringResource(R.string.favorites_info_title),
                     summary = stringResource(R.string.favorites_info_summary),
                     screenPosition = Position.Alone,
@@ -100,3 +100,6 @@ fun FavoriteScreen(
         }
     }
 }
+
+
+

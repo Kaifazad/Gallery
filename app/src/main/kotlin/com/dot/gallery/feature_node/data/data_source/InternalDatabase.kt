@@ -12,6 +12,8 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import androidx.room.migration.AutoMigrationSpec
 import androidx.room.DeleteTable
+import androidx.room.RenameTable
+import androidx.room.RenameColumn
 
 import com.dot.gallery.feature_node.domain.model.AlbumGroup
 import com.dot.gallery.feature_node.domain.model.AlbumGroupMember
@@ -35,7 +37,7 @@ import com.dot.gallery.feature_node.domain.model.MergedSubfolderAlbum
 import com.dot.gallery.feature_node.domain.model.MediaVersion
 import com.dot.gallery.feature_node.domain.model.PinnedAlbum
 import com.dot.gallery.feature_node.domain.model.ScannedMedia
-import com.dot.gallery.feature_node.domain.model.TimelineSettings
+import com.dot.gallery.feature_node.domain.model.PhotosSettings
 import com.dot.gallery.feature_node.domain.model.Vault
 import com.dot.gallery.feature_node.domain.util.Converters
 
@@ -45,7 +47,7 @@ import com.dot.gallery.feature_node.domain.util.Converters
         IgnoredAlbum::class,
         Media.UriMedia::class,
         MediaVersion::class,
-        TimelineSettings::class,
+        PhotosSettings::class,
         Media.ClassifiedMedia::class,
         Media.EncryptedMedia2::class,
         Vault::class,
@@ -69,7 +71,7 @@ import com.dot.gallery.feature_node.domain.util.Converters
         AlbumSection::class,
         AlbumSectionMember::class
     ],
-    version = 34,
+    version = 35,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),

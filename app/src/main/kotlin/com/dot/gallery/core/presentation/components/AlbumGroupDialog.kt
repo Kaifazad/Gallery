@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -12,8 +12,8 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Collections
-import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.rounded.Collections
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -68,7 +68,7 @@ fun AlbumGroupSheet(
                 val groupOptions = remember(existingGroups) {
                     existingGroups.map { group ->
                         OptionItem(
-                            icon = Icons.Outlined.Collections,
+                            icon = Icons.Rounded.Collections,
                             text = group.group.label,
                             summary = "${group.albums.size} albums",
                             onClick = {
@@ -162,7 +162,7 @@ fun DeleteGroupSheet(
         containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
         content = {
             OptionButton(
-                icon = Icons.Outlined.Delete,
+                icon = Icons.Rounded.Delete,
                 containerColor = MaterialTheme.colorScheme.errorContainer,
                 contentColor = MaterialTheme.colorScheme.onErrorContainer,
                 textContainer = {
@@ -179,3 +179,5 @@ fun DeleteGroupSheet(
         }
     )
 }
+
+

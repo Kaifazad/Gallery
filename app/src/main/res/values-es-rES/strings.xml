@@ -50,7 +50,7 @@
     <string name="pinned_albums_title">Álbumes fijados</string>
     <string name="unpin">No fijar</string>
     <string name="pin">Fijar</string>
-    <string name="nav_timeline">Photos</string>
+    <string name="nav_photos">Photos</string>
     <string name="location_cd">Ubicación de archivos</string>
     <string name="location_map_cd">Mapa de ubicaciones</string>
     <string name="show_in_app">Show in app</string>
@@ -82,7 +82,7 @@
     <string name="settings_dark_mode_title">Usar Modo Oscuro</string>
     <string name="selection_dialog_close_cd">Cerrar diálogo de selección</string>
     <string name="edit">Editar</string>
-    <string name="trash_deletion_warning">Fotos y vídeos que elimines serán removidos después de 30 días.</string>
+    <string name="trash_deletion_warning">Items are permanently deleted after 30 days.</string>
     <string name="open_with">Abrir con</string>
     <string name="select">Seleccionar</string>
     <string name="photos_and_videos">Fotos y Videos</string>
@@ -99,12 +99,12 @@
     <string name="reset">Restablecer</string>
     <string name="set_wallpaper">Fondo de pantalla</string>
     <string name="set_wallpaper_error">No es posible el fondo de pantalla, ¡no hay aplicación disponible!</string>
-    <string name="monthly_timeline_title">Cronología mensual</string>
-    <string name="monthly_timeline_summary">Agrupa la cronología por mes en lugar de por fecha (Reinicie la aplicación)</string>
-    <string name="timeline_layout_type">Diseño de la línea de tiempo</string>
-    <string name="timeline_layout_type_summary">Elija entre una cuadrícula uniforme o un diseño en mosaico</string>
-    <string name="timeline_layout_grid">Cuadrícula</string>
-    <string name="timeline_layout_mosaic">Mosaico</string>
+    <string name="monthly_photos_title">Cronología mensual</string>
+    <string name="monthly_photos_summary">Agrupa la cronología por mes en lugar de por fecha (Reinicie la aplicación)</string>
+    <string name="photos_layout_type">Diseño de la línea de tiempo</string>
+    <string name="photos_layout_type_summary">Elija entre una cuadrícula uniforme o un diseño en mosaico</string>
+    <string name="photos_layout_grid">Cuadrícula</string>
+    <string name="photos_layout_mosaic">Mosaico</string>
     <string name="group_similar_media_title">Agrupar fotos similares</string>
     <string name="group_similar_media_summary">Agrupar pares RAW+JPG, ediciones y ráfagas de fotos en la línea de tiempo y los álbumes</string>
     <string name="allow_gif_animation_title">Animar GIFs en la cuadrícula</string>
@@ -156,8 +156,8 @@
     <string name="auto_contrast_description">Muestrea continuamente la pantalla para detectar el brillo de la imagen y ajusta los colores de la interfaz de usuario del visor multimedia en consecuencia. En las zonas oscuras, los botones e iconos aparecen en blanco con un fondo oscuro. En las zonas claras, cambian a negro con un fondo claro. Funciona tanto en temas claros como oscuros. Los iconos de la barra de estado también se adaptan al brillo de la imagen que tienen detrás. Se actualiza en tiempo real a medida que haces zoom, desplazas y pasas de un medio a otro.</string>
     <string name="old_navbar">Usar Material Navigation</string>
     <string name="old_navbar_summary">Mostrar la antigua barra de navegación (con raíles para pantallas más grandes)</string>
-    <string name="hide_timeline_for_albums">Ocultar la cronología de los álbumes</string>
-    <string name="hide_timeline_for_album_summary">Oculta los encabezados de fecha al abrir un álbum</string>
+    <string name="hide_photos_for_albums">Ocultar la cronología de los álbumes</string>
+    <string name="hide_photos_for_album_summary">Oculta los encabezados de fecha al abrir un álbum</string>
     <string name="allow_vibrations">Permitir vibración</string>
     <string name="allow_vibrations_summary">Permitir vibración como respuesta al hacer algunas acciones o gestos</string>
     <string name="album_name">Nombre del álbum</string>
@@ -195,9 +195,8 @@
     <string name="favorite">Favorita</string>
     <string name="set_default_launch_screen">Configurar pantalla de inicio</string>
     <string name="use_last_opened_screen">Usar última pantalla abierta</string>
-    <string name="timeline">Photos</string>
     <string name="albums">Carpetas</string>
-    <string name="launch_on_timeline">Abrir en línea de tiempo</string>
+    <string name="launch_on_photos">Abrir en línea de tiempo</string>
     <string name="launch_on_albums">Abrir en álbumes</string>
     <string name="launch_auto">Abrir última pantalla cuando la aplicación estaba cerrada</string>
     <string name="set_default_screen">Configurar pantalla por defecto</string>
@@ -229,7 +228,7 @@
     <string name="delete_vault">Eliminar Bóveda</string>
     <string name="unknown_vault">Bóveda Desconocida</string>
     <string name="hide">Ocultar</string>
-    <string name="ignored_albums_text">Selecciona los álbumes que te gustaría ocultar de la pestaña de Línea de Tiempo, Álbumes o ambas.\n\nPuedes seleccionar tanto álbumes individuales como crear una expresión regular para ocultar automáticamente cualquier álbum que coincida con ella.</string>
+    <string name="ignored_albums_text">Hide albums from Photos or Albums tabs.\nSelect individual albums or use a wildcard.</string>
     <string name="no_ignored_albums">Ningún álbum ignorado</string>
     <string name="wildcard_summary_first">Comodín: %1$s\nÁlbumes encontrados: %2$s</string>
     <string name="matched_albums">"Álbumes encontrados: %1$s"</string>
@@ -240,7 +239,7 @@
     <string name="setup_location_location_title">Dónde se debe ignorar</string>
     <string name="setup_location_location_subtitle">El álbum y su contenido se ocultarán dependiendo de dónde se establezca la ubicación</string>
     <string name="setup_location_options_albums">Álbumes</string>
-    <string name="setup_location_options_timeline">Línea de tiempo</string>
+    <string name="setup_location_options_photos">Línea de tiempo</string>
     <string name="setup_location_options_both">Ambos</string>
     <string name="setup_location_type_title">Quién debe ser ignorado</string>
     <string name="setup_location_type_subtitle">Puede seleccionar un único álbum o crear un patrón de Expresión Regular para que coincida con varios</string>
@@ -287,7 +286,7 @@
     <string name="action_continue">Continuar</string>
     <string name="edit_location">Editar ubicación</string>
     <string name="edit_albums">Editar álbum</string>
-    <string name="albums_and_timeline">Álbumes y Línea de Tiempo</string>
+    <string name="albums_and_photos">Álbumes y Línea de Tiempo</string>
     <string name="filter_type_date">Fecha</string>
     <string name="filter_type_name">Nombre</string>
     <string name="sort">Organizar</string>
@@ -520,7 +519,7 @@
     <string name="resolution_with_mp">%1$d × %2$d • %3$s MP</string>
     <string name="ppi">PPI</string>
     <string name="ppcm">PPCM</string>
-    <string name="ppi_resolution_string">" - %.1f × %.1f %s"</string>
+    <string name="ppi_resolution_string" formatted="false">" - %.1f × %.1f %s"</string>
     <string name="at_kbps">"en %1$s"</string>
     <string name="video_fps">%.1f fps</string>
     <string name="collecting_metadata">Recopilando metadatos...</string>
@@ -533,15 +532,15 @@
     <!-- Settings Overhaul: New Section Names & Summaries -->
     <string name="settings_appearance">Apariencia</string>
     <string name="settings_appearance_summary">Tema, colores, modo oscuro, efectos visuales</string>
-    <string name="settings_timeline_albums">Cronología &amp; Álbumes</string>
-    <string name="settings_timeline_albums_summary">Diseño, agrupamiento, formato de fecha, comportamiento del álbum</string>
+    <string name="settings_photos_albums">Cronología &amp; Álbumes</string>
+    <string name="settings_photos_albums_summary">Diseño, agrupamiento, formato de fecha, comportamiento del álbum</string>
     <string name="settings_display_header">Display</string>
     <string name="settings_media_viewer">Visor multimedia</string>
     <string name="settings_media_viewer_summary">Experiencia de visualización, editor, reproducción de vídeo</string>
     <string name="settings_navigation">Navegación</string>
     <string name="settings_navigation_summary">Pantalla de inicio, barras, comportamiento de la interfaz</string>
     <!-- Settings Overhaul: Extended Descriptions -->
-    <string name="monthly_timeline_description">Agrupa todas tus fotos y vídeos por meses en lugar de por fechas individuales. Esto ofrece una visión más compacta al navegar por grandes bibliotecas, pero se pierde la separación por días.\n\nSi cambias esta configuración, se reiniciará la aplicación.</string>
+    <string name="monthly_photos_description">Agrupa todas tus fotos y vídeos por meses en lugar de por fechas individuales. Esto ofrece una visión más compacta al navegar por grandes bibliotecas, pero se pierde la separación por días.\n\nSi cambias esta configuración, se reiniciará la aplicación.</string>
     <string name="group_similar_media_description">Agrupa automáticamente las fotos relacionadas: pares RAW+JPG, copias editadas y secuencias de ráfagas. Cuando está activada, solo se muestra la foto principal en la cuadrícula; los elementos agrupados aparecen en el visor multimedia.</string>
     <!-- Group similar: sub-type toggles -->
     <string name="group_raw_jpg_title">Pares RAW+JPG</string>
@@ -553,7 +552,7 @@
     <string name="group_cloud_local_title">Cloud + local copies</string>
     <string name="group_cloud_local_summary">Groups cloud and local copies of the same file. Shows a cloud badge on the thumbnail to indicate a matched pair.</string>
     <string name="allow_gif_animation_description">Cuando está activado, las imágenes GIF reproducen su animación directamente en la línea de tiempo y en las rejillas de álbumes. Deshabilita esto para mostrar miniaturas estáticas en su lugar, lo que puede reducir el retraso en las carpetas con muchos GIFs.</string>
-    <string name="hide_timeline_for_albums_description">Elimina las cabeceras de las secciones de fechas al navegar dentro de un álbum, mostrando una cuadrícula continua más limpia de medios.</string>
+    <string name="hide_photos_for_albums_description">Elimina las cabeceras de las secciones de fechas al navegar dentro de un álbum, mostrando una cuadrícula continua más limpia de medios.</string>
     <string name="merge_albums_by_name_description">Combina álbumes que comparten el mismo nombre desde diferentes ubicaciones de almacenamiento en un único álbum. Resulta útil si tienes medios repartidos entre el almacenamiento interno y la tarjeta SD.</string>
     <string name="full_brightness_view_description">Ajusta automáticamente el brillo de la pantalla al máximo cuando ves una foto o un vídeo a pantalla completa. El brillo vuelve a su nivel normal al salir del visor.</string>
     <string name="show_date_header_description">Muestra la fecha y la hora de la foto actual en la parte superior de la pantalla del visor multimedia.</string>
@@ -573,7 +572,7 @@
     <string name="follow_system_theme_description">Cuando está activada, la aplicación sigue automáticamente la configuración del modo claro/oscuro de tu dispositivo. Desactívalo para elegir manualmente el modo claro u oscuro a continuación.</string>
     <string name="dark_mode_description">Obliga a la aplicación a utilizar el modo oscuro independientemente de la configuración del sistema. Solo disponible si \"Seguir tema del sistema\" está desactivado.</string>
     <string name="amoled_mode_description">Utiliza un fondo negro puro en lugar de gris oscuro, lo que proporciona un mayor contraste y ahorra batería en las pantallas AMOLED.</string>
-    <string name="timeline_layout_description">Elige cómo se organizan las fotos en la cuadrícula de la línea de tiempo. La cuadrícula uniforme muestra miniaturas de igual tamaño, mientras que la disposición en mosaico varía los tamaños para conseguir un aspecto más dinámico.</string>
+    <string name="photos_layout_description">Elige cómo se organizan las fotos en la cuadrícula de la línea de tiempo. La cuadrícula uniforme muestra miniaturas de igual tamaño, mientras que la disposición en mosaico varía los tamaños para conseguir un aspecto más dinámico.</string>
     <string name="favorite_icon_description">Elige dónde aparece el icono del corazón de favorito en las miniaturas de la cuadrícula u ocúltalo por completo.</string>
     <string name="default_editor_description">Elige qué aplicación se abre al pulsar el botón de edición. Puedes utilizar el editor integrado o cualquier editor de fotos externo compatible instalado en tu dispositivo.</string>
     <string name="launch_screen_description">Elige qué pantalla aparece al abrir la aplicación. Puedes elegir una pantalla específica o dejar que la app recuerde la última que usaste.</string>
@@ -829,7 +828,7 @@
     <string name="help_cat_basics">Lo básico</string>
     <string name="help_cat_navigation">Navegación</string>
     <string name="help_cat_personalization">Personalización</string>
-    <string name="help_cat_timeline_albums">Línea de tiempo &amp; configuración del álbum</string>
+    <string name="help_cat_photos_albums">Línea de tiempo &amp; configuración del álbum</string>
     <string name="help_cat_viewing">Foto &amp; visualización de vídeo</string>
     <string name="help_cat_viewer_actions">Acciones del visor multimedia</string>
     <string name="help_cat_viewer_settings">Configuración del visor multimedia</string>
@@ -975,7 +974,7 @@
     <string name="private_folder_security_custom">Contraseña personalizada</string>
     <string name="private_folder_unlock">Desbloquear carpeta privada</string>
     <string name="private_folder_unlock_subtitle">Autentícate para acceder a tu carpeta privada</string>
-    <!-- Timeline Filter -->
+    <!-- Photos Filter -->
     <string name="filter">Filtrar</string>
     <string name="filter_title">Filtrar</string>
     <string name="filter_type">Tipo</string>
@@ -991,11 +990,11 @@
     <string name="show_filter_button_description">Muestra un icono de filtro dentro de la barra de búsqueda en la pantalla de la línea de tiempo. Tócalo para abrir una hoja en la que puedes acotar tu galería por tipo de medio, favoritos, año o álbum.</string>
     <string name="show_searchbar_favorite_button">Favorite button</string>
     <string name="show_searchbar_favorite_button_summary">Show favorite button next to search bar</string>
-    <string name="show_searchbar_favorite_button_description">Shows a heart button next to the search bar on the timeline screen. Tap it to quickly open your favorites collection.</string>
+    <string name="show_searchbar_favorite_button_description">Shows a heart button next to the search bar on the photos screen. Tap it to quickly open your favorites collection.</string>
     <string name="trash_restore_all">Restaurar todo</string>
     <string name="trash_delete_all">Eliminar todo</string>
     <string name="favorites_info_title">Tus favoritos</string>
-    <string name="favorites_info_summary">Pulsa prolongadamente sobre cualquier foto o vídeo para seleccionarlo y, a continuación, toca el icono del corazón para añadirlo a tus favoritos. Los elementos añadidos aquí son un acceso directo y no se eliminarán de su álbum original.</string>
+    <string name="favorites_info_summary">Tap the heart on media to save them here.</string>
     <string name="favorites_group_by_date">Group by date</string>
     <string name="favorites_group_by_date_on">Grouped by date</string>
     <string name="favorites_group_by_date_off">Showing all</string>
@@ -1003,7 +1002,7 @@
     <string name="date_headers_title">Date separators</string>
     <string name="date_headers_summary">Show or hide date separators per section</string>
     <string name="date_headers_description">Date separators organize your media into groups by date. Enable or disable them for each section of the app.</string>
-    <string name="date_headers_timeline">Timeline</string>
+    <string name="date_headers_photos">Photos</string>
     <string name="date_headers_albums">Albums</string>
     <string name="date_headers_favorites">Favorites</string>
     <string name="date_headers_vault">Vault</string>
@@ -1017,7 +1016,7 @@
     <string name="media_grouping_restart_note">Changes apply instantly across the app</string>
     <string name="group_method_monthly">Monthly</string>
     <string name="group_method_yearly">Yearly</string>
-    <string name="group_method_timeline">Timeline</string>
+    <string name="group_method_photos">Photos</string>
     <string name="group_method_albums">Albums</string>
     <string name="group_method_favorites">Favorites</string>
     <string name="group_method_vault">Vault</string>
@@ -1119,7 +1118,7 @@
     <string name="cloud_archive">Archive</string>
     <string name="cloud_archive_empty">No archived items</string>
     <string name="cloud_archive_info_title">Archive</string>
-    <string name="cloud_archive_info_summary">Archived photos and videos are hidden from your timeline but can still be found here</string>
+    <string name="cloud_archive_info_summary">Archived photos and videos are hidden from your photos but can still be found here</string>
     <string name="cloud_shared_links">Shared Links</string>
     <string name="cloud_shared_links_empty">No shared links</string>
     <string name="cloud_shared_links_delete_title">Delete shared link</string>
@@ -1330,3 +1329,5 @@
     <string name="cloud_net_external_hint">https://immich.example.com</string>
     <string name="cloud_net_remove">Remove</string>
 </resources>
+
+

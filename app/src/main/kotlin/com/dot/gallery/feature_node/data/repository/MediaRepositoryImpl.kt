@@ -70,7 +70,7 @@ import com.dot.gallery.core.sandbox.IsolatedMetadataParser
 import com.dot.gallery.feature_node.domain.model.LockedAlbum
 import com.dot.gallery.feature_node.domain.model.MergedSubfolderAlbum
 import com.dot.gallery.feature_node.domain.model.PinnedAlbum
-import com.dot.gallery.feature_node.domain.model.TimelineSettings
+import com.dot.gallery.feature_node.domain.model.PhotosSettings
 import com.dot.gallery.feature_node.domain.model.Vault
 import com.dot.gallery.feature_node.domain.model.retrieveExtraMediaMetadata
 import com.dot.gallery.feature_node.domain.model.toMediaMetadata
@@ -937,11 +937,11 @@ class MediaRepositoryImpl(
         }
     }
 
-    override fun getTimelineSettings(): Flow<TimelineSettings?> =
-        database.getMediaDao().getTimelineSettings()
+    override fun getPhotosSettings(): Flow<PhotosSettings?> =
+        database.getMediaDao().getPhotosSettings()
 
-    override suspend fun updateTimelineSettings(settings: TimelineSettings) {
-        database.getMediaDao().setTimelineSettings(settings)
+    override suspend fun updatePhotosSettings(settings: PhotosSettings) {
+        database.getMediaDao().setPhotosSettings(settings)
     }
 
     override fun <Result> getSetting(

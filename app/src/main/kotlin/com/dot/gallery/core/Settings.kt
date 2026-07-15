@@ -55,6 +55,7 @@ import com.dot.gallery.feature_node.presentation.util.printDebug
 import com.dot.gallery.core.security.AdvancedProtectionMonitor
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
@@ -64,7 +65,7 @@ import kotlinx.serialization.json.Json
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = PREFERENCE_NAME)
 
 /**
- * Returns the active [DataStore] — the encrypted store when the device supports
+ * Returns the active [DataStore] â€” the encrypted store when the device supports
  * Android Keystore-backed AES-GCM, or the default plaintext store as a fallback.
  *
  * Encryption is always enabled automatically; there is no user-facing toggle.
@@ -74,7 +75,7 @@ val Context.activeDataStore: DataStore<Preferences>
         return try {
             EncryptedDataStoreProvider.getOrCreate(this)
         } catch (_: Exception) {
-            // Device doesn't support hardware-backed keystore or encryption failed —
+            // Device doesn't support hardware-backed keystore or encryption failed â€”
             // fall back to plaintext silently.
             StartupTracer.trace("activeDataStore.fallbackPlaintext") { }
             dataStore
@@ -183,10 +184,10 @@ object Settings {
             }
         }
 
-        private val HIDE_TIMELINE_ON_ALBUM = booleanPreferencesKey("hide_timeline_on_album")
+        private val HIDE_TIMELINE_ON_ALBUM = booleanPreferencesKey("hide_photos_on_album")
 
         @Composable
-        fun rememberHideTimelineOnAlbum() =
+        fun rememberHidePhotosOnAlbum() =
             rememberPreference(key = HIDE_TIMELINE_ON_ALBUM, defaultValue = false)
 
         val MERGE_ALBUMS_BY_NAME = booleanPreferencesKey("merge_albums_by_name")
@@ -314,6 +315,13 @@ object Settings {
         @Composable
         fun rememberForcedLastScreen() =
             rememberPreference(key = FORCED_LAST_SCREEN, defaultValue = false)
+
+        suspend fun getStartDestination(context: Context): String {
+            val prefs = context.activeDataStore.data.first()
+            val forced = prefs[FORCED_LAST_SCREEN] ?: false
+            val last = prefs[LAST_SCREEN] ?: Screen.AlbumsScreen()
+            return if (forced) last else Screen.PhotosScreen()
+        }
 
         @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
         @Composable
@@ -457,16 +465,16 @@ object Settings {
         fun getSecureMode(context: Context) =
             context.activeDataStore.data.map { it[SECURE_MODE] ?: false }
 
-        private val TIMELINE_GROUP_BY_MONTH = booleanPreferencesKey("timeline_group_by_month")
+        private val TIMELINE_GROUP_BY_MONTH = booleanPreferencesKey("photos_group_by_month")
 
         @Composable
-        fun rememberTimelineGroupByMonth() =
+        fun rememberPhotosGroupByMonth() =
             rememberPreference(key = TIMELINE_GROUP_BY_MONTH, defaultValue = true)
 
-        private val TIMELINE_GROUP_BY_YEAR = booleanPreferencesKey("timeline_group_by_year")
+        private val TIMELINE_GROUP_BY_YEAR = booleanPreferencesKey("photos_group_by_year")
 
         @Composable
-        fun rememberTimelineGroupByYear() =
+        fun rememberPhotosGroupByYear() =
             rememberPreference(key = TIMELINE_GROUP_BY_YEAR, defaultValue = false)
 
         val GROUP_SIMILAR_MEDIA = booleanPreferencesKey("group_similar_media")
@@ -695,10 +703,10 @@ object Settings {
         fun rememberFavoritesGroupByDate() =
             rememberPreference(key = FAVORITES_GROUP_BY_DATE, defaultValue = true)
 
-        private val TIMELINE_GROUP_BY_DATE = booleanPreferencesKey("timeline_group_by_date")
+        private val TIMELINE_GROUP_BY_DATE = booleanPreferencesKey("photos_group_by_date")
 
         @Composable
-        fun rememberTimelineGroupByDate() =
+        fun rememberPhotosGroupByDate() =
             rememberPreference(key = TIMELINE_GROUP_BY_DATE, defaultValue = true)
 
         private val VAULT_GROUP_BY_DATE = booleanPreferencesKey("vault_group_by_date")
@@ -723,9 +731,9 @@ object Settings {
         const val GROUP_MONTHLY = "monthly"
         const val GROUP_YEARLY = "yearly"
 
-        private val TIMELINE_GROUP_METHOD = stringPreferencesKey("timeline_group_method")
+        private val TIMELINE_GROUP_METHOD = stringPreferencesKey("photos_group_method")
         @Composable
-        fun rememberTimelineGroupMethod() =
+        fun rememberPhotosGroupMethod() =
             remember { mutableStateOf(GROUP_MONTHLY) }
 
         private val ALBUMS_GROUP_METHOD = stringPreferencesKey("albums_group_method")
@@ -761,11 +769,11 @@ object Settings {
 
         const val LAYOUT_GRID = "grid"
         const val LAYOUT_MOSAIC = "mosaic"
-        private val TIMELINE_LAYOUT_TYPE = stringPreferencesKey("timeline_layout_type")
+        private val TIMELINE_LAYOUT_TYPE = stringPreferencesKey("photos_layout_type")
 
         @Composable
-        fun rememberTimelineLayoutType() =
-            remember { mutableStateOf(LAYOUT_GRID) }
+        fun rememberPhotosLayoutType() =
+            rememberPreference(key = TIMELINE_LAYOUT_TYPE, defaultValue = LAYOUT_GRID)
 
         const val EDITOR_BUILTIN = "builtin"
         private val DEFAULT_IMAGE_EDITOR = stringPreferencesKey("default_image_editor")
@@ -1098,3 +1106,4 @@ sealed class SettingsEntity(
         type = PreferenceType.Album
     )
 }
+

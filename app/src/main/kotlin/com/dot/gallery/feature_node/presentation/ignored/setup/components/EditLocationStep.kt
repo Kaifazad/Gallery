@@ -42,13 +42,13 @@ fun EditLocationStep(
     onNext: () -> Unit
 ) {
     val albumsLabel = stringResource(R.string.setup_location_options_albums)
-    val timelineLabel = stringResource(R.string.setup_location_options_timeline)
+    val photosLabel = stringResource(R.string.setup_location_options_photos)
     val bothLabel = stringResource(R.string.setup_location_options_both)
     
-    val locationOptions = remember(albumsLabel, timelineLabel, bothLabel) {
+    val locationOptions = remember(albumsLabel, photosLabel, bothLabel) {
         mapOf(
             albumsLabel to IgnoredAlbum.ALBUMS_ONLY,
-            timelineLabel to IgnoredAlbum.TIMELINE_ONLY,
+            photosLabel to IgnoredAlbum.TIMELINE_ONLY,
             bothLabel to IgnoredAlbum.ALBUMS_AND_TIMELINE,
         )
     }
@@ -137,7 +137,7 @@ private fun EditLocationStepAlbumsOnlyPreview() {
 
 @Preview(showBackground = true)
 @Composable
-private fun EditLocationStepTimelineOnlyPreview() {
+private fun EditLocationStepPhotosOnlyPreview() {
     PreviewHost {
         var location by remember { mutableIntStateOf(IgnoredAlbum.TIMELINE_ONLY) }
         EditLocationStep(

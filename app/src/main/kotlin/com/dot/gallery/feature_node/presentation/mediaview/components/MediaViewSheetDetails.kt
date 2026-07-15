@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -22,9 +22,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.GpsOff
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.LocalFireDepartment
+import androidx.compose.material.icons.rounded.GpsOff
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -69,7 +69,7 @@ import com.dot.gallery.feature_node.domain.model.rememberLocationData
 import com.dot.gallery.feature_node.domain.model.rememberMediaDateCaption
 import com.dot.gallery.feature_node.domain.util.canMakeActions
 import com.dot.gallery.feature_node.domain.util.fileExtension
-import com.dot.gallery.feature_node.domain.util.getCategory
+
 import com.dot.gallery.feature_node.domain.util.getUri
 import com.dot.gallery.feature_node.domain.util.isCloud
 import com.dot.gallery.feature_node.domain.util.isEncrypted
@@ -271,26 +271,6 @@ fun <T : Media> MediaViewSheetDetails(
                 )
 
                 val locationData = rememberLocationData(metadata)
-                var category by remember(currentMedia) {
-                    mutableStateOf(currentMedia.getCategory)
-                }
-                LaunchedEffect(currentMedia, category, handler) {
-                    if (category == null) {
-                        category = handler.getCategoryForMediaId(currentMedia.id)
-                    }
-                }
-                val mediaCategoryCounter by if (category != null) {
-                    handler.getClassifiedMediaCountAtCategory(category!!)
-                        .collectAsStateWithLifecycle(0)
-                } else {
-                    remember { mutableStateOf(0) }
-                }
-                val mediaCategoryThumbnail by if (category != null) {
-                    handler.getClassifiedMediaThumbnailByCategory(category!!)
-                        .collectAsStateWithLifecycle(null)
-                } else {
-                    remember { mutableStateOf(null) }
-                }
 
                 LazyColumn(
                     modifier = Modifier
@@ -409,7 +389,7 @@ fun <T : Media> MediaViewSheetDetails(
                                             horizontalArrangement = Arrangement.Center
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Outlined.GpsOff,
+                                                imageVector = Icons.Rounded.GpsOff,
                                                 contentDescription = stringResource(R.string.delete_location),
                                                 modifier = Modifier.size(16.dp),
                                                 tint = MaterialTheme.colorScheme.tertiary
@@ -451,7 +431,7 @@ fun <T : Media> MediaViewSheetDetails(
                                             horizontalArrangement = Arrangement.Center
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Outlined.LocalFireDepartment,
+                                                imageVector = Icons.Rounded.LocalFireDepartment,
                                                 contentDescription = stringResource(R.string.delete_metadata),
                                                 modifier = Modifier.size(16.dp),
                                                 tint = MaterialTheme.colorScheme.onSurface
@@ -541,7 +521,7 @@ fun <T : Media> MediaViewSheetDetails(
                                         .padding(horizontal = 16.dp),
                                     label = stringResource(R.string.view_all_metadata),
                                     content = stringResource(R.string.metadata),
-                                    icon = Icons.Outlined.Info,
+                                    icon = Icons.Rounded.Info,
                                     iconBackgroundModifier = Modifier
                                         .then(iconBackgroundModifier)
                                         .hazeEffectScaled(
@@ -558,51 +538,7 @@ fun <T : Media> MediaViewSheetDetails(
                                     }
                                 )
                             }
-                            if (category != null) {
-                                val eventHandler = LocalEventHandler.current
-                                MediaInfoRow(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 16.dp),
-                                    label = category!!,
-                                    content = stringResource(
-                                        R.string.s_items,
-                                        mediaCategoryCounter
-                                    ),
-                                    iconBackgroundModifier = Modifier
-                                        .then(iconBackgroundModifier)
-                                        .hazeEffectScaled(
-                                            state = LocalHazeState.current,
-                                            style = iconBackgroundHazeStyle
-                                        ),
-                                    trailingContent = {
-                                        AnimatedVisibility(
-                                            visible = mediaCategoryThumbnail != null,
-                                            enter = enterAnimation,
-                                            exit = exitAnimation
-                                        ) {
-                                            GlideImage(
-                                                model = mediaCategoryThumbnail!!.uri,
-                                                contentDescription = null,
-                                                contentScale = ContentScale.Crop,
-                                                modifier = Modifier
-                                                    .size(48.dp)
-                                                    .clip(RoundedCornerShape(16.dp)),
-                                                requestBuilderTransform = {
-                                                    it.signature(GlideInvalidation.signature(mediaCategoryThumbnail!!))
-                                                }
-                                            )
-                                        }
-                                    },
-                                    onClick = {
-                                        eventHandler.navigate(
-                                            Screen.CategoryViewScreen.category(
-                                                category!!
-                                            )
-                                        )
-                                    }
-                                )
-                            }
+
                         }
                     }
                     item(key = "actions") {
@@ -631,3 +567,5 @@ fun <T : Media> MediaViewSheetDetails(
         }
     }
 }
+
+

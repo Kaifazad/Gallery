@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.settings.components
+﻿package com.dot.gallery.feature_node.presentation.settings.components
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -30,9 +30,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.outlined.PhotoAlbum
-import androidx.compose.material.icons.outlined.WavingHand
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.PhotoAlbum
+import androidx.compose.material.icons.rounded.WavingHand
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -517,7 +517,7 @@ fun SettingsItem(
                     contentAlignment = Alignment.CenterEnd
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Icons.Rounded.Delete,
                         contentDescription = "Delete ${item.title}",
                         tint = MaterialTheme.colorScheme.error
                     )
@@ -720,7 +720,7 @@ fun AlbumPreferenceItem(
                         }
                         else -> {
                             Icon(
-                                imageVector = Icons.Outlined.PhotoAlbum,
+                                imageVector = Icons.Rounded.PhotoAlbum,
                                 contentDescription = null,
                                 modifier = Modifier.size(28.dp),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant
@@ -826,7 +826,7 @@ private fun AlbumPreferenceItemLargeBadgePreview() {
         AlbumPreferenceItem(
             item = SettingsEntity.AlbumPreference(
                 title = "Backup Albums",
-                summary = "Hidden from timeline",
+                summary = "Hidden from photos",
                 albumLabel = "Backup",
                 albumUri = null,
                 secondaryAlbumUri = null,
@@ -1025,25 +1025,25 @@ private fun SettingsItemPreview() {
                 Preference(
                     title = "Payments",
                     summary = "Service",
-                    rightText = "£120"
+                    rightText = "Â£120"
                 )
                 Preference(
                     title = "Preference with icon",
-                    icon = Icons.Outlined.WavingHand
+                    icon = Icons.Rounded.WavingHand
                 )
                 Preference(
                     "Preference with icon and summary",
-                    icon = Icons.Outlined.WavingHand,
+                    icon = Icons.Rounded.WavingHand,
                     summary = "This is a summary"
                 )
                 Preference(
                     "Preference with icon and long summary",
-                    icon = Icons.Outlined.WavingHand,
+                    icon = Icons.Rounded.WavingHand,
                     summary = "This is a very long summary that should be truncated when it exceeds two lines in length. Let's see how it looks!"
                 )
                 Preference(
                     "[Disabled] Preference with icon and summary",
-                    icon = Icons.Outlined.WavingHand,
+                    icon = Icons.Rounded.WavingHand,
                     summary = "This is a summary",
                     enabled = false
                 )
@@ -1068,21 +1068,21 @@ private fun SettingsItemPreview() {
                 )
                 SwitchPreference(
                     title = "This is a switch preference with icon",
-                    icon = Icons.Outlined.WavingHand,
+                    icon = Icons.Rounded.WavingHand,
                     isChecked = false,
                     onCheck = {},
                 )
                 SwitchPreference(
                     title = "This is a switch preference with icon and summary",
                     summary = "This is a summary",
-                    icon = Icons.Outlined.WavingHand,
+                    icon = Icons.Rounded.WavingHand,
                     isChecked = true,
                     onCheck = {}
                 )
                 SwitchPreference(
                     title = "[Disabled] This is a switch preference with icon and summary",
                     summary = "This is a summary",
-                    icon = Icons.Outlined.WavingHand,
+                    icon = Icons.Rounded.WavingHand,
                     isChecked = true,
                     enabled = false,
                     onCheck = {}
@@ -1121,7 +1121,7 @@ private fun SettingsItemPreview() {
                     title = buildAnnotatedString { append("AnnotatedString Right Text") },
                     rightText = buildAnnotatedString {
                         withStyle(style = SpanStyle(color = Color.Red)) {
-                            append("£")
+                            append("Â£")
                         }
                         append("120")
                     }
@@ -1143,3 +1143,4 @@ private fun SettingsItemPreview() {
         }
     }
 }
+

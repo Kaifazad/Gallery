@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.exif
+﻿package com.dot.gallery.feature_node.presentation.exif
 
 import android.os.Build
 import android.os.Environment
@@ -24,8 +24,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import com.dot.gallery.feature_node.domain.model.AlbumGroupWithAlbums
 import com.dot.gallery.feature_node.presentation.albums.components.AlbumGroupComponent
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -196,7 +196,7 @@ fun <T: Media> CopyMediaSheet(
                         placeholder = { Text(stringResource(R.string.search_albums)) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Outlined.Search,
+                                imageVector = Icons.Rounded.Search,
                                 contentDescription = stringResource(R.string.search)
                             )
                         },
@@ -204,7 +204,7 @@ fun <T: Media> CopyMediaSheet(
                             if (searchQuery.isNotEmpty()) {
                                 IconButton(onClick = { searchQuery = "" }) {
                                     Icon(
-                                        imageVector = Icons.Outlined.Close,
+                                        imageVector = Icons.Rounded.Close,
                                         contentDescription = null
                                     )
                                 }
@@ -422,3 +422,4 @@ fun <T: Media> CopyMediaSheet(
         }
     )
 }
+

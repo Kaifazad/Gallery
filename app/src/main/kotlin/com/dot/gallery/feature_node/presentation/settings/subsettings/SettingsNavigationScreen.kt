@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -24,11 +24,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CollectionsBookmark
-import androidx.compose.material.icons.outlined.Photo
-import androidx.compose.material.icons.outlined.PhotoLibrary
-import androidx.compose.material.icons.outlined.ViewTimeline
-import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.rounded.CollectionsBookmark
+import androidx.compose.material.icons.rounded.Photo
+import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material.icons.rounded.ViewTimeline
+import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -96,7 +96,7 @@ fun SettingsNavigationScreen() {
             val launchOptions = remember(lastScreen, forcedLastScreen) {
                 listOf(
                     PreferenceOption("auto", context.getString(R.string.use_last_opened_screen), !forcedLastScreen),
-                    PreferenceOption(Screen.TimelineScreen(), context.getString(R.string.launch_on_timeline), forcedLastScreen && lastScreen == Screen.TimelineScreen()),
+                    PreferenceOption(Screen.PhotosScreen(), context.getString(R.string.launch_on_photos), forcedLastScreen && lastScreen == Screen.PhotosScreen()),
                     PreferenceOption(Screen.AlbumsScreen(), context.getString(R.string.launch_on_albums), forcedLastScreen && lastScreen == Screen.AlbumsScreen())
                 )
             }
@@ -108,7 +108,7 @@ fun SettingsNavigationScreen() {
                 onOptionSelected = { selected ->
                     if (selected == "auto") {
                         forcedLastScreen = false
-                        lastScreen = Screen.TimelineScreen()
+                        lastScreen = Screen.PhotosScreen()
                     } else {
                         forcedLastScreen = true
                         lastScreen = selected
@@ -171,8 +171,8 @@ fun SettingsNavigationScreen() {
 private fun LaunchScreenPreview(lastScreen: String, forcedLastScreen: Boolean) {
     data class LaunchOption(val route: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
     val options = listOf(
-        LaunchOption(Screen.TimelineScreen.route, stringResource(R.string.nav_timeline), Icons.Outlined.Photo),
-        LaunchOption(Screen.AlbumsScreen.route, stringResource(R.string.nav_albums), Icons.Outlined.Folder)
+        LaunchOption(Screen.PhotosScreen.route, stringResource(R.string.nav_photos), Icons.Rounded.Photo),
+        LaunchOption(Screen.AlbumsScreen.route, stringResource(R.string.nav_albums), Icons.Rounded.Folder)
     )
     val selectedRoute = if (forcedLastScreen) lastScreen else null
 
@@ -273,7 +273,7 @@ private fun NavigationListScreen(
             if (forcedLastScreen) {
                 when (lastScreen) {
                     Screen.AlbumsScreen() -> context.getString(R.string.launch_on_albums)
-                    else -> context.getString(R.string.launch_on_timeline)
+                    else -> context.getString(R.string.launch_on_photos)
                 }
             } else {
                 context.getString(R.string.launch_auto)
@@ -354,6 +354,11 @@ private fun NavigationListScreen(
         listState = listState,
     )
 }
+
+
+
+
+
 
 
 

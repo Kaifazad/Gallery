@@ -1,14 +1,14 @@
-package com.dot.gallery.feature_node.domain.model.editor;
+﻿package com.dot.gallery.feature_node.domain.model.editor;
 
 import android.os.Parcelable
 import androidx.annotation.Keep
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoFixHigh
-import androidx.compose.material.icons.outlined.Draw
-import androidx.compose.material.icons.outlined.Filter
-import androidx.compose.material.icons.outlined.MoreHoriz
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.WbSunny
+import androidx.compose.material.icons.rounded.AutoFixHigh
+import androidx.compose.material.icons.rounded.Draw
+import androidx.compose.material.icons.rounded.Filter
+import androidx.compose.material.icons.rounded.MoreHoriz
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -42,11 +42,12 @@ enum class EditorItems : Parcelable {
     @IgnoredOnParcel
     val icon: ImageVector
         get() = when (this) {
-            Lighting -> Icons.Outlined.WbSunny
-            Filters -> Icons.Outlined.Filter
-            Markup -> Icons.Outlined.Draw
-            Colour -> Icons.Outlined.Palette
-            Effects -> Icons.Outlined.AutoFixHigh
-            More -> Icons.Outlined.MoreHoriz
+            Lighting -> Icons.Rounded.WbSunny
+            Filters -> Icons.Rounded.Filter
+            Markup -> Icons.Rounded.Draw
+            Colour -> Icons.Rounded.Palette
+            Effects -> Icons.Rounded.AutoFixHigh
+            More -> Icons.Rounded.MoreHoriz
         }
 }
+

@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -35,15 +35,15 @@ import com.dot.gallery.feature_node.presentation.util.LocalHazeState
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -507,7 +507,7 @@ private fun DateHeaderPreview(isChecked: Boolean) {
                 onClick = { }
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Info,
+                    imageVector = Icons.Rounded.Info,
                     contentDescription = null,
                     tint = contentColor,
                     modifier = Modifier.height(48.dp)
@@ -560,25 +560,25 @@ private fun FavoriteButtonPreview(isChecked: Boolean) {
             ) {
                 // Share
                 Box(Modifier.size(32.dp).clip(CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.Share, null, Modifier.size(18.dp), tint = iconTint)
+                    Icon(Icons.Rounded.Share, null, Modifier.size(18.dp), tint = iconTint)
                 }
                 // Copy to Clipboard
                 Box(Modifier.size(32.dp).clip(CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.ContentCopy, null, Modifier.size(18.dp), tint = iconTint)
+                    Icon(Icons.Rounded.ContentCopy, null, Modifier.size(18.dp), tint = iconTint)
                 }
                 // Favorite (conditionally shown based on setting)
                 if (isChecked) {
                     Box(Modifier.size(32.dp).clip(CircleShape), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Filled.Favorite, null, Modifier.size(18.dp), tint = iconTint)
+                        Icon(Icons.Rounded.Favorite, null, Modifier.size(18.dp), tint = iconTint)
                     }
                 }
                 // Edit
                 Box(Modifier.size(32.dp).clip(CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.Edit, null, Modifier.size(18.dp), tint = iconTint)
+                    Icon(Icons.Rounded.Edit, null, Modifier.size(18.dp), tint = iconTint)
                 }
                 // Trash
                 Box(Modifier.size(32.dp).clip(CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.DeleteOutline, null, Modifier.size(18.dp), tint = iconTint)
+                    Icon(Icons.Rounded.Delete, null, Modifier.size(18.dp), tint = iconTint)
                 }
             }
         }
@@ -717,7 +717,7 @@ private fun EditorOptionCard(
             textAlign = TextAlign.Center
         )
         Icon(
-            imageVector = Icons.Filled.CheckCircle,
+            imageVector = Icons.Rounded.CheckCircle,
             contentDescription = null,
             tint = if (selected) MaterialTheme.colorScheme.primary
             else MaterialTheme.colorScheme.outlineVariant,
@@ -725,6 +725,10 @@ private fun EditorOptionCard(
         )
     }
 }
+
+
+
+
 
 
 

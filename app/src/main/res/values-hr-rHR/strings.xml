@@ -50,7 +50,7 @@
     <string name="pinned_albums_title">Prikvačeni albumi</string>
     <string name="unpin">Otkvači</string>
     <string name="pin">Prikvači</string>
-    <string name="nav_timeline">Photos</string>
+    <string name="nav_photos">Photos</string>
     <string name="location_cd">Lokacija medija</string>
     <string name="location_map_cd">Karta lokacija</string>
     <string name="show_in_app">Prikaži u aplikaciji</string>
@@ -82,7 +82,7 @@
     <string name="settings_dark_mode_title">Koristi tamni način</string>
     <string name="selection_dialog_close_cd">Zatvori prozor za odabir</string>
     <string name="edit">Uredi</string>
-    <string name="trash_deletion_warning">Obrisane fotografije i videozapisi bit će uklonjeni nakon 30 dana.</string>
+    <string name="trash_deletion_warning">Items are permanently deleted after 30 days.</string>
     <string name="open_with">Otvori pomoću</string>
     <string name="select">Odaberi</string>
     <string name="photos_and_videos">Fotografije i videozapisi</string>
@@ -99,12 +99,12 @@
     <string name="reset">Resetiraj</string>
     <string name="set_wallpaper">Pozadina</string>
     <string name="set_wallpaper_error">Nije moguće postaviti pozadinu, aplikacija nije dostupna!</string>
-    <string name="monthly_timeline_title">Mjesečna vremenska crta</string>
-    <string name="monthly_timeline_summary">Grupiraj vremensku crtu mjesečno umjesto po datumu (Ponovno pokreće aplikaciju)</string>
-    <string name="timeline_layout_type">Izgled vremenske crte</string>
-    <string name="timeline_layout_type_summary">Odaberite između ujednačene mreže ili izgleda mozaika</string>
-    <string name="timeline_layout_grid">Mreža</string>
-    <string name="timeline_layout_mosaic">Mozaik</string>
+    <string name="monthly_photos_title">Mjesečna vremenska crta</string>
+    <string name="monthly_photos_summary">Grupiraj vremensku crtu mjesečno umjesto po datumu (Ponovno pokreće aplikaciju)</string>
+    <string name="photos_layout_type">Izgled vremenske crte</string>
+    <string name="photos_layout_type_summary">Odaberite između ujednačene mreže ili izgleda mozaika</string>
+    <string name="photos_layout_grid">Mreža</string>
+    <string name="photos_layout_mosaic">Mozaik</string>
     <string name="group_similar_media_title">Grupiši slične fotografije</string>
     <string name="group_similar_media_summary">Grupiši RAW+JPG parove, uređene i rafalne fotografije zajedno na vremenskoj crti i u albumima</string>
     <string name="allow_gif_animation_title">Animiraj GIF-ove u mreži</string>
@@ -156,8 +156,8 @@
     <string name="auto_contrast_description">Kontinuirano uzorkuje ekran kako bi prepoznao svjetlinu slike i u skladu s tim prilagodio boje interfejsa preglednika medija. Iznad tamnih područja, dugmad i ikone postaju bijeli s tamnom pozadinom. Iznad svijetlih područja, prebacuju se na crnu boju sa svijetlom pozadinom. Radi i u svijetloj i u tamnoj temi. Ikone statusne trake se također prilagođavaju svjetlini slike iza njih. Ažurira se u stvarnom vremenu dok zumirate, pomičete i prevlačite između medija.</string>
     <string name="old_navbar">Koristi Material navigaciju</string>
     <string name="old_navbar_summary">Prikaži stari izgled navigacijske trake (s bočnom trakom za veće zaslone)</string>
-    <string name="hide_timeline_for_albums">Sakrij vremensku liniju za albume</string>
-    <string name="hide_timeline_for_album_summary">Sakriva zaglavlja s datumima pri otvaranju albuma</string>
+    <string name="hide_photos_for_albums">Sakrij vremensku liniju za albume</string>
+    <string name="hide_photos_for_album_summary">Sakriva zaglavlja s datumima pri otvaranju albuma</string>
     <string name="allow_vibrations">Dopusti vibracije</string>
     <string name="allow_vibrations_summary">Dopusti slanje povratnih informacija u obliku vibracija prilikom izvođenja određenih radnji ili gesti</string>
     <string name="album_name">Naziv albuma</string>
@@ -195,9 +195,8 @@
     <string name="favorite">Omiljeno</string>
     <string name="set_default_launch_screen">Postavi zadani početni zaslon</string>
     <string name="use_last_opened_screen">Koristi zadnji otvoreni zaslon</string>
-    <string name="timeline">Photos</string>
     <string name="albums">Albumi</string>
-    <string name="launch_on_timeline">Pokreni na vremenskoj crti</string>
+    <string name="launch_on_photos">Pokreni na vremenskoj crti</string>
     <string name="launch_on_albums">Pokreni na albumima</string>
     <string name="launch_auto">Otvori zadnji zaslon koji je bio prikazan prije zatvaranja</string>
     <string name="set_default_screen">Postavi zadani zaslon</string>
@@ -229,7 +228,7 @@
     <string name="delete_vault">Obriši Trezor</string>
     <string name="unknown_vault">Nepoznat Trezor</string>
     <string name="hide">Sakrij</string>
-    <string name="ignored_albums_text">Odaberi albume koje ne želiš vidjeti u glavnoj Vremenskoj crti, na kartici Albumi ili na oba mjesta.\n\nMožeš odabrati pojedinačne albume ili kreirati obrazac sa zamjenskim znakovima (wildcard) kako bi se automatski sakrili svi albumi koji mu odgovaraju.</string>
+    <string name="ignored_albums_text">Hide albums from Photos or Albums tabs.\nSelect individual albums or use a wildcard.</string>
     <string name="no_ignored_albums">Nema zanemarenih albuma</string>
     <string name="wildcard_summary_first">Obrazac: %1$s\nPronađeni albumi: %2$s</string>
     <string name="matched_albums">"Pronađeni albumi: %1$s"</string>
@@ -240,7 +239,7 @@
     <string name="setup_location_location_title">Gdje zanemariti</string>
     <string name="setup_location_location_subtitle">Album i njegov sadržaj bit će skriveni ovisno o tome gdje je postavljena lokacija</string>
     <string name="setup_location_options_albums">Albumi</string>
-    <string name="setup_location_options_timeline">Vremenska crta</string>
+    <string name="setup_location_options_photos">Vremenska crta</string>
     <string name="setup_location_options_both">Oba</string>
     <string name="setup_location_type_title">Što zanemariti</string>
     <string name="setup_location_type_subtitle">Možeš odabrati jedan album ili kreirati Regex obrazac za podudaranje više njih</string>
@@ -287,7 +286,7 @@
     <string name="action_continue">Nastavi</string>
     <string name="edit_location">Uredi lokaciju</string>
     <string name="edit_albums">Uredi albume</string>
-    <string name="albums_and_timeline">I albumi i vremenska crta</string>
+    <string name="albums_and_photos">I albumi i vremenska crta</string>
     <string name="filter_type_date">Datum</string>
     <string name="filter_type_name">Naziv</string>
     <string name="sort">Sortiraj</string>
@@ -520,7 +519,7 @@
     <string name="resolution_with_mp">%1$d × %2$d • %3$s MP</string>
     <string name="ppi">PPI</string>
     <string name="ppcm">PPCM</string>
-    <string name="ppi_resolution_string">" • %.1f × %.1f %s"</string>
+    <string name="ppi_resolution_string" formatted="false">" • %.1f × %.1f %s"</string>
     <string name="at_kbps">" u %1$s"</string>
     <string name="video_fps">%.1f sl/s</string>
     <string name="collecting_metadata">Prikupljanje metapodataka...</string>
@@ -533,15 +532,15 @@
     <!-- Settings Overhaul: New Section Names & Summaries -->
     <string name="settings_appearance">Izgled</string>
     <string name="settings_appearance_summary">Tema, boje, tamni način rada, vizualni efekti</string>
-    <string name="settings_timeline_albums">Vremenska crta i albumi</string>
-    <string name="settings_timeline_albums_summary">Izgled, grupiranje, format datuma, ponašanje albuma</string>
+    <string name="settings_photos_albums">Vremenska crta i albumi</string>
+    <string name="settings_photos_albums_summary">Izgled, grupiranje, format datuma, ponašanje albuma</string>
     <string name="settings_display_header">Zaslon</string>
     <string name="settings_media_viewer">Preglednik medija</string>
     <string name="settings_media_viewer_summary">Iskustvo pregledavanja, uređivač, reprodukcija videozapisa</string>
     <string name="settings_navigation">Navigacija</string>
     <string name="settings_navigation_summary">Početni zaslon, trake, ponašanje sučelja</string>
     <!-- Settings Overhaul: Extended Descriptions -->
-    <string name="monthly_timeline_description">Grupiraj sve svoje fotografije i videozapise po mjesecima umjesto po pojedinačnim datumima. Ovo daje kompaktniji pregled pri pregledavanju velikih knjižnica, ali gubite razdvajanje po danima.\n\nPromjena ove postavke ponovno će pokrenuti aplikaciju.</string>
+    <string name="monthly_photos_description">Grupiraj sve svoje fotografije i videozapise po mjesecima umjesto po pojedinačnim datumima. Ovo daje kompaktniji pregled pri pregledavanju velikih knjižnica, ali gubite razdvajanje po danima.\n\nPromjena ove postavke ponovno će pokrenuti aplikaciju.</string>
     <string name="group_similar_media_description">Automatski grupiraj povezane fotografije zajedno — RAW+JPG parove, uređene kopije i rafalne snimke. Kada je omogućeno, u mreži se prikazuje samo glavna fotografija; grupirane stavke pojavljuju se u pregledniku medija.</string>
     <!-- Group similar: sub-type toggles -->
     <string name="group_raw_jpg_title">RAW+JPG parovi</string>
@@ -553,7 +552,7 @@
     <string name="group_cloud_local_title">Oblak + lokalne kopije</string>
     <string name="group_cloud_local_summary">Grupiraj kopije iste datoteke iz oblaka i lokalne kopije. Prikazuje ikonu oblaka na minijaturi kako bi označila upareni par.</string>
     <string name="allow_gif_animation_description">Kada je omogućeno, GIF slike reproduciraju svoju animaciju izravno u mrežama vremenske crte i albuma. Onemogućite ovo za prikaz statičnih minijatura, što može smanjiti zastajkivanje u mapama s mnogo GIF-ova.</string>
-    <string name="hide_timeline_for_albums_description">Uklanja zaglavlja odjeljaka s datumom pri pregledavanju unutar albuma, prikazujući čišću kontinuiranu mrežu medija.</string>
+    <string name="hide_photos_for_albums_description">Uklanja zaglavlja odjeljaka s datumom pri pregledavanju unutar albuma, prikazujući čišću kontinuiranu mrežu medija.</string>
     <string name="merge_albums_by_name_description">Kombinira albume koji dijele isti naziv iz različitih lokacija za pohranu u jedan album. Korisno ako imate medije raspršene po internoj memoriji i SD kartici.</string>
     <string name="full_brightness_view_description">Automatski postavlja svjetlinu zaslona na maksimum prilikom pregledavanja fotografije ili videozapisa preko cijelog zaslona. Svjetlina se vraća na vašu normalnu razinu kada izađete iz preglednika.</string>
     <string name="show_date_header_description">Prikazuje datum i vrijeme trenutne fotografije na vrhu zaslona preglednika medija.</string>
@@ -573,7 +572,7 @@
     <string name="follow_system_theme_description">Kada je omogućeno, aplikacija automatski slijedi postavku svijetlog/tamnog načina rada vašeg uređaja. Onemogućite za ručni odabir svijetlog ili tamnog načina rada u nastavku.</string>
     <string name="dark_mode_description">Prisiljava aplikaciju da koristi tamni način rada bez obzira na postavku sustava. Dostupno samo kada je „Slijedi temu sustava” onemogućeno.</string>
     <string name="amoled_mode_description">Koristi čistu crnu pozadinu umjesto tamno sive, pružajući veći kontrast i štedeći bateriju na AMOLED zaslonima.</string>
-    <string name="timeline_layout_description">Odaberite kako su fotografije raspoređene u mreži vremenske crte. Uniformna mreža prikazuje minijature jednake veličine, dok mozaik raspored mijenja veličine za dinamičniji izgled.</string>
+    <string name="photos_layout_description">Odaberite kako su fotografije raspoređene u mreži vremenske crte. Uniformna mreža prikazuje minijature jednake veličine, dok mozaik raspored mijenja veličine za dinamičniji izgled.</string>
     <string name="favorite_icon_description">Odaberite gdje se ikona srca za omiljeno pojavljuje na minijaturama u mreži ili je potpuno sakrijte.</string>
     <string name="default_editor_description">Odaberite koja se aplikacija otvara kada dodirnete gumb za uređivanje. Možete koristiti ugrađeni uređivač ili bilo koji kompatibilni vanjski uređivač fotografija instaliran na vašem uređaju.</string>
     <string name="launch_screen_description">Odaberite koji se zaslon pojavljuje kada otvorite aplikaciju. Možete odabrati određeni zaslon ili dopustiti aplikaciji da zapamti zadnji koji ste koristili.</string>
@@ -831,7 +830,7 @@
     <string name="help_cat_basics">Osnove</string>
     <string name="help_cat_navigation">Navigacija</string>
     <string name="help_cat_personalization">Personalizacija</string>
-    <string name="help_cat_timeline_albums">Postavke vremenske crte i albuma</string>
+    <string name="help_cat_photos_albums">Postavke vremenske crte i albuma</string>
     <string name="help_cat_viewing">Pregledavanje fotografija i videozapisa</string>
     <string name="help_cat_viewer_actions">Radnje preglednika medija</string>
     <string name="help_cat_viewer_settings">Postavke preglednika medija</string>
@@ -977,7 +976,7 @@
     <string name="private_folder_security_custom">Prilagođena lozinka</string>
     <string name="private_folder_unlock">Otključajte privatnu mapu</string>
     <string name="private_folder_unlock_subtitle">Autentificirajte se za pristup privatnoj mapi</string>
-    <!-- Timeline Filter -->
+    <!-- Photos Filter -->
     <string name="filter">Filtar</string>
     <string name="filter_title">Filtar</string>
     <string name="filter_type">Vrsta</string>
@@ -997,7 +996,7 @@
     <string name="trash_restore_all">Vrati sve</string>
     <string name="trash_delete_all">Izbriši sve</string>
     <string name="favorites_info_title">Vaše omiljene stavke</string>
-    <string name="favorites_info_summary">Dugo pritisnite bilo koju fotografiju ili videozapis za odabir, a zatim dodirnite ikonu srca za dodavanje u omiljene stavke. Stavke dodane ovdje su prečac i neće biti uklonjene iz originalnog albuma.</string>
+    <string name="favorites_info_summary">Tap the heart on media to save them here.</string>
     <string name="favorites_group_by_date">Grupiraj po datumu</string>
     <string name="favorites_group_by_date_on">Grupirano po datumu</string>
     <string name="favorites_group_by_date_off">Prikazuje se sve</string>
@@ -1005,7 +1004,7 @@
     <string name="date_headers_title">Razdjelnici datuma</string>
     <string name="date_headers_summary">Prikaži ili sakrij razdjelnike datuma po sekcijama</string>
     <string name="date_headers_description">Razdjelnici datuma organiziraju vaše medije u grupe prema datumu. Omogućite ih ili onemogućite za svaku sekciju aplikacije.</string>
-    <string name="date_headers_timeline">Vremenska crta</string>
+    <string name="date_headers_photos">Vremenska crta</string>
     <string name="date_headers_albums">Albumi</string>
     <string name="date_headers_favorites">Omiljene stavke</string>
     <string name="date_headers_vault">Trezor</string>
@@ -1019,7 +1018,7 @@
     <string name="media_grouping_restart_note">Promjene se odmah primjenjuju u cijeloj aplikaciji</string>
     <string name="group_method_monthly">Mjesečno</string>
     <string name="group_method_yearly">Godišnje</string>
-    <string name="group_method_timeline">Vremenska crta</string>
+    <string name="group_method_photos">Vremenska crta</string>
     <string name="group_method_albums">Albumi</string>
     <string name="group_method_favorites">Omiljene stavke</string>
     <string name="group_method_vault">Trezor</string>
@@ -1332,3 +1331,5 @@
     <string name="cloud_net_external_hint">https://immich.example.com</string>
     <string name="cloud_net_remove">Ukloni</string>
 </resources>
+
+

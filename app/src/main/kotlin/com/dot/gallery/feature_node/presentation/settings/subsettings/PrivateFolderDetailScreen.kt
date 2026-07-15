@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -25,11 +25,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CreateNewFolder
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.FolderOff
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.rounded.CreateNewFolder
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.FolderOff
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -90,8 +90,8 @@ fun PrivateFolderDetailScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Icon(
-                        imageVector = if (isConfigured) Icons.Outlined.Folder
-                        else Icons.Outlined.FolderOff,
+                        imageVector = if (isConfigured) Icons.Rounded.Folder
+                        else Icons.Rounded.FolderOff,
                         contentDescription = null,
                         modifier = Modifier.size(28.dp),
                         tint = if (isConfigured) MaterialTheme.colorScheme.onPrimaryContainer
@@ -137,8 +137,8 @@ fun PrivateFolderDetailScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(
-                        imageVector = if (isConfigured) Icons.Outlined.Folder
-                        else Icons.Outlined.CreateNewFolder,
+                        imageVector = if (isConfigured) Icons.Rounded.Folder
+                        else Icons.Rounded.CreateNewFolder,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )
@@ -206,7 +206,7 @@ fun PrivateFolderDetailScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.VisibilityOff,
+                        imageVector = Icons.Rounded.VisibilityOff,
                         contentDescription = null,
                         modifier = Modifier.size(24.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
@@ -241,7 +241,7 @@ fun PrivateFolderDetailScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Visibility,
+                        imageVector = Icons.Rounded.Visibility,
                         contentDescription = null,
                         modifier = Modifier.size(24.dp),
                         tint = MaterialTheme.colorScheme.primary
@@ -266,5 +266,7 @@ fun PrivateFolderDetailScreen(
         }
     }
 }
+
+
 
 

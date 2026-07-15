@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.ignored.setup
+﻿package com.dot.gallery.feature_node.presentation.ignored.setup
 
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -26,11 +26,11 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Checklist
-import androidx.compose.material.icons.outlined.FilterNone
-import androidx.compose.material.icons.outlined.FolderCopy
-import androidx.compose.material.icons.outlined.PhotoAlbum
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.FilterNone
+import androidx.compose.material.icons.rounded.FolderCopy
+import androidx.compose.material.icons.rounded.PhotoAlbum
 import com.dot.gallery.core.presentation.components.SetupButton
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -204,13 +204,13 @@ private fun TypeSelectionStepContent(
     onAction: (IgnoredSetupAction) -> Unit
 ) {
     val albumsLabel = stringResource(R.string.setup_location_options_albums)
-    val timelineLabel = stringResource(R.string.setup_location_options_timeline)
+    val photosLabel = stringResource(R.string.setup_location_options_photos)
     val bothLabel = stringResource(R.string.setup_location_options_both)
 
-    val locationOptions = remember(albumsLabel, timelineLabel, bothLabel) {
+    val locationOptions = remember(albumsLabel, photosLabel, bothLabel) {
         mapOf(
             albumsLabel to IgnoredAlbum.ALBUMS_ONLY,
-            timelineLabel to IgnoredAlbum.TIMELINE_ONLY,
+            photosLabel to IgnoredAlbum.TIMELINE_ONLY,
             bothLabel to IgnoredAlbum.ALBUMS_AND_TIMELINE,
         )
     }
@@ -306,7 +306,7 @@ private fun TypeSelectionStepContent(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     TypeOptionCard(
-                        icon = Icons.Outlined.PhotoAlbum,
+                        icon = Icons.Rounded.PhotoAlbum,
                         title = stringResource(R.string.setup_location_types_single),
                         isSelected = uiState.type is IgnoredType.SINGLE,
                         onClick = {
@@ -320,7 +320,7 @@ private fun TypeSelectionStepContent(
                         }
                     )
                     TypeOptionCard(
-                        icon = Icons.Outlined.FolderCopy,
+                        icon = Icons.Rounded.FolderCopy,
                         title = stringResource(R.string.setup_location_types_multiple),
                         isSelected = uiState.type is IgnoredType.MULTIPLE,
                         onClick = {
@@ -772,20 +772,20 @@ private fun ConfirmationStepContent(
     onAction: (IgnoredSetupAction) -> Unit
 ) {
     val albumsText = stringResource(R.string.albums)
-    val timelineText = stringResource(R.string.timeline)
-    val albumsAndTimelineText = stringResource(R.string.albums_and_timeline)
+    val photosText = stringResource(R.string.photos)
+    val albumsAndPhotosText = stringResource(R.string.albums_and_photos)
 
     val locationText by remember(
         uiState.location,
         albumsText,
-        timelineText,
-        albumsAndTimelineText
+        photosText,
+        albumsAndPhotosText
     ) {
         derivedStateOf {
             when (uiState.location) {
                 IgnoredAlbum.ALBUMS_ONLY -> albumsText
-                IgnoredAlbum.TIMELINE_ONLY -> timelineText
-                IgnoredAlbum.ALBUMS_AND_TIMELINE -> albumsAndTimelineText
+                IgnoredAlbum.TIMELINE_ONLY -> photosText
+                IgnoredAlbum.ALBUMS_AND_TIMELINE -> albumsAndPhotosText
                 else -> "Unknown"
             }
         }
@@ -804,8 +804,8 @@ private fun ConfirmationStepContent(
     val typeIcon by remember(uiState.type) {
         derivedStateOf {
             when (uiState.type) {
-                is IgnoredType.SINGLE -> Icons.Outlined.PhotoAlbum
-                is IgnoredType.MULTIPLE -> Icons.Outlined.FolderCopy
+                is IgnoredType.SINGLE -> Icons.Rounded.PhotoAlbum
+                is IgnoredType.MULTIPLE -> Icons.Rounded.FolderCopy
                 is IgnoredType.REGEX -> GalleryIcons.RegularExpression
             }
         }
@@ -889,7 +889,7 @@ private fun ConfirmationStepContent(
                 ConfirmationCard(
                     title = stringResource(R.string.setup_confirmation_where),
                     value = locationText,
-                    icon = Icons.Outlined.FilterNone
+                    icon = Icons.Rounded.FilterNone
                 )
             }
 
@@ -905,7 +905,7 @@ private fun ConfirmationStepContent(
                 ConfirmationCard(
                     title = stringResource(R.string.setup_confirmation_matched),
                     value = matchedText,
-                    icon = Icons.Outlined.Checklist,
+                    icon = Icons.Rounded.Checklist,
                     extra = extraMatchedText
                 )
             }
@@ -1196,3 +1196,5 @@ private fun AlbumSelectionTabletPreview() {
         )
     }
 }
+
+

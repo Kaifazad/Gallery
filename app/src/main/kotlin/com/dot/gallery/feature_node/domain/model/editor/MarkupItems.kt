@@ -1,9 +1,9 @@
-package com.dot.gallery.feature_node.domain.model.editor
+﻿package com.dot.gallery.feature_node.domain.model.editor
 
 import android.os.Parcelable
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.PanTool
-import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material.icons.rounded.PanTool
+import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -43,8 +43,9 @@ enum class MarkupItems : Parcelable {
             Stylus -> DotIcons.Stylus
             Highlighter -> DotIcons.InkHighlighter
             Marker -> DotIcons.InkMarker
-            Text -> Icons.Outlined.TextFields
+            Text -> Icons.Rounded.TextFields
             Eraser -> DotIcons.Ink_Eraser
-            Pan -> Icons.Outlined.PanTool
+            Pan -> Icons.Rounded.PanTool
         }
 }
+

@@ -28,7 +28,7 @@ import com.dot.gallery.feature_node.domain.util.EventHandler
 
 /**
  * Software-decoded image formats with no hardware decoder. They are expensive to decode, so the
- * timeline renderer avoids the extra 0.4x thumbnail pass for them (which would decode twice).
+ * photos renderer avoids the extra 0.4x thumbnail pass for them (which would decode twice).
  */
 private val HEAVY_CODEC_EXTENSIONS = listOf(
     ".heic", ".heif", ".avif", ".avis", ".jxl", ".tiff", ".tif", ".psd", ".jp2", ".j2k"

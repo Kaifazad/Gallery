@@ -50,7 +50,7 @@
     <string name="pinned_albums_title">ピン留めされたアルバム</string>
     <string name="unpin">ピンを外す</string>
     <string name="pin">ピン留め</string>
-    <string name="nav_timeline">Photos</string>
+    <string name="nav_photos">Photos</string>
     <string name="location_cd">メディアの位置情報</string>
     <string name="location_map_cd">地図</string>
     <string name="show_in_app">Show in app</string>
@@ -82,7 +82,7 @@
     <string name="settings_dark_mode_title">ダークモードを使用</string>
     <string name="selection_dialog_close_cd">選択ダイアログを閉じる</string>
     <string name="edit">編集</string>
-    <string name="trash_deletion_warning">削除した写真やビデオは30日後に削除されます。</string>
+    <string name="trash_deletion_warning">Items are permanently deleted after 30 days.</string>
     <string name="open_with">別のアプリで開く…</string>
     <string name="select">選択</string>
     <string name="photos_and_videos">写真と動画</string>
@@ -99,12 +99,12 @@
     <string name="reset">リセット</string>
     <string name="set_wallpaper">壁紙</string>
     <string name="set_wallpaper_error">壁紙を設定出来ません。利用できるアプリがありません!</string>
-    <string name="monthly_timeline_title">月間のタイムライン</string>
-    <string name="monthly_timeline_summary">タイムラインを日付ごとではなく月ごとにグループ化する (アプリの再起動が必要)</string>
-    <string name="timeline_layout_type">タイムラインのレイアウト</string>
-    <string name="timeline_layout_type_summary">均一なグリッドまたはモザイクレイアウトから選択</string>
-    <string name="timeline_layout_grid">グリッド</string>
-    <string name="timeline_layout_mosaic">モザイク</string>
+    <string name="monthly_photos_title">月間のタイムライン</string>
+    <string name="monthly_photos_summary">タイムラインを日付ごとではなく月ごとにグループ化する (アプリの再起動が必要)</string>
+    <string name="photos_layout_type">タイムラインのレイアウト</string>
+    <string name="photos_layout_type_summary">均一なグリッドまたはモザイクレイアウトから選択</string>
+    <string name="photos_layout_grid">グリッド</string>
+    <string name="photos_layout_mosaic">モザイク</string>
     <string name="group_similar_media_title">似たような写真をグループ化</string>
     <string name="group_similar_media_summary">RAW+JPGペアをグループ化、編集し、写真をまとめてタイムラインとアルバムに表示します</string>
     <string name="allow_gif_animation_title">グリッドでGIFをアニメーション化</string>
@@ -156,8 +156,8 @@
     <string name="auto_contrast_description">画面を継続的にサンプリングして画像の明るさを検知し、それに応じてメディアビューアーのUIの色を調整します。暗い領域では、ボタンやアイコンは暗い背景に対して白く表示されます。明るい領域では、明るい背景に対して黒く表示されます。ライトテーマとダークテーマの両方で機能します。ステータスバーのアイコンも、背後の画像の明るさに合わせて変化します。 メディアのズーム、パン、スワイプ操作に合わせて、リアルタイムで更新されます。</string>
     <string name="old_navbar">マテリアルナビゲーションを使用</string>
     <string name="old_navbar_summary">古いナビゲーションバーの UI を表示する (大きい画面用にレールを使用)</string>
-    <string name="hide_timeline_for_albums">アルバムのタイムラインを非表示</string>
-    <string name="hide_timeline_for_album_summary">アルバムを開くときに、日付のヘッダーを非表示にします</string>
+    <string name="hide_photos_for_albums">アルバムのタイムラインを非表示</string>
+    <string name="hide_photos_for_album_summary">アルバムを開くときに、日付のヘッダーを非表示にします</string>
     <string name="allow_vibrations">バイブレーションを許可</string>
     <string name="allow_vibrations_summary">特定のアクションやジェスチャーを実行する際に、振動でフィードバックできるようにします</string>
     <string name="album_name">アルバム名</string>
@@ -195,9 +195,8 @@
     <string name="favorite">お気に入り</string>
     <string name="set_default_launch_screen">デフォルトの起動画面を設定</string>
     <string name="use_last_opened_screen">最後に開いた画面を使用する</string>
-    <string name="timeline">Photos</string>
     <string name="albums">アルバム</string>
-    <string name="launch_on_timeline">タイムラインで起動</string>
+    <string name="launch_on_photos">タイムラインで起動</string>
     <string name="launch_on_albums">アルバムで起動</string>
     <string name="launch_auto">アプリを閉じたときの最後の画面を起動</string>
     <string name="set_default_screen">デフォルトの画面を設定</string>
@@ -229,7 +228,7 @@
     <string name="delete_vault">保管庫を削除</string>
     <string name="unknown_vault">不明な保管庫</string>
     <string name="hide">隠す</string>
-    <string name="ignored_albums_text">メインタイムライン、アルバムタブ、またはその両方で表示したくないアルバムを選択してください。\n\n個別のアルバムを選択するか、wildcardパターンを作成して、それに一致するアルバムを自動的に非表示にすることができます。</string>
+    <string name="ignored_albums_text">Hide albums from Photos or Albums tabs.\nSelect individual albums or use a wildcard.</string>
     <string name="no_ignored_albums">非表示にされたアルバムがありません</string>
     <string name="wildcard_summary_first">ワイルドカード: %1$s\n一致したアルバム: %2$s</string>
     <string name="matched_albums">"一致したアルバム: %1$s"</string>
@@ -240,7 +239,7 @@
     <string name="setup_location_location_title">どこを無視しますか</string>
     <string name="setup_location_location_subtitle">アルバムとそのコンテンツは、場所の設定によって非表示になります。</string>
     <string name="setup_location_options_albums">アルバム</string>
-    <string name="setup_location_options_timeline">タイムライン</string>
+    <string name="setup_location_options_photos">タイムライン</string>
     <string name="setup_location_options_both">両方</string>
     <string name="setup_location_type_title">誰を無視しますか</string>
     <string name="setup_location_type_subtitle">単一のアルバムを選択することも、複数のアルバムにマッチするRegexパターンを作成することもできます。</string>
@@ -287,7 +286,7 @@
     <string name="action_continue">続行</string>
     <string name="edit_location">場所を編集</string>
     <string name="edit_albums">アルバムを編集</string>
-    <string name="albums_and_timeline">アルバムとタイムラインの両方</string>
+    <string name="albums_and_photos">アルバムとタイムラインの両方</string>
     <string name="filter_type_date">日時</string>
     <string name="filter_type_name">名前</string>
     <string name="sort">並び替え</string>
@@ -520,7 +519,7 @@
     <string name="resolution_with_mp">%1$d × %2$d • %3$s MP</string>
     <string name="ppi">PPI</string>
     <string name="ppcm">PPCM</string>
-    <string name="ppi_resolution_string">" • %.1f × %.1f %s"</string>
+    <string name="ppi_resolution_string" formatted="false">" • %.1f × %.1f %s"</string>
     <string name="at_kbps">" %1$s で"</string>
     <string name="video_fps">%.1f fps</string>
     <string name="collecting_metadata">メタデータを収集しています…</string>
@@ -533,15 +532,15 @@
     <!-- Settings Overhaul: New Section Names & Summaries -->
     <string name="settings_appearance">外観</string>
     <string name="settings_appearance_summary">テーマ、色、ダークモード、視覚効果</string>
-    <string name="settings_timeline_albums">タイムライン &amp; アルバム</string>
-    <string name="settings_timeline_albums_summary">レイアウト、グループ化、日付形式、アルバムの動作</string>
+    <string name="settings_photos_albums">タイムライン &amp; アルバム</string>
+    <string name="settings_photos_albums_summary">レイアウト、グループ化、日付形式、アルバムの動作</string>
     <string name="settings_display_header">Display</string>
     <string name="settings_media_viewer">メディアビューアー</string>
     <string name="settings_media_viewer_summary">エクスペリエンス、エディター、ビデオの再生</string>
     <string name="settings_navigation">ナビゲーション</string>
     <string name="settings_navigation_summary">画面、バー、インターフェースの動作</string>
     <!-- Settings Overhaul: Extended Descriptions -->
-    <string name="monthly_timeline_description">個々の日付ではなく月ごとにすべての写真とビデオをグループ化します。 これにより、大規模なライブラリを閲覧する際の概要がよりコンパクトになりますが、日毎の区切りは失われます。\n\nこの設定を変更するとアプリが再起動します。</string>
+    <string name="monthly_photos_description">個々の日付ではなく月ごとにすべての写真とビデオをグループ化します。 これにより、大規模なライブラリを閲覧する際の概要がよりコンパクトになりますが、日毎の区切りは失われます。\n\nこの設定を変更するとアプリが再起動します。</string>
     <string name="group_similar_media_description">関連する写真を自動的にグループ化する — RAW+JPGペア、編集済みコピー、バーストシーケンス。 有効にすると、メインの写真のみがグリッドに表示されます。グループ化された項目がメディア ビューアーに表示されます。</string>
     <!-- Group similar: sub-type toggles -->
     <string name="group_raw_jpg_title">RAW+JPG ペア</string>
@@ -553,7 +552,7 @@
     <string name="group_cloud_local_title">Cloud + local copies</string>
     <string name="group_cloud_local_summary">Groups cloud and local copies of the same file. Shows a cloud badge on the thumbnail to indicate a matched pair.</string>
     <string name="allow_gif_animation_description">有効にすると、GIF 画像はタイムラインとアルバムのグリッドで直接アニメーションを再生します。 これを無効にすると、多くのGIFを持つフォルダのラグを減らすことができる代わりに、固定サムネイルを表示します。</string>
-    <string name="hide_timeline_for_albums_description">アルバム内の日付セクションのヘッダーを削除し、メディアの継続的なグリッドを表示します。</string>
+    <string name="hide_photos_for_albums_description">アルバム内の日付セクションのヘッダーを削除し、メディアの継続的なグリッドを表示します。</string>
     <string name="merge_albums_by_name_description">異なるストレージの場所から同じ名前が一致するアルバムを一つのアルバムにまとめます。 メディアが内部ストレージとSDカードに広がっている場合に便利です。</string>
     <string name="full_brightness_view_description">写真やビデオをフルスクリーンで表示するときに画面の明るさを自動的に最大に設定します。 ビューアーから離れると、通常の明るさに戻ります。</string>
     <string name="show_date_header_description">メディアビューアーの上部に、写真の日付と時刻を表示します。</string>
@@ -573,7 +572,7 @@
     <string name="follow_system_theme_description">有効にすると、アプリはデバイスのライト/ダークモードの設定に従います。無効にすると、下のダークモードを使用のトグルで選択します。</string>
     <string name="dark_mode_description">システム設定にかかわらず、アプリをダークモードで強制的に表示します。「システムテーマに従う」が無効になっている場合のみ利用可能です。</string>
     <string name="amoled_mode_description">暗い灰色の代わりに純粋な黒の背景を使用し、AMOLED画面に高いコントラストとバッテリー節約を提供します。</string>
-    <string name="timeline_layout_description">タイムライングリッドで写真の配置方法を選択します。 均一なグリッドには等しいサイズのサムネイルが表示され、モザイクのレイアウトはよりダイナミックな外観でサイズが異なります。</string>
+    <string name="photos_layout_description">タイムライングリッドで写真の配置方法を選択します。 均一なグリッドには等しいサイズのサムネイルが表示され、モザイクのレイアウトはよりダイナミックな外観でサイズが異なります。</string>
     <string name="favorite_icon_description">グリッド内のサムネイルにお気に入りのハートアイコンが表示される場所を選択するか、完全に非表示にします。</string>
     <string name="default_editor_description">編集ボタンをタップしたときに開くアプリを選択します。 内蔵エディターまたはお使いのデバイスにインストールされている互換性のある外部フォトエディターを使用できます。</string>
     <string name="launch_screen_description">アプリを開いたときに表示される画面を選択します。特定の画面を選択するか、最後に使用した画面をアプリに記憶させることができます。</string>
@@ -827,7 +826,7 @@
     <string name="help_cat_basics">基本</string>
     <string name="help_cat_navigation">ナビゲーション</string>
     <string name="help_cat_personalization">カスタマイズ</string>
-    <string name="help_cat_timeline_albums">タイムライン &amp; アルバム設定</string>
+    <string name="help_cat_photos_albums">タイムライン &amp; アルバム設定</string>
     <string name="help_cat_viewing">写真 &amp; ビデオ表示</string>
     <string name="help_cat_viewer_actions">メディアビューアーの操作</string>
     <string name="help_cat_viewer_settings">メディアビューアーの設定</string>
@@ -973,7 +972,7 @@
     <string name="private_folder_security_custom">カスタムパスワード</string>
     <string name="private_folder_unlock">プライベートフォルダーをロック解除</string>
     <string name="private_folder_unlock_subtitle">プライベートフォルダーにアクセスするには認証を行ってください</string>
-    <!-- Timeline Filter -->
+    <!-- Photos Filter -->
     <string name="filter">フィルター</string>
     <string name="filter_title">フィルター</string>
     <string name="filter_type">種類</string>
@@ -989,11 +988,11 @@
     <string name="show_filter_button_description">タイムライン画面の検索バー内にフィルターアイコンを表示します。 それをタップすると、メディアタイプ、お気に入り、年、またはアルバムでギャラリーを絞り込むことができるシートが開きます。</string>
     <string name="show_searchbar_favorite_button">Favorite button</string>
     <string name="show_searchbar_favorite_button_summary">Show favorite button next to search bar</string>
-    <string name="show_searchbar_favorite_button_description">Shows a heart button next to the search bar on the timeline screen. Tap it to quickly open your favorites collection.</string>
+    <string name="show_searchbar_favorite_button_description">Shows a heart button next to the search bar on the photos screen. Tap it to quickly open your favorites collection.</string>
     <string name="trash_restore_all">すべて復元</string>
     <string name="trash_delete_all">すべて削除</string>
     <string name="favorites_info_title">あなたのお気に入り</string>
-    <string name="favorites_info_summary">写真や動画を長押しして選択し、ハートアイコンをタップすると、お気に入りに追加できます。ここへ追加されたアイテムはショートカットであり、元のアルバムからは削除されません。</string>
+    <string name="favorites_info_summary">Tap the heart on media to save them here.</string>
     <string name="favorites_group_by_date">Group by date</string>
     <string name="favorites_group_by_date_on">Grouped by date</string>
     <string name="favorites_group_by_date_off">Showing all</string>
@@ -1001,7 +1000,7 @@
     <string name="date_headers_title">Date separators</string>
     <string name="date_headers_summary">Show or hide date separators per section</string>
     <string name="date_headers_description">Date separators organize your media into groups by date. Enable or disable them for each section of the app.</string>
-    <string name="date_headers_timeline">Timeline</string>
+    <string name="date_headers_photos">Photos</string>
     <string name="date_headers_albums">Albums</string>
     <string name="date_headers_favorites">Favorites</string>
     <string name="date_headers_vault">Vault</string>
@@ -1015,7 +1014,7 @@
     <string name="media_grouping_restart_note">Changes apply instantly across the app</string>
     <string name="group_method_monthly">Monthly</string>
     <string name="group_method_yearly">Yearly</string>
-    <string name="group_method_timeline">Timeline</string>
+    <string name="group_method_photos">Photos</string>
     <string name="group_method_albums">Albums</string>
     <string name="group_method_favorites">Favorites</string>
     <string name="group_method_vault">Vault</string>
@@ -1117,7 +1116,7 @@
     <string name="cloud_archive">Archive</string>
     <string name="cloud_archive_empty">No archived items</string>
     <string name="cloud_archive_info_title">Archive</string>
-    <string name="cloud_archive_info_summary">Archived photos and videos are hidden from your timeline but can still be found here</string>
+    <string name="cloud_archive_info_summary">Archived photos and videos are hidden from your photos but can still be found here</string>
     <string name="cloud_shared_links">Shared Links</string>
     <string name="cloud_shared_links_empty">No shared links</string>
     <string name="cloud_shared_links_delete_title">Delete shared link</string>
@@ -1328,3 +1327,5 @@
     <string name="cloud_net_external_hint">https://immich.example.com</string>
     <string name="cloud_net_remove">Remove</string>
 </resources>
+
+

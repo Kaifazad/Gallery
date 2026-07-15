@@ -21,7 +21,7 @@ import java.io.InputStream
  * Glide [ResourceDecoder]s for formats Android cannot decode natively. They detect the format by
  * magic bytes (MIME from MediaStore/MimeTypeMap is unreliable for these) and delegate decoding to
  * the shared decoder cores. Registered on the InputStream -> Bitmap path so they work for both the
- * timeline grid and album covers.
+ * photos grid and album covers.
  */
 
 private fun InputStream.peek(count: Int): Pair<ByteArray, Int> {

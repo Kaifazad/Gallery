@@ -13,7 +13,7 @@ import com.dot.gallery.feature_node.domain.model.MediaState
 import com.dot.gallery.feature_node.domain.model.LockedAlbum
 import com.dot.gallery.feature_node.domain.model.MergedSubfolderAlbum
 import com.dot.gallery.feature_node.domain.model.PinnedAlbum
-import com.dot.gallery.feature_node.domain.model.TimelineSettings
+import com.dot.gallery.feature_node.domain.model.PhotosSettings
 import com.dot.gallery.feature_node.domain.model.Vault
 import com.dot.gallery.feature_node.domain.model.VaultState
 import kotlinx.coroutines.flow.Flow
@@ -43,7 +43,7 @@ interface MediaDistributor {
     /**
      * Settings
      */
-    val settingsFlow: StateFlow<TimelineSettings?>
+    val settingsFlow: StateFlow<PhotosSettings?>
 
     /**
      * Albums
@@ -57,8 +57,8 @@ interface MediaDistributor {
     /**
      * Media
      */
-    val timelineMediaFlow: SharedFlow<MediaState<Media.UriMedia>>
-    fun albumTimelineMediaFlow(albumId: Long): StateFlow<MediaState<Media.UriMedia>>
+    val photosMediaFlow: SharedFlow<MediaState<Media.UriMedia>>
+    fun albumPhotosMediaFlow(albumId: Long): StateFlow<MediaState<Media.UriMedia>>
     val favoritesMediaFlow: SharedFlow<MediaState<Media.UriMedia>>
     val trashMediaFlow: SharedFlow<MediaState<Media.UriMedia>>
 

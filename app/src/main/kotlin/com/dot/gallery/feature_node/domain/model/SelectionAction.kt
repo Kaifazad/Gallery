@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -7,18 +7,18 @@ package com.dot.gallery.feature_node.domain.model
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Collections
-import androidx.compose.material.icons.outlined.CopyAll
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.EnhancedEncryption
-import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Collections
+import androidx.compose.material.icons.rounded.CopyAll
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.EnhancedEncryption
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.automirrored.outlined.RotateRight
-import androidx.compose.material.icons.outlined.SelectAll
-import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.rounded.SelectAll
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.dot.gallery.R
 import kotlinx.serialization.Serializable
@@ -46,7 +46,7 @@ enum class SelectionAction(
     val maxSelection: Int = Int.MAX_VALUE,
     val requiresCondition: ActionCondition = ActionCondition.NONE,
 ) {
-    // ── Top addon actions ──
+    // â”€â”€ Top addon actions â”€â”€
     CLOSE(
         labelRes = R.string.selection_dialog_close_cd,
         descriptionRes = R.string.action_desc_close,
@@ -65,14 +65,14 @@ enum class SelectionAction(
         maxSelection = 1,
     ),
 
-    // ── Middle actions ──
+    // â”€â”€ Middle actions â”€â”€
     COLLECTION(
         labelRes = R.string.add_to_collection,
         descriptionRes = R.string.action_desc_collection,
         zone = ActionZone.MIDDLE,
     ),
 
-    // ── Bottom bar actions ──
+    // â”€â”€ Bottom bar actions â”€â”€
     SHARE(
         labelRes = R.string.share,
         descriptionRes = R.string.action_desc_share,
@@ -123,19 +123,19 @@ enum class SelectionAction(
 
     val icon: ImageVector
         get() = when (this) {
-            CLOSE -> Icons.Outlined.Close
-            SELECT_ALL -> Icons.Outlined.SelectAll
-            INFO -> Icons.Outlined.Info
-            SHARE -> Icons.Outlined.Share
-            FAVORITE -> Icons.Outlined.FavoriteBorder
-            COLLECTION -> Icons.Outlined.Collections
-            COPY -> Icons.Outlined.CopyAll
+            CLOSE -> Icons.Rounded.Close
+            SELECT_ALL -> Icons.Rounded.SelectAll
+            INFO -> Icons.Rounded.Info
+            SHARE -> Icons.Rounded.Share
+            FAVORITE -> Icons.Rounded.Favorite
+            COLLECTION -> Icons.Rounded.Collections
+            COPY -> Icons.Rounded.CopyAll
             MOVE -> Icons.AutoMirrored.Outlined.DriveFileMove
-            TRASH -> Icons.Outlined.DeleteOutline
-            ADD_TO_VAULT -> Icons.Outlined.EnhancedEncryption
-            EDIT -> Icons.Outlined.Edit
+            TRASH -> Icons.Rounded.Delete
+            ADD_TO_VAULT -> Icons.Rounded.EnhancedEncryption
+            EDIT -> Icons.Rounded.Edit
             ROTATE -> Icons.AutoMirrored.Outlined.RotateRight
-            DOWNLOAD -> Icons.Outlined.Download
+            DOWNLOAD -> Icons.Rounded.Download
         }
 }
 
@@ -176,3 +176,7 @@ data class SelectionSheetConfig(
         )
     }
 }
+
+
+
+

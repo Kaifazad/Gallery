@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">Gallery</string>
     <string name="app_name_gallery">Gallery</string>
     <string name="change_app_name">App name</string>
@@ -43,13 +43,23 @@
     <string name="back_cd">Back</string>
     <string name="settings_title">Settings</string>
     <string name="settings_general">General</string>
+    <string name="about">About</string>
+    <string name="about_summary">Version, developer &amp; source</string>
+    <string name="updates">Updates</string>
+    <string name="updates_summary">Release notes &amp; bug fixes</string>
+    <string name="report_bug">Report a Bug</string>
+    <string name="report_bug_summary">Report issues or request features</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="privacy_policy_summary">How we handle your data</string>
+    <string name="widget">Widget</string>
+    <string name="widget_summary">Add home screen widget</string>
     <string name="settings_trash_title">Use trash can</string>
-    <string name="settings_trash_summary">Store deleted media for 30 days.\nDeleting media will result in a permanent loss if disabled.</string>
+    <string name="settings_trash_summary">Store deleted media for 30 days.</string>
     <string name="move_album_to_trash">Move album to trash</string>
     <string name="pinned_albums_title">Pinned Albums</string>
     <string name="unpin">Unpin</string>
     <string name="pin">Pin</string>
-    <string name="nav_timeline">Photos</string>
+    <string name="nav_photos">Photos</string>
     <string name="location_cd">Media Location</string>
     <string name="media_location" translatable="false">@string/location_cd</string>
     <string name="location_map_cd">Location Map</string>
@@ -82,7 +92,7 @@
     <string name="settings_dark_mode_title">Dark mode</string>
     <string name="selection_dialog_close_cd">Close selection dialog</string>
     <string name="edit">Edit</string>
-    <string name="trash_deletion_warning">Photos and videos you delete will be removed after 30 days.</string>
+    <string name="trash_deletion_warning">Items are permanently deleted after 30 days.</string>
     <string name="open_with">Open with</string>
     <string name="select">Select</string>
     <string name="photos_and_videos">Photos and Videos</string>
@@ -99,16 +109,16 @@
     <string name="reset">Reset</string>
     <string name="set_wallpaper">Wallpaper</string>
     <string name="set_wallpaper_error">Can\'t set wallpaper, no app available!</string>
-    <string name="monthly_timeline_title">Monthly Timeline</string>
-    <string name="monthly_timeline_summary">Group the timeline monthly instead of per date (Restarts the app)</string>
-    <string name="timeline_layout_type">Timeline layout</string>
-    <string name="timeline_layout_type_summary">Choose between a uniform grid or a mosaic layout</string>
-    <string name="timeline_layout_grid">Grid</string>
-    <string name="timeline_layout_mosaic">Mosaic</string>
+    <string name="monthly_photos_title">Monthly Photos</string>
+    <string name="monthly_photos_summary">Group the photos monthly instead of per date (Restarts the app)</string>
+    <string name="photos_layout_type">Photos layout</string>
+    <string name="photos_layout_type_summary">Choose between a uniform grid or a mosaic layout</string>
+    <string name="photos_layout_grid">Grid</string>
+    <string name="photos_layout_mosaic">Mosaic</string>
     <string name="group_similar_media_title">Group similar photos</string>
-    <string name="group_similar_media_summary">Group RAW+JPG pairs, edits and burst photos together in the timeline and albums</string>
+    <string name="group_similar_media_summary">Group RAW+JPG pairs, edits and burst photos together in the photos and albums</string>
     <string name="allow_gif_animation_title">Animate GIFs in grid</string>
-    <string name="allow_gif_animation_summary">Play GIF animations in the timeline and album grid. Disable to reduce lag in folders with many GIFs</string>
+    <string name="allow_gif_animation_summary">Play GIF animations in the photos and album grid. Disable to reduce lag in folders with many GIFs</string>
     <string name="amoled_mode_title">AMOLED mode</string>
     <string name="amoled_mode_summary">Use a pitch-black background</string>
     <string name="use_system_font_title">Use system font</string>
@@ -123,7 +133,7 @@
     <string name="dialog_delete">Deleting Permanently</string>
     <string name="s_items">%1$s items</string>
     <string name="trashing_items">Trashing %1$s items..</string>
-    <string name="deleting_items">Deleting %1$s items…</string>
+    <string name="deleting_items">Deleting %1$s itemsâ€¦</string>
     <string name="long_press_to_remove">Long press to remove</string>
     <string name="dialog_from_trash">Restoring from Trash</string>
     <string name="restoring_items">Restoring %1$s items..</string>
@@ -156,8 +166,8 @@
     <string name="auto_contrast_description">Continuously samples the screen to detect image brightness and adjusts media viewer UI colors accordingly. Over dark regions, buttons and icons appear white with a dark backdrop. Over bright regions, they switch to black with a light backdrop. Works in both light and dark themes. Status bar icons also adapt to match the image brightness behind them. Updates in real-time as you zoom, pan, and swipe between media.</string>
     <string name="old_navbar">Use Material Navigation</string>
     <string name="old_navbar_summary">Show the old navigation bar UI (with rails for bigger screens)</string>
-    <string name="hide_timeline_for_albums">Hide timeline for albums</string>
-    <string name="hide_timeline_for_album_summary">Hides date headers when opening an album</string>
+    <string name="hide_photos_for_albums">Hide photos for albums</string>
+    <string name="hide_photos_for_album_summary">Hides date headers when opening an album</string>
     <string name="allow_vibrations">Allow vibrations</string>
     <string name="allow_vibrations_summary">Allow sending feedback as vibrations while performing some actions or gestures</string>
     <string name="album_name">Album Name</string>
@@ -195,9 +205,8 @@
     <string name="favorite">Favorite</string>
     <string name="set_default_launch_screen">Set default launch screen</string>
     <string name="use_last_opened_screen">Use last opened screen</string>
-    <string name="timeline">Photos</string>
     <string name="albums">Albums</string>
-    <string name="launch_on_timeline">Launch on Timeline</string>
+    <string name="launch_on_photos">Launch on Photos</string>
     <string name="launch_on_albums">Launch on Albums</string>
     <string name="launch_auto">Launch last screen when the app was closed</string>
     <string name="set_default_screen">Set default screen</string>
@@ -229,7 +238,7 @@
     <string name="delete_vault">Delete Vault</string>
     <string name="unknown_vault">Unknown Vault</string>
     <string name="hide">Hide</string>
-    <string name="ignored_albums_text">Select what albums you would like to not see in the main Timeline, in the Albums tab or both.\n\nYou can either select individual albums or create a wildcard pattern to automatically hide any albums that matches it.</string>
+    <string name="ignored_albums_text">Hide albums from Photos or Albums tabs.\nSelect individual albums or use a wildcard.</string>
     <string name="no_ignored_albums">No ignored albums</string>
     <string name="wildcard_summary_first">Wildcard: %1$s\nMatched albums: %2$s</string>
     <string name="matched_albums">"Matched albums: %1$s"</string>
@@ -238,9 +247,9 @@
     <string name="apply">Apply</string>
     <string name="setup_location_title">Options</string>
     <string name="setup_location_location_title">Where should be ignored</string>
-    <string name="setup_location_location_subtitle">The album and it’s content will be hidden depending where the location is set</string>
+    <string name="setup_location_location_subtitle">The album and itâ€™s content will be hidden depending where the location is set</string>
     <string name="setup_location_options_albums">Albums</string>
-    <string name="setup_location_options_timeline">Timeline</string>
+    <string name="setup_location_options_photos">Photos</string>
     <string name="setup_location_options_both">Both</string>
     <string name="setup_location_type_title">Who should be ignored</string>
     <string name="setup_location_type_subtitle">You can select a single album, multiple albums, or create a Regex pattern to match multiple</string>
@@ -287,7 +296,7 @@
     <string name="action_continue">Continue</string>
     <string name="edit_location">Edit Location</string>
     <string name="edit_albums">Edit Albums</string>
-    <string name="albums_and_timeline">Both Albums and Timeline</string>
+    <string name="albums_and_photos">Both Albums and Photos</string>
     <string name="filter_type_date">Date</string>
     <string name="filter_type_name">Name</string>
     <string name="sort">Sort</string>
@@ -322,7 +331,7 @@
     <string name="view_all_metadata">View all metadata</string>
     <string name="all_metadata">All Metadata</string>
     <string name="no_metadata_found">No metadata found</string>
-    <string name="loading_metadata">Loading metadata…</string>
+    <string name="loading_metadata">Loading metadataâ€¦</string>
     <string name="categorise_your_media">Categorise your media</string>
     <string name="disclaimer_classification">Your media is not uploaded to any server, all classification is done locally on your device using ONNX Runtime with a pre-trained model available in the app\'s assets.</string>
     <string name="ai_category">Smart Features</string>
@@ -332,13 +341,13 @@
     <string name="ai_models_manager">AI Models Manager</string>
     <string name="ai_models_download">Download AI Models</string>
     <string name="ai_models_download_summary">Download AI models for image search and classification (~147 MB)</string>
-    <string name="ai_models_downloading">Downloading AI Models…</string>
+    <string name="ai_models_downloading">Downloading AI Modelsâ€¦</string>
     <string name="ai_models_ready_summary">AI-powered search and classification are available</string>
     <string name="ai_models_error">AI Model Error</string>
     <string name="ai_models_delete">Delete AI Models</string>
     <string name="ai_models_delete_confirm">Are you sure you want to delete the AI models? You will need to download them again to use AI features.</string>
     <string name="ai_models_size">Model size: %s</string>
-    <string name="ai_models_unavailable">Unavailable — Requires AI Models Feature</string>
+    <string name="ai_models_unavailable">Unavailable â€” Requires AI Models Feature</string>
     <string name="ai_models_description">AI models enable intelligent image search and automatic media classification. The app uses CLIP (Contrastive Language-Image Pretraining) models in ONNX format to understand the content of your photos.</string>
     <string name="ai_models_privacy_description">All AI processing is performed entirely on your device. No images, search queries, or classification data ever leave your phone. The models run locally using ONNX Runtime and do not require an internet connection once downloaded. Your media remains fully private.</string>
     <string name="ai_models_source">Source</string>
@@ -393,8 +402,8 @@
     <string name="sensitivity_exact">Exact</string>
     <string name="sensitivity_exact_desc">Near-perfect matches only</string>
     <string name="fine_tune">Fine-tune</string>
-    <string name="category_created">Category created — classifying photos…</string>
-    <string name="category_updated">Category updated — reclassifying…</string>
+    <string name="category_created">Category created â€” classifying photosâ€¦</string>
+    <string name="category_updated">Category updated â€” reclassifyingâ€¦</string>
     <string name="category_deleted">Category deleted</string>
 
     <!-- Reference images (image-to-image search) -->
@@ -412,8 +421,8 @@
     <string name="categories">Categories</string>
     <string name="classified_media">%1$s classified media</string>
     <string name="scan_for_new_categories">Scan for new categories</string>
-    <string name="ai_models_not_available">AI models are not downloaded. Download them from Settings → Smart Features.</string>
-    <string name="scanning_media">Scanning media…</string>
+    <string name="ai_models_not_available">AI models are not downloaded. Download them from Settings â†’ Smart Features.</string>
+    <string name="scanning_media">Scanning mediaâ€¦</string>
     <string name="date_header_title">Date Header</string>
     <string name="media_view">Media View</string>
     <string name="exif_date">Exif Date</string>
@@ -437,7 +446,7 @@
     <string name="filters">Filters</string>
     <string name="markup">Markup</string>
     <string name="type_size">Size</string>
-    <string name="encrypting_media">Encrypting media…</string>
+    <string name="encrypting_media">Encrypting mediaâ€¦</string>
     <string name="vault_encrypt_notification_title">Encrypting media</string>
     <string name="vault_decrypt_notification_title">Decrypting media</string>
     <string name="vault_operation_in_progress">%1$d%% completed</string>
@@ -495,7 +504,7 @@
     <string name="vault_create_vault">Create Vault</string>
     <string name="verify_identity">Verify your identity</string>
     <string name="vault_encrypt_failed">Failed to encrypt %1$d item(s)</string>
-    <string name="vault_hide_in_progress">Hiding media…</string>
+    <string name="vault_hide_in_progress">Hiding mediaâ€¦</string>
     <string name="vault_hide_no_local_items">Cloud items can\'t be added to a vault</string>
     <string name="vault_setup_password_prompt">Would you like to set a custom password for this vault?</string>
     <string name="vault_skip_password">Use device security</string>
@@ -525,75 +534,75 @@
     <string name="dimensions">Dimensions</string>
     <string name="duration">Duration</string>
     <string name="frame_rate">Frame Rate</string>
-    <string name="resolution_with_mp">%1$d × %2$d • %3$s MP</string>
+    <string name="resolution_with_mp">%1$d Ã— %2$d â€¢ %3$s MP</string>
     <string name="ppi">PPI</string>
     <string name="ppcm">PPCM</string>
-    <string name="ppi_resolution_string">" • %.1f × %.1f %s"</string>
+    <string name="ppi_resolution_string" formatted="false">" â€¢ %.1f Ã— %.1f %s"</string>
     <string name="at_kbps">" at %1$s"</string>
     <string name="video_fps">%.1f fps</string>
-    <string name="collecting_metadata">Collecting metadata…</string>
+    <string name="collecting_metadata">Collecting metadataâ€¦</string>
     <string name="database">Database</string>
     <string name="refresh_metadata">Refresh Metadata</string>
     <string name="change_thumbnail">Change album cover</string>
     <string name="delete_thumbnail">Remove custom album cover</string>
-    <string name="settings_general_summary">Various general settings</string>
+    <string name="settings_general_summary">General options</string>
     <string name="ai_category_summary">Control what Smart Features you want to use</string>
 
     <!-- Settings -->
-    <string name="settings_appearance">Theme &amp; Colors</string>
-    <string name="settings_appearance_summary">Customize your app experience</string>
-    <string name="settings_timeline_albums">Timeline &amp; Albums</string>
-    <string name="settings_timeline_albums_summary">Layout, grouping, date format, album behavior</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_appearance_summary">Theme &amp; colors</string>
+    <string name="settings_photos_albums">Photos &amp; Albums</string>
+    <string name="settings_photos_albums_summary">Layout &amp; grouping</string>
     <string name="settings_display_header">Display</string>
     <string name="settings_media_viewer">Media Viewer</string>
-    <string name="settings_media_viewer_summary">Viewing experience, editor, video playback</string>
+    <string name="settings_media_viewer_summary">Viewer &amp; video options</string>
     <string name="settings_navigation">Navigation</string>
-    <string name="settings_navigation_summary">Launch screen, bars, interface behavior</string>
+    <string name="settings_navigation_summary">UI behavior</string>
 
     <!-- Settings Overhaul: Extended Descriptions -->
-    <string name="monthly_timeline_description">Groups all your photos and videos by month instead of by individual date. This gives a more compact overview when browsing large libraries, but you lose the per-day separation.\n\nChanging this setting will restart the app.</string>
-    <string name="group_similar_media_description">Automatically groups related photos together — RAW+JPG pairs, edited copies, and burst sequences. When enabled, only the main photo is shown in the grid; grouped items appear in the media viewer.</string>
+    <string name="monthly_photos_description">Group media by month instead of day. (Restarts app)</string>
+    <string name="group_similar_media_description">Group related photos (RAW+JPG, bursts, edits).</string>
 
     <!-- Group similar: sub-type toggles -->
     <string name="group_raw_jpg_title">RAW+JPG pairs</string>
     <string name="group_raw_jpg_summary">Matches RAW files with their JPG/HEIF counterpart that share the same base filename and folder.\n\nSupported RAW formats:\nDNG, CR2, CR3, NEF, ARW, RAF, ORF, RW2, PEF, SRW, NRW</string>
     <string name="group_edited_copies_title">Edited copies</string>
-    <string name="group_edited_copies_summary">Matches files with edit suffixes to the original.\n\nPatterns detected:\n• (1), (2) — copy/duplicate numbering\n• ~2, ~3 — tilde duplicates\n• _edited, -edited\n• _HDR\n• .NIGHT, .PORTRAIT, .LONG_EXPOSURE\n• .ORIGINAL, .PANO, .COVER</string>
+    <string name="group_edited_copies_summary">Matches files with edit suffixes to the original.\n\nPatterns detected:\nâ€¢ (1), (2) â€” copy/duplicate numbering\nâ€¢ ~2, ~3 â€” tilde duplicates\nâ€¢ _edited, -edited\nâ€¢ _HDR\nâ€¢ .NIGHT, .PORTRAIT, .LONG_EXPOSURE\nâ€¢ .ORIGINAL, .PANO, .COVER</string>
     <string name="group_burst_sequences_title">Burst sequences</string>
-    <string name="group_burst_sequences_summary">Matches burst photos that share a timestamp.\n\nPatterns detected:\n• Samsung — 20151021_072800_007\n• Pixel/Motorola — IMG_20151021_072800_BURST007\n• Sony — DSC_0007_BURST20151021072800\n• OnePlus — IMG_20151021_072800_BURST(007)\n• Generic — _BURST###, _COVER suffixes</string>
+    <string name="group_burst_sequences_summary">Matches burst photos that share a timestamp.\n\nPatterns detected:\nâ€¢ Samsung â€” 20151021_072800_007\nâ€¢ Pixel/Motorola â€” IMG_20151021_072800_BURST007\nâ€¢ Sony â€” DSC_0007_BURST20151021072800\nâ€¢ OnePlus â€” IMG_20151021_072800_BURST(007)\nâ€¢ Generic â€” _BURST###, _COVER suffixes</string>
     <string name="group_cloud_local_title">Cloud + local copies</string>
     <string name="group_cloud_local_summary">Groups cloud and local copies of the same file. Shows a cloud badge on the thumbnail to indicate a matched pair.</string>
-    <string name="allow_gif_animation_description">When enabled, GIF images play their animation directly in the timeline and album grids. Disable this to show static thumbnails instead, which can reduce lag in folders with many GIFs.</string>
-    <string name="hide_timeline_for_albums_description">Removes the date section headers when browsing inside an album, showing a cleaner continuous grid of media.</string>
-    <string name="merge_albums_by_name_description">Combines albums that share the same name from different storage locations into a single album. Useful if you have media spread across internal storage and SD card.</string>
-    <string name="full_brightness_view_description">Automatically sets screen brightness to maximum when viewing a photo or video in full screen. Brightness returns to your normal level when you leave the viewer.</string>
-    <string name="show_date_header_description">Displays the date and time of the current photo at the top of the media viewer screen.</string>
-    <string name="show_favorite_button_description">Shows a heart button in the media viewer toolbar, allowing you to quickly add or remove the current photo from your favorites.</string>
-    <string name="auto_hide_on_video_play_description">Automatically hides the top and bottom bars when a video starts playing, giving you a full-screen experience. Tap the screen to bring the controls back.</string>
-    <string name="auto_play_video_description">Videos start playing automatically when you swipe to them in the media viewer. Disable this to require a manual tap to play.</string>
-    <string name="video_surface_rebind_description">On some devices the video can turn black when you hide or show the playback controls, even though the audio keeps playing. This re-binds the video surface on each change to keep it visible. Enabled by default on devices where the issue is known to occur.</string>
-    <string name="fancy_blur_description">Applies a blur effect to the background behind photos in the media viewer. Requires Android 12 or higher.</string>
-    <string name="shared_elements_description">Enables smooth shared element transitions between the grid thumbnails and the full-screen media viewer. This creates a visual connection as items zoom in and out.</string>
-    <string name="old_navbar_description">Switches to the classic Material navigation bar with text labels. On larger screens, this shows a navigation rail on the side instead.</string>
-    <string name="auto_hide_searchbar_description">The search bar or top bar slides out of view when you scroll down, giving more space for content. It reappears when you scroll back up.</string>
-    <string name="auto_hide_navigationbar_description">The bottom navigation bar slides out of view when you scroll down, giving more space for content. It reappears when you scroll back up.</string>
-    <string name="show_selection_titles_description">Shows the title text beneath each item in the bottom selection bar (Timeline, Albums, Library). Disable for a more compact icon-only navigation.</string>
-    <string name="secure_mode_description">Prevents the app content from appearing in screenshots, the recent apps overview, and screen recordings. Useful for privacy when your gallery contains sensitive content.</string>
-    <string name="allow_vibrations_description">Allows the app to send haptic feedback during certain actions and gestures, such as long-pressing to select or pinch-to-zoom transitions.</string>
-    <string name="trash_enabled_description">When enabled, deleted photos and videos are moved to trash and kept for 30 days before permanent deletion. When disabled, deleting is immediate and irreversible.</string>
-    <string name="trash_confirmation_description">Shows a confirmation dialog before moving items to the trash, preventing accidental deletions.</string>
-    <string name="follow_system_theme_description">Automatically match your device\'s light or dark mode setting. Disable to manually choose below.</string>
-    <string name="dark_mode_description">Force the app to always use dark mode.</string>
-    <string name="amoled_mode_description">Use a pure pitch-black background instead of dark gray to save battery.</string>
-    <string name="timeline_layout_description">Choose how photos are arranged in the timeline grid. The uniform grid shows equal-sized thumbnails, while the mosaic layout varies sizes for a more dynamic look.</string>
-    <string name="favorite_icon_description">Choose where the favorite heart icon appears on thumbnails in the grid, or hide it entirely.</string>
-    <string name="default_editor_description">Choose which app opens when you tap the edit button. You can use the built-in editor or any compatible external photo editor installed on your device.</string>
-    <string name="launch_screen_description">Choose which screen appears when you open the app. You can pick a specific screen or let the app remember the last one you used.</string>
-    <string name="app_name_description">Change the name and icon displayed on your home screen launcher. The app will restart to apply the change.</string>
+    <string name="allow_gif_animation_description">Play GIFs directly in grid.</string>
+    <string name="hide_photos_for_albums_description">Hide date headers inside albums.</string>
+    <string name="merge_albums_by_name_description">Merge albums with the same name.</string>
+    <string name="full_brightness_view_description">Maximize brightness when viewing full screen.</string>
+    <string name="show_date_header_description">Show date/time on top of media viewer.</string>
+    <string name="show_favorite_button_description">Show heart button in viewer toolbar.</string>
+    <string name="auto_hide_on_video_play_description">Hide bars when video starts playing.</string>
+    <string name="auto_play_video_description">Auto-play videos when swiping in viewer.</string>
+    <string name="video_surface_rebind_description">Fix black screen issue during video playback.</string>
+    <string name="fancy_blur_description">Apply blur effect behind photos.</string>
+    <string name="shared_elements_description">Enable smooth zoom transitions to viewer.</string>
+    <string name="old_navbar_description">Use classic Material navigation bar.</string>
+    <string name="auto_hide_searchbar_description">Hide top bar when scrolling down.</string>
+    <string name="auto_hide_navigationbar_description">Hide bottom bar when scrolling down.</string>
+    <string name="show_selection_titles_description">Show titles beneath bottom bar icons.</string>
+    <string name="secure_mode_description">Hide app content in screenshots and recents.</string>
+    <string name="allow_vibrations_description">Enable haptic feedback.</string>
+    <string name="trash_enabled_description">Keep deleted items in trash for 30 days.</string>
+    <string name="trash_confirmation_description">Show confirmation before trashing items.</string>
+    <string name="follow_system_theme_description">Match device light/dark mode.</string>
+    <string name="dark_mode_description">Force dark mode.</string>
+    <string name="amoled_mode_description">Use pure black background to save battery.</string>
+    <string name="photos_layout_description">Set how photos are arranged in the grid.</string>
+    <string name="favorite_icon_description">Set where the favorite heart icon appears.</string>
+    <string name="default_editor_description">Set default app for editing photos.</string>
+    <string name="launch_screen_description">Set default screen on startup.</string>
+    <string name="app_name_description">Change app name and icon.</string>
 
     <!-- Settings Overhaul: Metadata worker feedback -->
-    <string name="metadata_collecting">Collecting metadata…</string>
-    <string name="metadata_collecting_progress">Collecting metadata… %1$d%%</string>
+    <string name="metadata_collecting">Collecting metadataâ€¦</string>
+    <string name="metadata_collecting_progress">Collecting metadataâ€¦ %1$d%%</string>
     <string name="metadata_idle">Tap to refresh media metadata from your library</string>
 
     <string name="video_playback">Video Playback</string>
@@ -604,7 +613,7 @@
     <string name="show_selection_titles_summary">Display in the selection sheet a title for each action</string>
     <string name="selection_actions">Selection Actions</string>
     <string name="selection_actions_summary">Customize action bar items and order</string>
-    <string name="selection_actions_description">Customize which actions appear in the selection bar and their order. Drag to reorder, add or remove actions as needed.</string>
+    <string name="selection_actions_description">Customize selection bar actions.</string>
     <string name="top_actions">Top Actions</string>
     <string name="top_actions_right_aligned">Right-align top actions</string>
     <string name="top_actions_right_aligned_summary">Position top action buttons near the right edge of the display for easier reach</string>
@@ -626,10 +635,10 @@
     <string name="action_desc_trash">Move selected items to the trash</string>
     <string name="action_desc_hide">Encrypt and hide selected items in the vault</string>
     <string name="action_desc_edit">Open the selected item in the photo editor</string>
-    <string name="action_desc_rotate">Rotate selected items 90° clockwise</string>
+    <string name="action_desc_rotate">Rotate selected items 90Â° clockwise</string>
     <string name="action_desc_download">Download cloud media to your device</string>
     <string name="download">Download</string>
-    <string name="downloading">Downloading…</string>
+    <string name="downloading">Downloadingâ€¦</string>
     <string name="download_complete">Download complete</string>
     <string name="download_failed">Download failed</string>
     <string name="extended_date_header_title">Extended Date Header</string>
@@ -652,10 +661,10 @@
     <string name="lock_album_disclaimer">Locking an album only hides it behind authentication within this app. The contents will not be encrypted and will still be accessible by other apps and file managers.\n\nTo encrypt your files, use the Vault feature instead.</string>
     <string name="decrypt_failed_tap_to_retry">Decrypt failed. Tap to retry.</string>
     <string name="other">Other</string>
-    <string name="settings_trash_confirmation_title">Require confirmation on trash</string>
-    <string name="settings_trash_confirmation_summary">Enable to require an extra confirmation before moving your media to the trash</string>
+    <string name="settings_trash_confirmation_title">Confirm to trash</string>
+    <string name="settings_trash_confirmation_summary">Require confirmation before trashing</string>
     <string name="categories_settings">Categories Settings</string>
-    <string name="categories_settings_subtitle">Manage scanning, categories and classification</string>
+    <string name="categories_settings_subtitle">Manage smart categorization</string>
     <string name="locations_count">%1$d locations</string>
     <string name="no_locations_found">No locations found</string>
     <string name="locations">Locations</string>
@@ -672,7 +681,7 @@
     <string name="motion_photos">Motion Photos</string>
     <string name="motion_photo_pill">Motion</string>
     <string name="motion_photo_export_video">Save as video</string>
-    <string name="motion_photo_exporting">Saving video…</string>
+    <string name="motion_photo_exporting">Saving videoâ€¦</string>
     <string name="motion_photo_export_success">Video saved to gallery</string>
     <string name="motion_photo_export_failed">Couldn\'t save video</string>
     <string name="media_groupings">Media Groupings</string>
@@ -694,9 +703,9 @@
 
     <!-- Widgets -->
     <string name="widget_single_label">Single Photo</string>
-    <string name="widget_single_description">Display a single photo on your home screen</string>
+    <string name="widget_single_description">Display single photo on home screen.</string>
     <string name="widget_grid_label">Photo Grid</string>
-    <string name="widget_grid_description">Display a grid of photos on your home screen (2×2, 4×4, or 6×6 depending on size)</string>
+    <string name="widget_grid_description">Display photo grid on home screen.</string>
     <string name="widget_select_photo">Select Photo</string>
     <string name="widget_select_photos">Select Photos</string>
 
@@ -807,7 +816,7 @@
     <string name="move_to_section">Move to section</string>
     <string name="reset_section_override">Reset to auto</string>
     <string name="album_sections_manage_title">Manage sections</string>
-    <string name="album_sections_detail_description">Organize your albums into sections like Common, Apps, and custom categories. Drag to reorder, toggle visibility, or create your own.</string>
+    <string name="album_sections_detail_description">Organize albums into custom sections.</string>
     <string name="section_type_common">System albums</string>
     <string name="section_type_apps">App albums</string>
     <string name="section_type_uncategorized">Other albums</string>
@@ -860,7 +869,7 @@
     <string name="help_cat_basics">The basics</string>
     <string name="help_cat_navigation">Navigation</string>
     <string name="help_cat_personalization">Personalization</string>
-    <string name="help_cat_timeline_albums">Timeline &amp; album settings</string>
+    <string name="help_cat_photos_albums">Photos &amp; album settings</string>
     <string name="help_cat_viewing">Photo &amp; video viewing</string>
     <string name="help_cat_viewer_actions">Media viewer actions</string>
     <string name="help_cat_viewer_settings">Media viewer settings</string>
@@ -888,7 +897,7 @@
     <string name="cast_disconnect">Disconnect</string>
     <string name="cast_select_device">Select a device</string>
     <string name="cast_connected_to">Connected to %1$s</string>
-    <string name="cast_searching">Searching for devices…</string>
+    <string name="cast_searching">Searching for devicesâ€¦</string>
     <string name="cast_casting_to">Casting to %1$s</string>
     <string name="cast_stop">Stop casting</string>
     <string name="cast_manual_connect">Connect manually</string>
@@ -930,7 +939,7 @@
     <string name="backup_import_done">Imported %1$d settings, %2$d cloud favorites, %3$d cloud accounts, %4$d vaults (%5$d items). %6$d local favorites pending confirmation.</string>
     <string name="backup_error">Backup failed: %1$s</string>
     <string name="backup_export_vault_notice">Vault media will be decrypted into the backup in binary form. You\'ll be asked to verify your vault security before exporting.</string>
-    <string name="backup_export_password_notice">For extra safety you can encrypt the whole backup with a password. You\'ll need it to import the backup later — it cannot be recovered.</string>
+    <string name="backup_export_password_notice">For extra safety you can encrypt the whole backup with a password. You\'ll need it to import the backup later â€” it cannot be recovered.</string>
     <string name="backup_protect_with_password">Encrypt backup with a password</string>
     <string name="backup_password">Password</string>
     <string name="backup_password_confirm">Confirm password</string>
@@ -969,10 +978,10 @@
 
     <!-- Security Settings (#820, #821, #825, #826, #827) -->
     <string name="settings_security">Security</string>
-    <string name="settings_security_summary">Sandboxing, encryption, private folder</string>
+    <string name="settings_security_summary">Privacy &amp; Sandbox</string>
     <string name="security_sandbox_header">Sandbox</string>
-    <string name="security_metadata_isolation">Metadata isolation mode</string>
-    <string name="security_metadata_isolation_summary">Runs image scanning in a secure "bubble" to protect your phone from hacked files.\n\nShared process — One big bubble for all photos. Very fast. Best for normal use.\n\nHybrid — New bubble when viewing a photo, shared bubble for background scanning. Good mix of speed and safety.\n\nPer-file — A brand new bubble for every single photo. Slowest and uses more battery, but maximum security.</string>
+    <string name="security_metadata_isolation">Isolation mode</string>
+    <string name="security_metadata_isolation_summary">Shared: Fast (Default)\nHybrid: Balanced\nPer-file: Max Security</string>
     <string name="security_metadata_isolation_shared">Shared process</string>
     <string name="security_metadata_isolation_shared_summary">Fast and safe (Recommended)</string>
     <string name="security_metadata_isolation_hybrid">Hybrid</string>
@@ -981,7 +990,7 @@
     <string name="security_metadata_isolation_per_file_summary">Maximum security, but slowest</string>
     <string name="security_sandboxed_decode">Sandboxed image decoding</string>
     <string name="security_sandboxed_decode_summary">Open images safely in an isolated bubble</string>
-    <string name="security_sandboxed_decode_description">Opens complex images (like HEIF or AVIF) inside a protective sandbox. If the image is secretly a virus, it only breaks the sandbox and cannot harm the app. Makes opening images slightly slower but much safer.</string>
+    <string name="security_sandboxed_decode_description">Open complex images safely in a sandbox.</string>
     <string name="security_enforced_by_advanced_protection">This setting is enforced because Android Advanced Protection Mode is enabled on this device. It will be restored to your preference when Advanced Protection is turned off.</string>
     <string name="security_enforced_by_advanced_protection_short">Enforced by Advanced Protection</string>
     <string name="security_data_protection_header">Data Protection</string>
@@ -990,7 +999,7 @@
     <string name="security_private_folder">Private folder</string>
     <string name="security_private_folder_summary_none">Not configured</string>
     <string name="security_private_folder_summary">%s</string>
-    <string name="security_private_folder_description">Choose a folder to easily hide photos from your main timeline.\n\nHow it works — We hide this folder from Android so other apps (like Instagram or WhatsApp) cannot see the photos inside it.\n\nWhere is it — A "Private folder" option will appear in your Albums.\n\nImportant — These photos are hidden, but they are NOT encrypted. If you want maximum security, use the Vault feature instead.</string>
+    <string name="security_private_folder_description">Hide sensitive photos in a private folder.</string>
     <string name="security_private_folder_status_active">Folder configured</string>
     <string name="security_private_folder_status_none">No folder selected</string>
     <string name="security_private_folder_pick">Pick folder</string>
@@ -1009,7 +1018,7 @@
     <string name="private_folder_unlock">Unlock private folder</string>
     <string name="private_folder_unlock_subtitle">Authenticate to access your private folder</string>
 
-    <!-- Timeline Filter -->
+    <!-- Photos Filter -->
     <string name="filter">Filter</string>
     <string name="filter_title">Filter</string>
     <string name="filter_type">Type</string>
@@ -1022,14 +1031,14 @@
     <string name="filter_active">Filter active</string>
     <string name="show_filter_button">Filter button</string>
     <string name="show_filter_button_summary">Show filter button in search bar</string>
-    <string name="show_filter_button_description">Shows a filter icon inside the search bar on the timeline screen. Tap it to open a sheet where you can narrow down your gallery by media type, favorites, year, or album.</string>
+    <string name="show_filter_button_description">Show filter icon in search bar.</string>
     <string name="show_searchbar_favorite_button">Favorite button</string>
     <string name="show_searchbar_favorite_button_summary">Show favorite button next to search bar</string>
-    <string name="show_searchbar_favorite_button_description">Shows a heart button next to the search bar on the timeline screen. Tap it to quickly open your favorites collection.</string>
+    <string name="show_searchbar_favorite_button_description">Show heart button next to search bar.</string>
     <string name="trash_restore_all">Restore all</string>
     <string name="trash_delete_all">Delete all</string>
     <string name="favorites_info_title">Your Favorites</string>
-    <string name="favorites_info_summary">Tap the heart icon on any photo or video to add it to your favorites.</string>
+    <string name="favorites_info_summary">Tap the heart on media to save them here.</string>
     <string name="favorites_group_by_date">Group by date</string>
     <string name="favorites_group_by_date_on">Grouped by date</string>
     <string name="favorites_group_by_date_off">Showing all</string>
@@ -1037,8 +1046,8 @@
     <!-- Per-section date headers settings -->
     <string name="date_headers_title">Date separators</string>
     <string name="date_headers_summary">Show or hide date separators per section</string>
-    <string name="date_headers_description">Date separators organize your media into groups by date. Enable or disable them for each section of the app.</string>
-    <string name="date_headers_timeline">Timeline</string>
+    <string name="date_headers_description">Toggle date separators per section.</string>
+    <string name="date_headers_photos">Photos</string>
     <string name="date_headers_albums">Albums</string>
     <string name="date_headers_favorites">Favorites</string>
     <string name="date_headers_vault">Vault</string>
@@ -1048,12 +1057,12 @@
     <!-- Per-section group method settings -->
     <string name="group_method_title">Media grouping</string>
     <string name="group_method_summary">Set how media is grouped per section</string>
-    <string name="group_method_description">Choose how media is grouped in each section. Daily shows one header per day, Monthly combines into month groups, and Yearly groups by year.</string>
+    <string name="group_method_description">Set how media is grouped by date in each section.</string>
     <string name="group_method_normal">Daily</string>
     <string name="media_grouping_restart_note">Changes apply instantly across the app</string>
     <string name="group_method_monthly">Monthly</string>
     <string name="group_method_yearly">Yearly</string>
-    <string name="group_method_timeline">Timeline</string>
+    <string name="group_method_photos">Photos</string>
     <string name="group_method_albums">Albums</string>
     <string name="group_method_favorites">Favorites</string>
     <string name="group_method_vault">Vault</string>
@@ -1064,9 +1073,9 @@
 
     <!-- Story Cards -->
     <string name="story_cards_settings_title">Story Cards</string>
-    <string name="story_cards_settings_summary">Configure story cards above the timeline</string>
+    <string name="story_cards_settings_summary">Configure story cards above the photos</string>
     <string name="story_cards_enabled">Show Story Cards</string>
-    <string name="story_cards_enabled_summary">Display story cards above the timeline</string>
+    <string name="story_cards_enabled_summary">Display story cards above the photos</string>
     <string name="story_cards_order_title">Card types &amp; order</string>
     <string name="story_viewer_settings_title">Story viewer</string>
     <string name="story_viewer_auto_advance">Auto-advance</string>
@@ -1079,7 +1088,7 @@
     <string name="settings_cloud_accounts">Cloud Accounts</string>
     <string name="settings_cloud_accounts_summary">Immich, ownCloud sync &amp; remote media</string>
     <string name="cloud_no_accounts">No cloud accounts configured</string>
-    <string name="cloud_no_accounts_description">Add a cloud media server to sync and browse your remote photos and videos.</string>
+    <string name="cloud_no_accounts_description">Add cloud server to sync media.</string>
     <string name="cloud_add_server">Add server</string>
     <string name="cloud_add_immich">Add Immich server</string>
     <string name="cloud_add_owncloud">Add ownCloud server</string>
@@ -1093,7 +1102,7 @@
     <string name="cloud_display_name">Display name</string>
     <string name="cloud_display_name_hint">My server</string>
     <string name="cloud_test_connection">Test connection</string>
-    <string name="cloud_testing">Testing connection…</string>
+    <string name="cloud_testing">Testing connectionâ€¦</string>
     <string name="cloud_test_success">Connected to %s</string>
     <string name="cloud_test_failed">Connection failed: %s</string>
     <string name="cloud_save">Save</string>
@@ -1106,17 +1115,17 @@
     <string name="cloud_connected">Connected</string>
     <string name="cloud_disconnected">Disconnected</string>
     <string name="cloud_error">Error</string>
-    <string name="cloud_syncing">Syncing…</string>
-    <string name="cloud_authenticating">Authenticating…</string>
+    <string name="cloud_syncing">Syncingâ€¦</string>
+    <string name="cloud_authenticating">Authenticatingâ€¦</string>
     <string name="cloud_assets_count">%d remote assets</string>
     <string name="cloud_last_connected">Last connected: %s</string>
     <string name="cloud_media">Cloud</string>
     <string name="cloud_sync_header">Sync</string>
     <string name="cloud_sync_now">Sync now</string>
-    <string name="cloud_sync_now_syncing">Syncing…</string>
-    <string name="cloud_sync_fetching_media">Fetching media…</string>
-    <string name="cloud_sync_synced_media">Synced %d media items…</string>
-    <string name="cloud_sync_fetching_albums">Fetching albums…</string>
+    <string name="cloud_sync_now_syncing">Syncingâ€¦</string>
+    <string name="cloud_sync_fetching_media">Fetching mediaâ€¦</string>
+    <string name="cloud_sync_synced_media">Synced %d media itemsâ€¦</string>
+    <string name="cloud_sync_fetching_albums">Fetching albumsâ€¦</string>
     <string name="cloud_sync_done">Done: %1$d media, %2$d albums</string>
     <string name="cloud_sync_failed">Sync failed: %s</string>
     <string name="cloud_sync_enabled_toast">Sync enabled for this album</string>
@@ -1130,13 +1139,13 @@
     <string name="cloud_settings_header">Settings</string>
     <string name="cloud_storage_used">%1$s of %2$s used</string>
     <string name="cloud_no_providers">No cloud providers configured</string>
-    <string name="cloud_no_providers_description">Add a cloud server in Settings → Cloud Accounts to browse your remote media.</string>
-    <string name="cloud_loading">Loading cloud media…</string>
+    <string name="cloud_no_providers_description">Add cloud server to browse media.</string>
+    <string name="cloud_loading">Loading cloud mediaâ€¦</string>
     <string name="cloud_empty">No cloud media found</string>
-    <string name="cloud_empty_description">Your cloud server has no photos or videos, or sync has not completed yet.</string>
+    <string name="cloud_empty_description">Cloud server is empty or syncing.</string>
     <string name="cloud_error_title">Could not load cloud media</string>
     <string name="cloud_retry">Retry</string>
-    <string name="cloud_offline">Offline — showing cached data</string>
+    <string name="cloud_offline">Offline â€” showing cached data</string>
     <string name="cloud_album_not_found">Cloud album not found</string>
     <string name="cloud_url_required">Server URL is required</string>
     <string name="cloud_url_invalid">Invalid URL format</string>
@@ -1149,7 +1158,7 @@
     <string name="cloud_delete_local_after_upload">Delete local copy</string>
     <string name="cloud_delete_local_after_upload_summary">Remove local files after successful upload to cloud</string>
     <string name="cloud_upload_sync_now">Upload selected albums now</string>
-    <string name="cloud_upload_syncing">Uploading…</string>
+    <string name="cloud_upload_syncing">Uploadingâ€¦</string>
     <string name="cloud_upload_settings_header">Upload settings</string>
     <string name="cloud_dedup_header">De-duplication</string>
     <string name="cloud_find_duplicates">Find duplicates</string>
@@ -1158,7 +1167,7 @@
     <string name="cloud_archive">Archive</string>
     <string name="cloud_archive_empty">No archived items</string>
     <string name="cloud_archive_info_title">Archive</string>
-    <string name="cloud_archive_info_summary">Archived photos and videos are hidden from your timeline but can still be found here</string>
+    <string name="cloud_archive_info_summary">Archived photos and videos are hidden from your photos but can still be found here</string>
     <string name="cloud_shared_links">Shared Links</string>
     <string name="cloud_shared_links_empty">No shared links</string>
     <string name="cloud_shared_links_delete_title">Delete shared link</string>
@@ -1249,7 +1258,7 @@
     <string name="cloud_profile_sign_out_message">This will disconnect from the cloud server and clear the local cache.</string>
     <!-- Free Up Space -->
     <string name="cloud_free_space">Free Up Space</string>
-    <string name="cloud_free_space_description">Remove local copies of photos and videos that are already backed up to the cloud.</string>
+    <string name="cloud_free_space_description">Remove local copies of backed up items.</string>
     <string name="cloud_free_space_keep_favorites">Keep favorites</string>
     <string name="cloud_free_space_keep_favorites_summary">Favorited items will not be removed</string>
     <string name="cloud_free_space_cutoff">Remove items older than:</string>
@@ -1259,7 +1268,7 @@
     <string name="cloud_free_space_6m">6 months</string>
     <string name="cloud_free_space_1y">1 year</string>
     <string name="cloud_free_space_scan">Scan for backed-up items</string>
-    <string name="cloud_free_space_scanning">Scanning…</string>
+    <string name="cloud_free_space_scanning">Scanningâ€¦</string>
     <string name="cloud_free_space_remove_count">Remove %1$d local copies</string>
     <!-- Memories -->
     <string name="cloud_memories">Memories</string>
@@ -1353,8 +1362,8 @@
     <string name="cloud_upload_failed_count">%1$d failed</string>
     <string name="cloud_upload_item_done">Completed</string>
     <string name="cloud_upload_item_failed">Failed</string>
-    <string name="cloud_upload_item_uploading">Uploading…</string>
-    <string name="cloud_upload_item_pending">Waiting…</string>
+    <string name="cloud_upload_item_uploading">Uploadingâ€¦</string>
+    <string name="cloud_upload_item_pending">Waitingâ€¦</string>
     <!-- Person birthday -->
     <string name="cloud_person_add_birthday">Add a birthday</string>
     <string name="cloud_person_edit_birthday">Edit birthday</string>
@@ -1369,4 +1378,10 @@
     <string name="cloud_net_external_hint">https://immich.example.com</string>
     <string name="cloud_net_remove">Remove</string>
 </resources>
+
+
+
+
+
+
 

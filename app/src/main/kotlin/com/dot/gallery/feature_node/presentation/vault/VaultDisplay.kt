@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.vault
+﻿package com.dot.gallery.feature_node.presentation.vault
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -23,12 +23,12 @@ import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.LockOpen
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Restore
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -151,10 +151,10 @@ fun VaultDisplay(
         if (current != null && vaults.any { it.uuid == current.uuid }) {
             setVault(current)
         } else if (current == null && vaults.isNotEmpty()) {
-            // Vault was deleted but others remain — go to vault selector for auth
+            // Vault was deleted but others remain â€” go to vault selector for auth
             onVaultDeleted()
         } else if (current == null && vaults.isEmpty()) {
-            // Last vault deleted — exit to library
+            // Last vault deleted â€” exit to library
             globalNavigateUp()
         }
     }
@@ -355,7 +355,7 @@ fun VaultDisplay(
                         }
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Add,
+                            imageVector = Icons.Rounded.Add,
                             contentDescription = stringResource(R.string.add_media_to_vault_cd)
                         )
                     }
@@ -422,7 +422,7 @@ fun VaultDisplay(
                             scope.launch { actionsSheetState.show() }
                         }) {
                             Icon(
-                                imageVector = Icons.Outlined.MoreVert,
+                                imageVector = Icons.Rounded.MoreVert,
                                 contentDescription = stringResource(R.string.more_options)
                             )
                         }
@@ -547,7 +547,7 @@ private fun VaultActionsSheet(
     ) {
         buildList {
             add(OptionItem(
-                icon = Icons.Outlined.Restore,
+                icon = Icons.Rounded.Restore,
                 text = decryptLabel,
                 onClick = {
                     scope.launch { state.hide() }
@@ -556,7 +556,7 @@ private fun VaultActionsSheet(
             ))
             if (hasCustomPassword) {
                 add(OptionItem(
-                    icon = Icons.Outlined.Lock,
+                    icon = Icons.Rounded.Lock,
                     text = changePasswordLabel,
                     onClick = {
                         scope.launch { state.hide() }
@@ -565,7 +565,7 @@ private fun VaultActionsSheet(
                 ))
             }
             add(OptionItem(
-                icon = if (hasCustomPassword) Icons.Outlined.LockOpen else Icons.Outlined.Lock,
+                icon = if (hasCustomPassword) Icons.Rounded.LockOpen else Icons.Rounded.Lock,
                 text = customPasswordLabel,
                 onClick = {
                     scope.launch { state.hide() }
@@ -573,7 +573,7 @@ private fun VaultActionsSheet(
                 }
             ))
             add(OptionItem(
-                icon = Icons.Default.DeleteOutline,
+                icon = Icons.Rounded.Delete,
                 text = deleteVaultLabel,
                 onClick = {
                     scope.launch { state.hide() }
@@ -595,3 +595,7 @@ private fun VaultActionsSheet(
         optionList = arrayOf(options)
     )
 }
+
+
+
+

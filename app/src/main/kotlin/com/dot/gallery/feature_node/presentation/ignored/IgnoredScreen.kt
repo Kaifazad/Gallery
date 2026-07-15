@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.ignored
+﻿package com.dot.gallery.feature_node.presentation.ignored
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
@@ -13,8 +13,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.DisabledVisible
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.DisabledVisible
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -107,9 +107,7 @@ fun IgnoredContent(
         topBar = {
             LargeTopAppBar(
                 title = {
-                    Text(
-                        text = stringResource(R.string.ignored_albums),
-                    )
+                    Text(text = stringResource(R.string.ignored_albums), fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
                 },
                 navigationIcon = {
                     NavigationBackButton()
@@ -214,7 +212,7 @@ fun IgnoredContent(
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Add,
+                    imageVector = Icons.Rounded.Add,
                     contentDescription = null
                 )
             }
@@ -236,7 +234,7 @@ fun NoIgnoredAlbums(modifier: Modifier = Modifier) {
 
         Icon(
             modifier = Modifier.size(124.dp),
-            imageVector = Icons.Outlined.DisabledVisible,
+            imageVector = Icons.Rounded.DisabledVisible,
             tint = MaterialTheme.colorScheme.primary,
             contentDescription = null
         )
@@ -373,3 +371,6 @@ private fun NoIgnoredAlbumsPreview() {
         NoIgnoredAlbums()
     }
 }
+
+
+

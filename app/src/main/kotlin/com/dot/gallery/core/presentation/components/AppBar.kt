@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -36,8 +36,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.InsertPhoto
-import androidx.compose.material.icons.outlined.PhotoAlbum
+import androidx.compose.material.icons.rounded.InsertPhoto
+import androidx.compose.material.icons.rounded.PhotoAlbum
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -85,20 +85,20 @@ import dev.chrisbanes.haze.hazeEffect
 
 @Composable
 fun rememberNavigationItems(): List<NavigationItem> {
-    val timelineTitle = stringResource(R.string.nav_timeline)
+    val photosTitle = stringResource(R.string.nav_photos)
     val albumsTitle = stringResource(R.string.nav_albums)
     val libraryTitle = stringResource(R.string.library)
     return remember {
         mutableListOf(
             NavigationItem(
-                name = timelineTitle,
-                route = Screen.TimelineScreen.route,
-                icon = Icons.Outlined.InsertPhoto,
+                name = photosTitle,
+                route = Screen.PhotosScreen.route,
+                icon = Icons.Rounded.InsertPhoto,
             ),
             NavigationItem(
                 name = albumsTitle,
                 route = Screen.AlbumsScreen.route,
-                icon = Icons.Outlined.PhotoAlbum,
+                icon = Icons.Rounded.PhotoAlbum,
             )
         )
     }
@@ -410,3 +410,4 @@ fun RowScope.GalleryNavBarItem(
         )
     }
 }
+

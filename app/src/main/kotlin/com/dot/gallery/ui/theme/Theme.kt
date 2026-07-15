@@ -25,7 +25,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import com.dot.gallery.core.Settings
+import com.dot.gallery.core.Settings.Misc.rememberAllowVibrations
 import com.dot.gallery.core.Settings.Misc.rememberForceTheme
 import com.dot.gallery.core.Settings.Misc.rememberIsAmoledMode
 import com.dot.gallery.core.Settings.Misc.rememberIsDarkMode
@@ -147,12 +151,25 @@ fun GalleryTheme(
         }
     }
 
+    val allowVibrations by rememberAllowVibrations()
+    val defaultHapticFeedback = LocalHapticFeedback.current
+    val customHapticFeedback = remember(defaultHapticFeedback, allowVibrations) {
+        object : HapticFeedback {
+            override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) {
+                if (allowVibrations) {
+                    defaultHapticFeedback.performHapticFeedback(hapticFeedbackType)
+                }
+            }
+        }
+    }
+
     MaterialTheme(
         colorScheme = colorScheme,
         typography = if (useSystemFont) SystemTypography else Typography
     ) {
         CompositionLocalProvider(
-            value = LocalOverscrollFactory provides null,
+            LocalOverscrollFactory provides null,
+            LocalHapticFeedback provides customHapticFeedback,
             content = content
         )
     }

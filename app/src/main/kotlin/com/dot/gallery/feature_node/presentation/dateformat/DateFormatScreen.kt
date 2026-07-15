@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.dateformat
+﻿package com.dot.gallery.feature_node.presentation.dateformat
 
 import android.content.res.Configuration
 import androidx.compose.animation.animateColorAsState
@@ -27,7 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -112,7 +112,7 @@ fun DateFormatScreen() {
         topBar = {
             TopAppBar(
                 title = {
-                    Text(stringResource(R.string.date_format_settings))
+                    Text(stringResource(R.string.date_format_settings), fontWeight = FontWeight.Bold)
                 },
                 navigationIcon = {
                     NavigationBackButton()
@@ -129,7 +129,9 @@ fun DateFormatScreen() {
                 .padding(innerPadding)
                 .padding(horizontal = 16.dp)
                 .imePadding()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             DateFormatPreview(
                 modifier = Modifier,
@@ -244,7 +246,7 @@ fun DateFormatScreen() {
                         onClick = {  }
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Info,
+                            imageVector = Icons.Rounded.Info,
                             contentDescription = "info",
                             tint = contentColor,
                             modifier = Modifier.height(48.dp)
@@ -366,7 +368,7 @@ fun DateFormatScreen() {
                         onClick = {  }
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Info,
+                            imageVector = Icons.Rounded.Info,
                             contentDescription = "info",
                             tint = contentColor,
                             modifier = Modifier.height(48.dp)
@@ -586,79 +588,81 @@ fun DateFormatPreview(
                 if (isLandscape) Modifier.padding(8.dp) else Modifier
             )
     ) {
-        ListItem(
-            modifier = Modifier.fillMaxWidth(),
-            headlineContent = {
-                Text(title)
-            },
-            overlineContent = {
-                Text(location)
-            },
-            trailingContent = {
-                TextButton(
-                    onClick = { onDateFormatChange(defaultDateFormat) },
-                    enabled = dateFormat != defaultDateFormat
-                ) {
-                    Text(stringResource(R.string.reset))
-                }
-            }
-        )
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(max = 128.dp)
-                .clip(
-                    RoundedCornerShape(
-                        topStart = 16.dp,
-                        topEnd = 16.dp,
-                        bottomEnd = 2.dp,
-                        bottomStart = 2.dp
-                    )
-                )
+                .clip(RoundedCornerShape(24.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .padding(bottom = 12.dp)
         ) {
-            dateFormatPreview(dateFormat)
-        }
-        var isDateHeaderFormatError by rememberSaveable {
-            mutableStateOf(false)
-        }
-        var textFieldValue by remember { mutableStateOf(TextFieldValue(dateFormat)) }
-        LaunchedEffect(dateFormat) {
-            if (dateFormat != textFieldValue.text) {
-                textFieldValue = TextFieldValue(
-                    text = dateFormat,
-                    selection = TextRange(dateFormat.length)
-                )
-            }
-        }
-        OutlinedTextField(
-            value = textFieldValue,
-            onValueChange = { newValue ->
-                textFieldValue = newValue
-                try {
-                    SimpleDateFormat(newValue.text, Locale.getDefault())
-                    onDateFormatChange(newValue.text)
-                    isDateHeaderFormatError = false
-                } catch (_: IllegalArgumentException) {
-                    isDateHeaderFormatError = true
+            ListItem(
+                modifier = Modifier.fillMaxWidth(),
+                colors = androidx.compose.material3.ListItemDefaults.colors(
+                    containerColor = Color.Transparent
+                ),
+                headlineContent = {
+                    Text(title, fontWeight = FontWeight.Bold)
+                },
+                overlineContent = {
+                    Text(location)
+                },
+                trailingContent = {
+                    TextButton(
+                        onClick = { onDateFormatChange(defaultDateFormat) },
+                        enabled = dateFormat != defaultDateFormat
+                    ) {
+                        Text(stringResource(R.string.reset))
+                    }
                 }
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 2.dp),
-            shape = RoundedCornerShape(
-                topStart = 2.dp,
-                topEnd = 2.dp,
-                bottomEnd = 16.dp,
-                bottomStart = 16.dp
-            ),
-            isError = isDateHeaderFormatError,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                unfocusedBorderColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                errorBorderColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             )
-        )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 128.dp)
+                    .padding(horizontal = 12.dp)
+                    .clip(RoundedCornerShape(12.dp))
+            ) {
+                dateFormatPreview(dateFormat)
+            }
+            var isDateHeaderFormatError by rememberSaveable {
+                mutableStateOf(false)
+            }
+            var textFieldValue by remember { mutableStateOf(TextFieldValue(dateFormat)) }
+            LaunchedEffect(dateFormat) {
+                if (dateFormat != textFieldValue.text) {
+                    textFieldValue = TextFieldValue(
+                        text = dateFormat,
+                        selection = TextRange(dateFormat.length)
+                    )
+                }
+            }
+            OutlinedTextField(
+                value = textFieldValue,
+                onValueChange = { newValue ->
+                    textFieldValue = newValue
+                    try {
+                        SimpleDateFormat(newValue.text, Locale.getDefault())
+                        onDateFormatChange(newValue.text)
+                        isDateHeaderFormatError = false
+                    } catch (_: IllegalArgumentException) {
+                        isDateHeaderFormatError = true
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 12.dp)
+                    .padding(horizontal = 12.dp),
+                shape = RoundedCornerShape(12.dp),
+                isError = isDateHeaderFormatError,
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = Color.Transparent,
+                    errorBorderColor = MaterialTheme.colorScheme.error,
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                )
+            )
+        }
     }
 }
 
@@ -674,3 +678,6 @@ private fun Preview() {
         }
     }
 }
+
+
+

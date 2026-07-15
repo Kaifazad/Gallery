@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -14,11 +14,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.HorizontalSplit
-import androidx.compose.material.icons.outlined.KeyboardDoubleArrowDown
-import androidx.compose.material.icons.outlined.KeyboardDoubleArrowUp
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.HorizontalSplit
+import androidx.compose.material.icons.rounded.KeyboardDoubleArrowDown
+import androidx.compose.material.icons.rounded.KeyboardDoubleArrowUp
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -74,7 +74,7 @@ fun FilterButton(
                 }
             ) {
                 Icon(
-                    imageVector = if (viewType == Settings.Album.ViewType.GRID) Icons.Outlined.GridView else Icons.Outlined.HorizontalSplit,
+                    imageVector = if (viewType == Settings.Album.ViewType.GRID) Icons.Rounded.GridView else Icons.Rounded.HorizontalSplit,
                     contentDescription = "Toggle View Type",
                     tint = MaterialTheme.colorScheme.primary
                 )
@@ -104,8 +104,8 @@ fun FilterButton(
                     Icon(
                         imageVector = remember(selectedFilter) {
                             if (order == OrderType.Descending)
-                                Icons.Outlined.KeyboardDoubleArrowDown
-                            else Icons.Outlined.KeyboardDoubleArrowUp
+                                Icons.Rounded.KeyboardDoubleArrowDown
+                            else Icons.Rounded.KeyboardDoubleArrowUp
                         },
                         tint = MaterialTheme.colorScheme.primary,
                         contentDescription = null
@@ -131,7 +131,7 @@ fun FilterButton(
                         trailingIcon = {
                             if (lastSort.kind == filter.filterKind) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Check,
+                                    imageVector = Icons.Rounded.Check,
                                     contentDescription = null
                                 )
                             }
@@ -153,3 +153,4 @@ data class FilterOption(
 enum class FilterKind {
     DATE, DATE_MODIFIED, NAME
 }
+

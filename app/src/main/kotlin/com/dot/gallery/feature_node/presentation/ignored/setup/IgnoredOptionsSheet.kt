@@ -299,9 +299,9 @@ private fun EditLocationAlbumsOnlyPreview() {
     }
 }
 
-@Preview(showBackground = true, name = "Edit Location - Timeline Only")
+@Preview(showBackground = true, name = "Edit Location - Photos Only")
 @Composable
-private fun EditLocationTimelineOnlyPreview() {
+private fun EditLocationPhotosOnlyPreview() {
     PreviewHost {
         val mockAlbumState = remember { mutableStateOf(AlbumState(albums = mockAlbums)) }
         IgnoredOptionsSheetContent(

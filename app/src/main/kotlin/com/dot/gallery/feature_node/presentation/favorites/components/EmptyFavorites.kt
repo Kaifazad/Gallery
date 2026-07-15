@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,7 +34,7 @@ fun EmptyFavorites(
         Icon(
             modifier = Modifier
                 .size(128.dp),
-            imageVector = Icons.Outlined.FavoriteBorder,
+            imageVector = Icons.Rounded.Favorite,
             contentDescription = stringResource(R.string.empty_favorites_title),
             tint = MaterialTheme.colorScheme.primary
         )
@@ -44,3 +44,6 @@ fun EmptyFavorites(
         )
     }
 }
+
+
+

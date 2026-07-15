@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -10,6 +10,10 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.clickable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -104,8 +108,7 @@ fun <T> SwitchPreferenceDetailScreen(
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
-                title = { Text(title) },
+            LargeTopAppBar(title = { Text(title, fontWeight = FontWeight.Bold) },
                 navigationIcon = { NavigationBackButton() },
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -124,7 +127,7 @@ fun <T> SwitchPreferenceDetailScreen(
             ),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Preview area — shows both on and off states
+            // Preview area â€” shows both on and off states
             if (preview != null) {
                 item(key = "preview") {
                     @Composable
@@ -339,8 +342,7 @@ fun <T> ChooserPreferenceDetailScreen(
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
-                title = { Text(title) },
+            LargeTopAppBar(title = { Text(title, fontWeight = FontWeight.Bold) },
                 navigationIcon = { NavigationBackButton() },
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -391,33 +393,59 @@ fun <T> ChooserPreferenceDetailScreen(
                 )
             }
 
-            // Standard radio options
+            // Modern selectable card options
             if (options.isNotEmpty()) {
                 items(
                     items = options,
                     key = { it.label }
                 ) { option ->
-                    val optionIndex = options.indexOf(option)
-                    val optionPosition = when {
-                        options.size == 1 -> Position.Alone
-                        optionIndex == 0 -> Position.Top
-                        optionIndex == options.lastIndex -> Position.Bottom
-                        else -> Position.Middle
-                    }
-                    SettingsItem(
-                        item = SettingsEntity.Preference(
-                            title = option.label,
-                            summary = option.description,
-                            onClick = { onOptionSelected?.invoke(option.value) },
-                            screenPosition = optionPosition
-                        ),
-                        customTrailingContent = {
-                            RadioButton(
-                                selected = option.isSelected,
-                                onClick = { onOptionSelected?.invoke(option.value) }
-                            )
+                    val isSelected = option.isSelected
+                    val backgroundColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer
+                    else MaterialTheme.colorScheme.surfaceContainerHigh
+                    val contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer
+                    else MaterialTheme.colorScheme.onSurface
+
+                    Box(
+                        modifier = Modifier
+                            .widthIn(max = 600.dp)
+                            .fillMaxWidth()
+                            .padding(horizontal = 24.dp, vertical = 6.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(backgroundColor)
+                            .clickable { onOptionSelected?.invoke(option.value) }
+                            .padding(20.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = option.label,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                                    color = contentColor
+                                )
+                                if (!option.description.isNullOrEmpty()) {
+                                    Text(
+                                        text = option.description,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = if (isSelected) contentColor.copy(alpha = 0.8f) else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(top = 4.dp)
+                                    )
+                                }
+                            }
+                            if (isSelected) {
+                                Icon(
+                                    imageVector = Icons.Rounded.CheckCircle,
+                                    contentDescription = null,
+                                    tint = contentColor,
+                                    modifier = Modifier.padding(start = 16.dp)
+                                )
+                            }
                         }
-                    )
+                    }
                 }
             }
 
@@ -436,3 +464,8 @@ fun <T> ChooserPreferenceDetailScreen(
         }
     }
 }
+
+
+
+
+

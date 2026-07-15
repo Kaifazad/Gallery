@@ -50,7 +50,7 @@
     <string name="pinned_albums_title">置顶的相册</string>
     <string name="unpin">取消置顶</string>
     <string name="pin">置顶</string>
-    <string name="nav_timeline">Photos</string>
+    <string name="nav_photos">Photos</string>
     <string name="location_cd">媒体位置</string>
     <string name="location_map_cd">位置地图</string>
     <string name="show_in_app">在应用中显示</string>
@@ -82,7 +82,7 @@
     <string name="settings_dark_mode_title">使用深色模式</string>
     <string name="selection_dialog_close_cd">关闭选择对话框</string>
     <string name="edit">编辑</string>
-    <string name="trash_deletion_warning">您删除的照片和视频将在 30 天后被彻底移除。</string>
+    <string name="trash_deletion_warning">Items are permanently deleted after 30 days.</string>
     <string name="open_with">打开方式</string>
     <string name="select">选择</string>
     <string name="photos_and_videos">照片和视频</string>
@@ -99,12 +99,12 @@
     <string name="reset">重置</string>
     <string name="set_wallpaper">壁纸</string>
     <string name="set_wallpaper_error">没有可用的应用，无法设置壁纸！</string>
-    <string name="monthly_timeline_title">月度时间轴</string>
-    <string name="monthly_timeline_summary">按月而非具体日期来进行时间轴分组（需要重启应用）</string>
-    <string name="timeline_layout_type">时间轴布局</string>
-    <string name="timeline_layout_type_summary">选择网格或马赛克布局</string>
-    <string name="timeline_layout_grid">网格</string>
-    <string name="timeline_layout_mosaic">马赛克</string>
+    <string name="monthly_photos_title">月度时间轴</string>
+    <string name="monthly_photos_summary">按月而非具体日期来进行时间轴分组（需要重启应用）</string>
+    <string name="photos_layout_type">时间轴布局</string>
+    <string name="photos_layout_type_summary">选择网格或马赛克布局</string>
+    <string name="photos_layout_grid">网格</string>
+    <string name="photos_layout_mosaic">马赛克</string>
     <string name="group_similar_media_title">合并相似的照片</string>
     <string name="group_similar_media_summary">在时间轴和相册中将 RAW+JPG 成对文件、编辑后的照片和连拍照片合并在一起</string>
     <string name="allow_gif_animation_title">网格中的动态 GIF</string>
@@ -156,8 +156,8 @@
     <string name="auto_contrast_description">持续采集屏幕以检测图像亮度，并据此调整媒体查看器的界面颜色。在暗色区域，按钮和图标会显示为白色，并带有深色背景；在亮色区域，它们则会切换为黑色，并带有浅色背景。该功能在浅色和深色主题下均可正常工作。状态栏图标也会随之调整，以匹配其后方图像的亮度。 当您对媒体内容进行缩放、平移和滑动时，界面会实时更新。</string>
     <string name="old_navbar">使用 Material 导航栏</string>
     <string name="old_navbar_summary">显示旧版导航栏（在大屏幕上显示为侧边栏）</string>
-    <string name="hide_timeline_for_albums">隐藏相册的时间轴</string>
-    <string name="hide_timeline_for_album_summary">打开相册时隐藏日期标题</string>
+    <string name="hide_photos_for_albums">隐藏相册的时间轴</string>
+    <string name="hide_photos_for_album_summary">打开相册时隐藏日期标题</string>
     <string name="allow_vibrations">允许振动</string>
     <string name="allow_vibrations_summary">在执行某些操作或手势时，允许以振动形式发送反馈信息</string>
     <string name="album_name">相册名称</string>
@@ -195,9 +195,8 @@
     <string name="favorite">收藏</string>
     <string name="set_default_launch_screen">设置默认启动页面</string>
     <string name="use_last_opened_screen">使用上次打开的页面</string>
-    <string name="timeline">Photos</string>
     <string name="albums">相册</string>
-    <string name="launch_on_timeline">启动时打开时间轴页面</string>
+    <string name="launch_on_photos">启动时打开时间轴页面</string>
     <string name="launch_on_albums">启动时打开相册页面</string>
     <string name="launch_auto">启动时打开上次应用关闭时的页面</string>
     <string name="set_default_screen">设置默认屏幕</string>
@@ -229,7 +228,7 @@
     <string name="delete_vault">删除保险箱</string>
     <string name="unknown_vault">未知保险箱</string>
     <string name="hide">隐藏</string>
-    <string name="ignored_albums_text">选择您不想在主时间线、专辑选项卡或两者中看到的相册。\n\n您可以选择单个相册，也可以创建通配符模式以自动隐藏与其匹配的任何相册。</string>
+    <string name="ignored_albums_text">Hide albums from Photos or Albums tabs.\nSelect individual albums or use a wildcard.</string>
     <string name="no_ignored_albums">没有隐藏的相册</string>
     <string name="wildcard_summary_first">通配符：%1$s\n匹配的相册：%2$s</string>
     <string name="matched_albums">"匹配的相册：%1$s"</string>
@@ -240,7 +239,7 @@
     <string name="setup_location_location_title">在哪些地方所选相册应该被隐藏</string>
     <string name="setup_location_location_subtitle">相册及其内容将根据位置设置而隐藏</string>
     <string name="setup_location_options_albums">相册</string>
-    <string name="setup_location_options_timeline">时间轴</string>
+    <string name="setup_location_options_photos">时间轴</string>
     <string name="setup_location_options_both">两者</string>
     <string name="setup_location_type_title">哪些相册应该被隐藏</string>
     <string name="setup_location_type_subtitle">您可以选择单个相册、多个相册或者创建正则表达式模式以匹配多个</string>
@@ -287,7 +286,7 @@
     <string name="action_continue">继续</string>
     <string name="edit_location">编辑位置</string>
     <string name="edit_albums">编辑相册</string>
-    <string name="albums_and_timeline">相册和时间线</string>
+    <string name="albums_and_photos">相册和时间线</string>
     <string name="filter_type_date">日期</string>
     <string name="filter_type_name">名称</string>
     <string name="sort">排序</string>
@@ -520,7 +519,7 @@
     <string name="resolution_with_mp">%1$d × %2$d • %3$s MP</string>
     <string name="ppi">PPI</string>
     <string name="ppcm">PPCM</string>
-    <string name="ppi_resolution_string">" • %.1f × %.1f %s"</string>
+    <string name="ppi_resolution_string" formatted="false">" • %.1f × %.1f %s"</string>
     <string name="at_kbps">" @ %1$s"</string>
     <string name="video_fps">%.1f fps</string>
     <string name="collecting_metadata">正在收集元数据…</string>
@@ -533,15 +532,15 @@
     <!-- Settings Overhaul: New Section Names & Summaries -->
     <string name="settings_appearance">外观</string>
     <string name="settings_appearance_summary">主题，颜色，深色模式，视觉效果</string>
-    <string name="settings_timeline_albums">时间线 &amp; 相册</string>
-    <string name="settings_timeline_albums_summary">布局、图片合并、日期格式、相册行为</string>
+    <string name="settings_photos_albums">时间线 &amp; 相册</string>
+    <string name="settings_photos_albums_summary">布局、图片合并、日期格式、相册行为</string>
     <string name="settings_display_header">显示设置</string>
     <string name="settings_media_viewer">媒体查看器</string>
     <string name="settings_media_viewer_summary">媒体观看体验、编辑器、视频播放</string>
     <string name="settings_navigation">导航</string>
     <string name="settings_navigation_summary">首屏，导航栏，界面行为</string>
     <!-- Settings Overhaul: Extended Descriptions -->
-    <string name="monthly_timeline_description">将您的所有照片和视频按月而非按具体日期进行分组。这样在浏览大型图库时能提供更简洁的概览，但您将无法查看按日分类的内容。\n\n更改此设置后，应用将重新启动。</string>
+    <string name="monthly_photos_description">将您的所有照片和视频按月而非按具体日期进行分组。这样在浏览大型图库时能提供更简洁的概览，但您将无法查看按日分类的内容。\n\n更改此设置后，应用将重新启动。</string>
     <string name="group_similar_media_description">自动将相关照片合并 — 包括 RAW+JPG 成对文件、编辑后的副本以及连拍照片序列。启用此功能后，网格中仅显示主照片；合并项目将在媒体查看器中显示。</string>
     <!-- Group similar: sub-type toggles -->
     <string name="group_raw_jpg_title">RAW+JPG 成对文件</string>
@@ -553,7 +552,7 @@
     <string name="group_cloud_local_title">云端 + 本地副本</string>
     <string name="group_cloud_local_summary">将同一文件的云端副本和本地副本合并。缩略图上会显示一个云图标，以标示匹配的文件对。</string>
     <string name="allow_gif_animation_description">启用时，GIF 图片的动画将直接在时间轴和相册网格中播放。关闭此功能以显示静态缩略图，减轻浏览包含大量 GIF 的文件夹时的卡顿。</string>
-    <string name="hide_timeline_for_albums_description">在浏览相册时移除日期分区标题，以呈现更简洁的连续媒体网格。</string>
+    <string name="hide_photos_for_albums_description">在浏览相册时移除日期分区标题，以呈现更简洁的连续媒体网格。</string>
     <string name="merge_albums_by_name_description">将不同存储位置中名称相同的相册合并为一个相册。如果您将媒体文件分散存储在内部存储和SD卡中，此功能将非常有用。</string>
     <string name="full_brightness_view_description">在全屏查看照片或视频时，屏幕亮度会自动调至最大。退出查看器后，亮度将恢复正常。</string>
     <string name="show_date_header_description">在媒体查看器顶部显示当前照片的拍摄日期和时间。</string>
@@ -573,7 +572,7 @@
     <string name="follow_system_theme_description">启用后，应用将自动遵循设备的深色/浅色模式设置。在下方禁用此功能以手动选择深色或浅色模式。</string>
     <string name="dark_mode_description">强制应用使用深色模式并忽略系统设置。仅在“遵循系统主题”功能被禁用时可用。</string>
     <string name="amoled_mode_description">使用纯黑色背景代替深灰色，以提高对比度并节省配备 AMOLED 屏幕的设备的电量。</string>
-    <string name="timeline_layout_description">选择照片在时间轴网格中的排列方式。网格布局会显示大小一致的缩略图，而马赛克布局则显示不同大小的缩略图以呈现更具动态感的视觉效果。</string>
+    <string name="photos_layout_description">选择照片在时间轴网格中的排列方式。网格布局会显示大小一致的缩略图，而马赛克布局则显示不同大小的缩略图以呈现更具动态感的视觉效果。</string>
     <string name="favorite_icon_description">选择在网格中的缩略图上显示心形收藏图标的位置，或将其完全隐藏。</string>
     <string name="default_editor_description">选择点击“编辑”按钮时打开的应用程序。您可以使用内置编辑器，或者设备上已安装的任何兼容的外部照片编辑器。</string>
     <string name="launch_screen_description">选择打开应用时显示的页面。您可以选择特定的页面，或者让应用记住您上次使用的页面。</string>
@@ -827,7 +826,7 @@
     <string name="help_cat_basics">基础知识</string>
     <string name="help_cat_navigation">导航</string>
     <string name="help_cat_personalization">个性化</string>
-    <string name="help_cat_timeline_albums">时间轴 &amp; 相册设置</string>
+    <string name="help_cat_photos_albums">时间轴 &amp; 相册设置</string>
     <string name="help_cat_viewing">照片 &amp; 视频查看</string>
     <string name="help_cat_viewer_actions">媒体查看器操作</string>
     <string name="help_cat_viewer_settings">媒体查看器设置</string>
@@ -973,7 +972,7 @@
     <string name="private_folder_security_custom">自定义密码</string>
     <string name="private_folder_unlock">解锁私密文件夹</string>
     <string name="private_folder_unlock_subtitle">请验证身份以访问您的私密文件夹</string>
-    <!-- Timeline Filter -->
+    <!-- Photos Filter -->
     <string name="filter">筛选</string>
     <string name="filter_title">筛选</string>
     <string name="filter_type">类型</string>
@@ -993,7 +992,7 @@
     <string name="trash_restore_all">恢复全部</string>
     <string name="trash_delete_all">删除全部</string>
     <string name="favorites_info_title">您的收藏</string>
-    <string name="favorites_info_summary">长按选择任意照片或视频，点击心形图标将其添加到收藏。添加到此处的项目仅作为快捷方式，不会将其从原相册中移除。</string>
+    <string name="favorites_info_summary">Tap the heart on media to save them here.</string>
     <string name="favorites_group_by_date">按日期分组</string>
     <string name="favorites_group_by_date_on">已按日期分组</string>
     <string name="favorites_group_by_date_off">显示全部</string>
@@ -1001,7 +1000,7 @@
     <string name="date_headers_title">日期分隔符</string>
     <string name="date_headers_summary">显示或隐藏各个模块的日期分隔符</string>
     <string name="date_headers_description">日期分隔符按日期将您的媒体内容分组。您可以针对应用的各个模块启用或禁用此功能。</string>
-    <string name="date_headers_timeline">时间轴</string>
+    <string name="date_headers_photos">时间轴</string>
     <string name="date_headers_albums">相册</string>
     <string name="date_headers_favorites">收藏</string>
     <string name="date_headers_vault">保险箱</string>
@@ -1015,7 +1014,7 @@
     <string name="media_grouping_restart_note">更改将在整个应用中立即生效</string>
     <string name="group_method_monthly">按月</string>
     <string name="group_method_yearly">按年</string>
-    <string name="group_method_timeline">时间轴</string>
+    <string name="group_method_photos">时间轴</string>
     <string name="group_method_albums">相册</string>
     <string name="group_method_favorites">收藏</string>
     <string name="group_method_vault">保险箱</string>
@@ -1328,3 +1327,5 @@
     <string name="cloud_net_external_hint">https://immich.example.com</string>
     <string name="cloud_net_remove">移除</string>
 </resources>
+
+

@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -122,7 +122,7 @@ fun <T: Media> AutoDeleteFooter(
 
         SettingsItem(
             item = SettingsEntity.Preference(
-                icon = Icons.Outlined.Info,
+                icon = Icons.Rounded.Info,
                 title = stringResource(R.string.trash),
                 summary = stringResource(R.string.trash_deletion_warning),
                 screenPosition = Position.Alone,
@@ -146,3 +146,4 @@ fun <T: Media> AutoDeleteFooter(
         handler.trashMedia(result, it, false)
     }
 }
+

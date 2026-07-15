@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -39,7 +39,7 @@ fun NavigationButton(
         if (isChildRoute && !isSelectionActive) eventHandler::navigateUp
         else selector::clearSelection
     val icon = if (isChildRoute && !isSelectionActive) Icons.AutoMirrored.Filled.ArrowBack
-    else Icons.Default.Close
+    else Icons.Rounded.Close
     if (isChildRoute || isSelectionActive || alwaysGoBack) {
         IconButton(
             modifier = Modifier
@@ -58,3 +58,4 @@ fun NavigationButton(
         }
     }
 }
+

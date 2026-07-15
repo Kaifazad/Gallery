@@ -6,7 +6,7 @@ import androidx.room.Transaction
 import androidx.room.Upsert
 import com.dot.gallery.feature_node.domain.model.Media.UriMedia
 import com.dot.gallery.feature_node.domain.model.MediaVersion
-import com.dot.gallery.feature_node.domain.model.TimelineSettings
+import com.dot.gallery.feature_node.domain.model.PhotosSettings
 import com.dot.gallery.feature_node.presentation.picker.AllowedMedia
 import kotlinx.coroutines.flow.Flow
 
@@ -57,11 +57,11 @@ interface MediaDao {
     @Query("SELECT EXISTS(SELECT * FROM media_version WHERE version = :version) LIMIT 1")
     suspend fun isMediaVersionUpToDate(version: String): Boolean
 
-    /** Timeline Settings */
-    @Query("SELECT * FROM timeline_settings LIMIT 1")
-    fun getTimelineSettings(): Flow<TimelineSettings?>
+    /** Photos Settings */
+    @Query("SELECT * FROM photos_settings LIMIT 1")
+    fun getPhotosSettings(): Flow<PhotosSettings?>
 
-    @Upsert(entity = TimelineSettings::class)
-    suspend fun setTimelineSettings(settings: TimelineSettings)
+    @Upsert(entity = PhotosSettings::class)
+    suspend fun setPhotosSettings(settings: PhotosSettings)
 
 }

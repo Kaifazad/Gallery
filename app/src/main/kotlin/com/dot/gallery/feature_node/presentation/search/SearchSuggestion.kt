@@ -1,10 +1,10 @@
-package com.dot.gallery.feature_node.presentation.search
+﻿package com.dot.gallery.feature_node.presentation.search
 
 import android.content.res.Resources
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.PlayCircle
-import androidx.compose.material.icons.outlined.Portrait
-import androidx.compose.material.icons.outlined.Screenshot
+import androidx.compose.material.icons.rounded.PlayCircle
+import androidx.compose.material.icons.rounded.Portrait
+import androidx.compose.material.icons.rounded.Screenshot
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.dot.gallery.R
 import com.dot.gallery.core.SettingsEntity
@@ -56,7 +56,7 @@ fun List<SearchSuggestionProvider>.toSettingsEntities(
     }
 }
 
-// ── Built-in providers ─────────────────────────────────────────────
+// â”€â”€ Built-in providers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 /**
  * Quick-access suggestions like Screenshots, Videos, and Selfies.
@@ -66,23 +66,23 @@ class QuickSuggestionProvider(resources: Resources) : SearchSuggestionProvider {
     override val suggestions: List<SearchSuggestion> = listOf(
         SearchSuggestion(
             title = resources.getString(R.string.screenshots),
-            icon = Icons.Outlined.Screenshot,
+            icon = Icons.Rounded.Screenshot,
             action = { vm -> vm.setQuery(resources.getString(R.string.screenshots), apply = true) }
         ),
         SearchSuggestion(
             title = resources.getString(R.string.videos),
-            icon = Icons.Outlined.PlayCircle,
+            icon = Icons.Rounded.PlayCircle,
             action = { vm -> vm.setMimeTypeQuery("video/", hideExplicitQuery = true) }
         ),
         SearchSuggestion(
             title = resources.getString(R.string.selfies),
-            icon = Icons.Outlined.Portrait,
+            icon = Icons.Rounded.Portrait,
             action = { vm -> vm.setQuery(resources.getString(R.string.selfies), apply = true) }
         ),
     )
 }
 
-// ── Future providers (examples) ────────────────────────────────────
+// â”€â”€ Future providers (examples) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // To add more suggestion types, create a new SearchSuggestionProvider:
 //
 // class MimeTypeSuggestionProvider(...) : SearchSuggestionProvider { ... }
@@ -90,3 +90,5 @@ class QuickSuggestionProvider(resources: Resources) : SearchSuggestionProvider {
 // class AlbumSuggestionProvider(...) : SearchSuggestionProvider { ... }
 //
 // Then add them to the providers list in SearchScreen.
+
+

@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.ignored.setup.components
+﻿package com.dot.gallery.feature_node.presentation.ignored.setup.components
 
 import android.net.Uri
 import androidx.compose.animation.core.animateFloatAsState
@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -103,7 +103,7 @@ fun SelectableAlbumItem(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Check,
+                            imageVector = Icons.Rounded.Check,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.size(16.dp)
@@ -219,3 +219,5 @@ private fun SelectableAlbumItemLongLabelPreview() {
         )
     }
 }
+
+

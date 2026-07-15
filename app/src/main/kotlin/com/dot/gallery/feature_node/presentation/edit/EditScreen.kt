@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.edit
+﻿package com.dot.gallery.feature_node.presentation.edit
 
 import android.graphics.Bitmap
 import android.graphics.RectF
@@ -28,14 +28,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Redo
 import androidx.compose.material.icons.automirrored.outlined.RotateRight
 import androidx.compose.material.icons.automirrored.outlined.Undo
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.AspectRatio
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Crop
-import androidx.compose.material.icons.outlined.Flip
-import androidx.compose.material.icons.outlined.GridOn
-import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AspectRatio
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Crop
+import androidx.compose.material.icons.rounded.Flip
+import androidx.compose.material.icons.rounded.GridOn
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -274,9 +274,9 @@ fun EditScreen2(
                 .background(Color.Black)
                 .systemBarsPadding()
         ) {
-            // ═══════════════════════════════════════════════════
-            // TOP BAR — hidden during detail modes (markup draw, crop, adjust scrubber)
-            // ═══════════════════════════════════════════════════
+            // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+            // TOP BAR â€” hidden during detail modes (markup draw, crop, adjust scrubber)
+            // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             AnimatedVisibility(
                 visible = !isInDetailMode,
                 enter = enterAnimation,
@@ -302,7 +302,7 @@ fun EditScreen2(
                         modifier = Modifier.size(40.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Close,
+                            imageVector = Icons.Rounded.Close,
                             contentDescription = stringResource(R.string.close),
                             tint = Color.White,
                             modifier = Modifier.size(22.dp)
@@ -391,7 +391,7 @@ fun EditScreen2(
                             modifier = Modifier.size(40.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.MoreVert,
+                                imageVector = Icons.Rounded.MoreVert,
                                 contentDescription = stringResource(R.string.editor_more_options),
                                 tint = Color.White,
                                 modifier = Modifier.size(22.dp)
@@ -453,9 +453,9 @@ fun EditScreen2(
             }
             } // end AnimatedVisibility for top bar
 
-            // ═══════════════════════════════════════════════════
-            // CROP TOOLBAR — hidden in detail modes
-            // ═══════════════════════════════════════════════════
+            // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+            // CROP TOOLBAR â€” hidden in detail modes
+            // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             AnimatedVisibility(
                 visible = !isInDetailMode,
                 enter = enterAnimation,
@@ -481,7 +481,7 @@ fun EditScreen2(
                         shape = CircleShape,
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.GridOn,
+                            imageVector = Icons.Rounded.GridOn,
                             contentDescription = stringResource(R.string.editor_grid),
                             tint = if (showGridOverlay)
                                 MaterialTheme.colorScheme.onPrimaryContainer
@@ -506,7 +506,7 @@ fun EditScreen2(
                                 shape = CircleShape,
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.AspectRatio,
+                                    imageVector = Icons.Rounded.AspectRatio,
                                     contentDescription = stringResource(R.string.editor_aspect_ratio),
                                     tint = Color.White,
                                     modifier = Modifier.size(32.dp).padding(6.dp)
@@ -540,7 +540,7 @@ fun EditScreen2(
                                                 Text(option.label)
                                                 if (isSelected) {
                                                     Icon(
-                                                        imageVector = Icons.Outlined.Check,
+                                                        imageVector = Icons.Rounded.Check,
                                                         contentDescription = null,
                                                         modifier = Modifier.size(16.dp)
                                                     )
@@ -564,7 +564,7 @@ fun EditScreen2(
                             shape = CircleShape,
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Flip,
+                                imageVector = Icons.Rounded.Flip,
                                 contentDescription = stringResource(R.string.editor_mirror),
                                 tint = Color.White,
                                 modifier = Modifier.size(32.dp).padding(6.dp)
@@ -597,7 +597,7 @@ fun EditScreen2(
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Crop,
+                                imageVector = Icons.Rounded.Crop,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.size(20.dp)
@@ -613,9 +613,9 @@ fun EditScreen2(
                 }
             }
 
-            // ═══════════════════════════════════════════════════
-            // IMAGE AREA — fills available space
-            // ═══════════════════════════════════════════════════
+            // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+            // IMAGE AREA â€” fills available space
+            // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             Box(
                 modifier = Modifier
                     .weight(1f)
@@ -705,9 +705,9 @@ fun EditScreen2(
             // Spacing between image and bottom content
             Spacer(modifier = Modifier.height(12.dp))
 
-            // ═══════════════════════════════════════════════════
-            // BOTTOM SECTION — tool content + tab bar + markup controls
-            // ═══════════════════════════════════════════════════
+            // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+            // BOTTOM SECTION â€” tool content + tab bar + markup controls
+            // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -756,7 +756,7 @@ fun EditScreen2(
 
                 when {
                     isMarkupDrawing -> {
-                        // Markup bottom bar: X | ↶ Reset ↷ | ✓
+                        // Markup bottom bar: X | â†¶ Reset â†· | âœ“
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -778,14 +778,14 @@ fun EditScreen2(
                                     )
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Close,
+                                    imageVector = Icons.Rounded.Close,
                                     contentDescription = stringResource(R.string.editor_cancel_markup),
                                     tint = Color.White,
                                     modifier = Modifier.size(24.dp)
                                 )
                             }
 
-                            // Center: ↶ "Markup" ↷  (+ "Add Text" when in text mode)
+                            // Center: â†¶ "Markup" â†·  (+ "Add Text" when in text mode)
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -806,7 +806,7 @@ fun EditScreen2(
                                 if (drawMode == DrawMode.Text) {
                                     TextButton(onClick = onRequestTextInput) {
                                         Icon(
-                                            imageVector = Icons.Outlined.Add,
+                                            imageVector = Icons.Rounded.Add,
                                             contentDescription = null,
                                             tint = Color.White,
                                             modifier = Modifier.size(18.dp)
@@ -840,7 +840,7 @@ fun EditScreen2(
                                 }
                             }
 
-                            // ✓ apply button
+                            // âœ“ apply button
                             IconButton(
                                 onClick = { requestMarkupApply = true },
                                 modifier = Modifier
@@ -851,7 +851,7 @@ fun EditScreen2(
                                     )
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Check,
+                                    imageVector = Icons.Rounded.Check,
                                     contentDescription = stringResource(R.string.editor_apply_markup),
                                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                     modifier = Modifier.size(24.dp)
@@ -885,7 +885,7 @@ fun EditScreen2(
                     }
 
                     else -> {
-                        // Tab bar — visible on top-level tabs
+                        // Tab bar â€” visible on top-level tabs
                         // Sync selectedTab when returning from a tool
                         LaunchedEffect(navBackStackEntry) {
                             val dest = navBackStackEntry?.destination
@@ -991,4 +991,6 @@ fun EditScreen2(
         }
     }
 }
+
+
 

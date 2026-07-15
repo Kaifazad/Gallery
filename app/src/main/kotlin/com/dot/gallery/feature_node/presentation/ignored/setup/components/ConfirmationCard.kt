@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.ignored.setup.components
+﻿package com.dot.gallery.feature_node.presentation.ignored.setup.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -9,10 +9,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Checklist
-import androidx.compose.material.icons.outlined.FilterNone
-import androidx.compose.material.icons.outlined.FolderCopy
-import androidx.compose.material.icons.outlined.PhotoAlbum
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.FilterNone
+import androidx.compose.material.icons.rounded.FolderCopy
+import androidx.compose.material.icons.rounded.PhotoAlbum
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -89,7 +89,7 @@ private fun ConfirmationCardLocationPreview() {
         ConfirmationCard(
             title = "Hide From",
             value = "Albums only",
-            icon = Icons.Outlined.FilterNone
+            icon = Icons.Rounded.FilterNone
         )
     }
 }
@@ -101,7 +101,7 @@ private fun ConfirmationCardSingleAlbumPreview() {
         ConfirmationCard(
             title = "Album",
             value = "Camera",
-            icon = Icons.Outlined.PhotoAlbum
+            icon = Icons.Rounded.PhotoAlbum
         )
     }
 }
@@ -113,7 +113,7 @@ private fun ConfirmationCardMultiplePreview() {
         ConfirmationCard(
             title = "Albums",
             value = "3 albums selected",
-            icon = Icons.Outlined.FolderCopy
+            icon = Icons.Rounded.FolderCopy
         )
     }
 }
@@ -125,7 +125,7 @@ private fun ConfirmationCardWithExtraPreview() {
         ConfirmationCard(
             title = "Matched Albums",
             value = "Screenshots\nCamera\nDownloads\nWhatsApp Images\nTelegram",
-            icon = Icons.Outlined.Checklist,
+            icon = Icons.Rounded.Checklist,
             extra = "+5 more"
         )
     }
@@ -138,7 +138,9 @@ private fun ConfirmationCardRegexPreview() {
         ConfirmationCard(
             title = "Pattern",
             value = "^Screenshot.*",
-            icon = Icons.Outlined.FilterNone
+            icon = Icons.Rounded.FilterNone
         )
     }
 }
+
+

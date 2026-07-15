@@ -23,11 +23,12 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons as MaterialIcons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -86,7 +87,7 @@ fun VaultSelectScreen(
                     )
             ) {
                 Icon(
-                    imageVector = MaterialIcons.Outlined.Settings,
+                    imageVector = MaterialIcons.Rounded.Settings,
                     contentDescription = stringResource(R.string.vault_manage_security),
                     tint = MaterialTheme.colorScheme.onSurface
                 )
@@ -134,17 +135,30 @@ fun VaultSelectScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp)
                 .weight(1f),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            items(vaults, key = { it.uuid }) { vault ->
+            itemsIndexed(vaults, key = { _, it -> it.uuid }) { index, vault ->
+                val shape = when {
+                    index == 0 -> RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 4.dp, bottomEnd = 4.dp)
+                    else -> RoundedCornerShape(4.dp)
+                }
                 VaultCard(
                     vault = vault,
+                    shape = shape,
                     onClick = { onVaultSelected(vault) }
                 )
             }
             item(key = "create_new") {
-                CreateVaultCard(onClick = onCreateVault)
+                val shape = if (vaults.isEmpty()) {
+                    RoundedCornerShape(24.dp)
+                } else {
+                    RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
+                }
+                CreateVaultCard(
+                    shape = shape,
+                    onClick = onCreateVault
+                )
             }
         }
 
@@ -155,12 +169,13 @@ fun VaultSelectScreen(
 @Composable
 private fun VaultCard(
     vault: Vault,
+    shape: androidx.compose.ui.graphics.Shape,
     onClick: () -> Unit,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .clickable(onClick = onClick)
             .padding(20.dp),
@@ -177,7 +192,7 @@ private fun VaultCard(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = MaterialIcons.Outlined.Lock,
+                imageVector = MaterialIcons.Rounded.Lock,
                 contentDescription = stringResource(R.string.vault_locked_cd),
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.size(24.dp)
@@ -199,12 +214,13 @@ private fun VaultCard(
 
 @Composable
 private fun CreateVaultCard(
+    shape: androidx.compose.ui.graphics.Shape,
     onClick: () -> Unit,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .clickable(onClick = onClick)
             .padding(20.dp),
@@ -221,7 +237,7 @@ private fun CreateVaultCard(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = MaterialIcons.Outlined.Add,
+                imageVector = MaterialIcons.Rounded.Add,
                 contentDescription = stringResource(R.string.create_vault_cd),
                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.size(24.dp)
@@ -235,3 +251,5 @@ private fun CreateVaultCard(
         )
     }
 }
+
+

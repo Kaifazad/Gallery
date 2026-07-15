@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -31,9 +31,9 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.RestoreFromTrash
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.RestoreFromTrash
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.surfaceColorAtElevation
@@ -153,7 +153,7 @@ fun <T : Media> BoxScope.TrashSelectionSheet(
                             selector.clearSelection()
                         }
                     },
-                    imageVector = Icons.Outlined.Close,
+                    imageVector = Icons.Rounded.Close,
                     contentDescription = stringResource(R.string.selection_dialog_close_cd),
                     text = selectedMedia.size.toString()
                 )
@@ -169,12 +169,7 @@ fun <T : Media> BoxScope.TrashSelectionSheet(
             Row(
                 modifier = Modifier
                     .then(sizeModifier)
-                    .then(backgroundModifier)
-                    .clip(shape)
-                    .shadow(
-                        elevation = 4.dp,
-                        shape = shape
-                    )
+                    .shadow(elevation = 4.dp, shape = shape).clip(shape).then(backgroundModifier)
                     .hazeEffect(
                         state = LocalHazeState.current,
                         style = HazeMaterials.regular(
@@ -185,7 +180,7 @@ fun <T : Media> BoxScope.TrashSelectionSheet(
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 SelectionBarItem(
-                    imageVector = Icons.Outlined.RestoreFromTrash,
+                    imageVector = Icons.Rounded.RestoreFromTrash,
                     title = stringResource(R.string.trash_restore),
                     tabletMode = tabletMode,
                     onItemClick = {
@@ -199,7 +194,7 @@ fun <T : Media> BoxScope.TrashSelectionSheet(
                     }
                 )
                 SelectionBarItem(
-                    imageVector = Icons.Outlined.DeleteOutline,
+                    imageVector = Icons.Rounded.Delete,
                     title = stringResource(R.string.trash_delete),
                     tabletMode = tabletMode,
                     onItemClick = {
@@ -283,3 +278,8 @@ private fun RowScope.SelectionBarItem(
         }
     }
 }
+
+
+
+
+

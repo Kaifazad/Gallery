@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -240,7 +240,7 @@ fun PrivateFolderScreen(
                             eventHandler.navigate(Screen.PrivateFolderSecurityScreen())
                         }) {
                             Icon(
-                                imageVector = Icons.Outlined.Lock,
+                                imageVector = Icons.Rounded.Lock,
                                 contentDescription = stringResource(R.string.private_folder_security_title)
                             )
                         }
@@ -295,4 +295,6 @@ fun PrivateFolderScreen(
         )
     }
 }
+
+
 

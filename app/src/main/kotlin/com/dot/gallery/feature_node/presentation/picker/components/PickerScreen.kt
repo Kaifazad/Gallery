@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -45,9 +45,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Visibility
 import com.dot.gallery.core.presentation.components.SetupButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -110,7 +110,7 @@ import com.dot.gallery.feature_node.presentation.vault.utils.VerifyResult
 import com.dot.gallery.feature_node.presentation.vault.utils.rememberBiometricState
 import com.dot.gallery.ui.theme.Dimens
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.outlined.FolderOff
+import androidx.compose.material.icons.rounded.FolderOff
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.launch
 
@@ -332,7 +332,7 @@ fun PickerScreen(
                                         if (selectedMedia.value.isNotEmpty()) {
                                             TextButton(onClick = { showPreview = true }) {
                                                 Icon(
-                                                    imageVector = Icons.Outlined.Visibility,
+                                                    imageVector = Icons.Rounded.Visibility,
                                                     contentDescription = null
                                                 )
                                                 Text(
@@ -350,7 +350,7 @@ fun PickerScreen(
                                         navigationIcon = {
                                             IconButton(onClick = onClose) {
                                                 Icon(
-                                                    imageVector = Icons.Outlined.Close,
+                                                    imageVector = Icons.Rounded.Close,
                                                     contentDescription = stringResource(R.string.close)
                                                 )
                                             }
@@ -359,7 +359,7 @@ fun PickerScreen(
                                             if (selectedMedia.value.isNotEmpty()) {
                                                 TextButton(onClick = { showPreview = true }) {
                                                     Icon(
-                                                        imageVector = Icons.Outlined.Visibility,
+                                                        imageVector = Icons.Rounded.Visibility,
                                                         contentDescription = null
                                                     )
                                                     Text(
@@ -383,7 +383,7 @@ fun PickerScreen(
                                         ) {
                                             PillTab(
                                                 selected = selectedTabIndex == 0,
-                                                text = stringResource(R.string.timeline),
+                                                text = stringResource(R.string.photos),
                                                 onClick = { selectedTabIndex = 0 }
                                             )
                                             PillTab(
@@ -506,7 +506,7 @@ fun PickerScreen(
                                 },
                                 icon = {
                                     Icon(
-                                        imageVector = Icons.Outlined.Add,
+                                        imageVector = Icons.Rounded.Add,
                                         contentDescription = null
                                     )
                                 },
@@ -764,7 +764,7 @@ private fun PickerAlbumsGrid(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.FolderOff,
+                                imageVector = Icons.Rounded.FolderOff,
                                 contentDescription = stringResource(R.string.security_private_folder),
                                 modifier = Modifier.size(48.dp),
                                 tint = MaterialTheme.colorScheme.onSecondaryContainer
@@ -786,3 +786,5 @@ private fun PickerAlbumsGrid(
         }
     }
 }
+
+

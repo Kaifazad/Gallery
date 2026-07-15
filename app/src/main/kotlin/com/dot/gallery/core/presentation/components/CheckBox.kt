@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -9,10 +9,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.outlined.Circle
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Circle
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,6 +24,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Alignment
 import com.dot.gallery.feature_node.presentation.mediaview.rememberedDerivedState
 
 @Composable
@@ -33,7 +36,7 @@ fun CheckBox(
     number: Int? = null,
     onCheck: (() -> Unit)? = null
 ) {
-    val image = if (isChecked) Icons.Filled.CheckCircle else Icons.Outlined.Circle
+    val image = if (isChecked) Icons.Rounded.CheckCircle else Icons.Rounded.Circle
     val color = if (isChecked) MaterialTheme.colorScheme.primary
     else MaterialTheme.colorScheme.onSurface
     if (onCheck != null) {
@@ -54,21 +57,25 @@ fun CheckBox(
                     Modifier.padding(horizontal = 4.dp)
                 } else Modifier
             }
-            Text(
-                text = "$number",
-                color = MaterialTheme.colorScheme.onPrimary,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
+            Box(
                 modifier = Modifier
                     .padding(end = 4.dp)
                     .defaultMinSize(24.dp, 24.dp)
                     .background(
                         color = MaterialTheme.colorScheme.primary,
-                        shape = RoundedCornerShape(100)
+                        shape = CircleShape
                     )
-                    .then(sizeModifier)
-            )
+                    .then(sizeModifier),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "$number",
+                    color = MaterialTheme.colorScheme.onPrimary,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
+                )
+            }
         } else {
             Image(
                 imageVector = image,
@@ -79,3 +86,4 @@ fun CheckBox(
         }
     }
 }
+

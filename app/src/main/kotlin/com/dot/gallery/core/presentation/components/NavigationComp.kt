@@ -67,8 +67,8 @@ import com.dot.gallery.core.Settings.Misc.rememberAllowBlur
 import com.dot.gallery.core.Settings.Misc.rememberForcedLastScreen
 import com.dot.gallery.core.Settings.Misc.rememberLastScreen
 import com.dot.gallery.core.Settings
-import com.dot.gallery.core.Settings.Misc.rememberTimelineGroupByMonth
-import com.dot.gallery.core.Settings.Misc.rememberTimelineGroupByYear
+import com.dot.gallery.core.Settings.Misc.rememberPhotosGroupByMonth
+import com.dot.gallery.core.Settings.Misc.rememberPhotosGroupByYear
 import com.dot.gallery.core.navigate
 import com.dot.gallery.core.presentation.components.util.OnLifecycleEvent
 import com.dot.gallery.core.presentation.components.util.permissionGranted
@@ -80,16 +80,8 @@ import com.dot.gallery.feature_node.presentation.albums.EditGroupScreen
 import com.dot.gallery.feature_node.presentation.albums.AlbumsScreen
 
 import com.dot.gallery.feature_node.presentation.albums.AlbumsViewModel
-import com.dot.gallery.feature_node.presentation.albumtimeline.AlbumTimelineScreen
-import com.dot.gallery.feature_node.presentation.classifier.AddCategoryScreen
-import com.dot.gallery.feature_node.presentation.classifier.CategoriesSettingsScreen
-import com.dot.gallery.feature_node.presentation.classifier.CategoryEditorScreen
-import com.dot.gallery.feature_node.presentation.classifier.EditCategoryScreen
-import com.dot.gallery.feature_node.presentation.classifier.CategoriesScreen
-import com.dot.gallery.feature_node.presentation.classifier.CategoriesViewModel
-import com.dot.gallery.feature_node.presentation.location.LocationsScreen
-import com.dot.gallery.feature_node.presentation.classifier.CategoryViewModel
-import com.dot.gallery.feature_node.presentation.classifier.CategoryViewScreen
+import com.dot.gallery.feature_node.presentation.albumphotos.AlbumPhotosScreen
+
 import com.dot.gallery.feature_node.presentation.collection.CollectionViewModel
 import com.dot.gallery.feature_node.presentation.collection.CollectionAlbumSelectorScreen
 import com.dot.gallery.feature_node.presentation.collection.CollectionViewScreen
@@ -98,26 +90,31 @@ import com.dot.gallery.feature_node.presentation.exif.MetadataViewScreen
 import com.dot.gallery.feature_node.presentation.exif.MetadataViewViewModel
 import com.dot.gallery.feature_node.presentation.favorites.FavoriteScreen
 import com.dot.gallery.feature_node.presentation.ignored.IgnoredScreen
-import com.dot.gallery.feature_node.presentation.location.LocationTimelineScreen
+import com.dot.gallery.feature_node.presentation.location.LocationPhotosScreen
 import com.dot.gallery.feature_node.presentation.location.LocationsViewModel
 import com.dot.gallery.feature_node.presentation.mediaview.MediaViewScreenRoute
 import com.dot.gallery.feature_node.presentation.mediaview.rememberedDerivedState
 import com.dot.gallery.feature_node.presentation.search.SearchScreen
 import com.dot.gallery.feature_node.presentation.search.SearchViewModel
 import com.dot.gallery.feature_node.presentation.settings.SettingsScreen
+import com.dot.gallery.feature_node.presentation.settings.AboutScreen
+import com.dot.gallery.feature_node.presentation.settings.UpdatesScreen
+import com.dot.gallery.feature_node.presentation.settings.BugReportScreen
+import com.dot.gallery.feature_node.presentation.settings.PrivacyPolicyScreen
+import com.dot.gallery.feature_node.presentation.settings.WidgetScreen
 import com.dot.gallery.feature_node.presentation.settings.subsettings.ColorPaletteScreen
 
 import com.dot.gallery.feature_node.presentation.settings.subsettings.SettingsGeneralScreen
 import com.dot.gallery.feature_node.presentation.settings.subsettings.SettingsMediaViewerScreen
 import com.dot.gallery.feature_node.presentation.settings.subsettings.SettingsNavigationScreen
 import com.dot.gallery.feature_node.presentation.settings.subsettings.SettingsSelectionActionsScreen
-import com.dot.gallery.feature_node.presentation.settings.subsettings.SettingsTimelineAlbumsScreen
+import com.dot.gallery.feature_node.presentation.settings.subsettings.SettingsPhotosAlbumsScreen
 import com.dot.gallery.feature_node.presentation.settings.subsettings.EditBackupsViewerScreen
 import com.dot.gallery.feature_node.presentation.settings.subsettings.SettingsSecurityScreen
 
 import com.dot.gallery.feature_node.presentation.setup.SetupScreen
 
-import com.dot.gallery.feature_node.presentation.timeline.TimelineScreen
+import com.dot.gallery.feature_node.presentation.photos.PhotosScreen
 import com.dot.gallery.feature_node.presentation.trashed.TrashedGridScreen
 import com.dot.gallery.feature_node.presentation.util.Screen
 import com.dot.gallery.feature_node.presentation.privatefolder.PrivateFolderScreen
@@ -146,21 +143,30 @@ fun NavigationComp(
     }
     val bottomNavEntries = rememberNavigationItems()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val groupTimelineByMonth by rememberTimelineGroupByMonth()
-    val groupTimelineByYear by rememberTimelineGroupByYear()
+    val groupPhotosByMonth by rememberPhotosGroupByMonth()
+    val groupPhotosByYear by rememberPhotosGroupByYear()
     val context = LocalContext.current
     var permissionState by rememberSaveable { mutableStateOf(context.permissionGranted(Constants.PERMISSIONS)) }
     rememberMultiplePermissionsState(Constants.PERMISSIONS) {
         permissionState = it.all { item -> item.value }
     }
     var lastStartScreen by rememberLastScreen()
-    val forcedLastScreen by rememberForcedLastScreen()
-    val startDest by rememberSaveable(permissionState) {
-        mutableStateOf(
-            if (permissionState) {
-                Screen.TimelineScreen()
-            } else Screen.SetupScreen()
-        )
+    var isReady by rememberSaveable(permissionState) { mutableStateOf(false) }
+    var startDest by rememberSaveable(permissionState) { mutableStateOf(Screen.PhotosScreen()) }
+
+    LaunchedEffect(permissionState) {
+        if (!isReady) {
+            startDest = if (permissionState) {
+                Settings.Misc.getStartDestination(context)
+            } else {
+                Screen.SetupScreen()
+            }
+            isReady = true
+        }
+    }
+
+    if (!isReady) {
+        return
     }
     val currentDest = remember(navController.currentDestination) {
         navController.currentDestination?.route ?: lastStartScreen
@@ -198,22 +204,22 @@ fun NavigationComp(
     // Preloaded viewModels
     val distributor = LocalMediaDistributor.current
     val albumsState = navViewModel.albumsState.collectAsStateWithLifecycle()
-    val localTimelineState = navViewModel.timelineMediaState.collectAsStateWithLifecycle()
+    val localPhotosState = navViewModel.photosMediaState.collectAsStateWithLifecycle()
     val metadataState = navViewModel.metadataState.collectAsStateWithLifecycle()
     val vaultState = navViewModel.vaultState.collectAsStateWithLifecycle()
 
-    val timelineState = localTimelineState
+    val photosState = localPhotosState
 
     LaunchedEffect(permissionState) {
         navViewModel.updatePermissionGranted(permissionState)
     }
 
-    LaunchedEffect(groupTimelineByMonth) {
-        navViewModel.updateGroupByMonth(groupTimelineByMonth)
+    LaunchedEffect(groupPhotosByMonth) {
+        navViewModel.updateGroupByMonth(groupPhotosByMonth)
     }
 
-    LaunchedEffect(groupTimelineByYear) {
-        navViewModel.updateGroupByYear(groupTimelineByYear)
+    LaunchedEffect(groupPhotosByYear) {
+        navViewModel.updateGroupByYear(groupPhotosByYear)
     }
 
     val searchViewModel = hiltViewModel<SearchViewModel>()
@@ -234,18 +240,18 @@ fun NavigationComp(
                 }
                 SetupScreen {
                     permissionState = true
-                    eventHandler.navigate(Screen.TimelineScreen())
+                    eventHandler.navigate(startDest)
                 }
             }
             composable(
-                route = Screen.TimelineScreen()
+                route = Screen.PhotosScreen()
             ) {
-                TimelineScreen(
+                PhotosScreen(
                     paddingValues = paddingValues,
                     isScrolling = isScrolling,
                     sharedTransitionScope = this@SharedTransitionLayout,
                     animatedContentScope = this,
-                    mediaState = timelineState,
+                    mediaState = photosState,
                     metadataState = metadataState
                 )
             }
@@ -549,9 +555,9 @@ fun NavigationComp(
                 val argumentAlbumId = remember(backStackEntry) {
                     backStackEntry.arguments?.getLong("albumId") ?: -1
                 }
-                val albumMediaState = distributor.albumTimelineMediaFlow(argumentAlbumId)
+                val albumMediaState = distributor.albumPhotosMediaFlow(argumentAlbumId)
                     .collectAsStateWithLifecycle()
-                AlbumTimelineScreen(
+                AlbumPhotosScreen(
                     albumId = argumentAlbumId,
                     albumName = argumentAlbumName,
                     paddingValues = paddingValues,
@@ -704,14 +710,14 @@ fun NavigationComp(
                     )
                 } else null
                 val privateFolderState = privateFolderViewModel?.mediaState?.collectAsStateWithLifecycle()
-                val albumMediaState = distributor.albumTimelineMediaFlow(albumId)
+                val albumMediaState = distributor.albumPhotosMediaFlow(albumId)
                     .collectAsStateWithLifecycle()
                 val mediaState by rememberedDerivedState(albumId, privateFolderState?.value, albumMediaState.value) {
                     if (isPrivateFolder) {
                         privateFolderState ?: albumMediaState
                     } else if (albumId != -1L) {
                         albumMediaState
-                    } else timelineState
+                    } else photosState
                 }
 
                 MediaViewScreenRoute(
@@ -749,7 +755,7 @@ fun NavigationComp(
                     when (target) {
                         TARGET_FAVORITES -> navViewModel.favoriteMediaState
                         TARGET_TRASH -> navViewModel.trashedMediaState
-                        else -> navViewModel.timelineMediaState
+                        else -> navViewModel.photosMediaState
                     }
                 }.collectAsStateWithLifecycle()
 
@@ -800,6 +806,31 @@ fun NavigationComp(
                 SettingsScreen()
             }
             composable(
+                route = Screen.AboutScreen()
+            ) {
+                AboutScreen(onBackClick = { navController.navigateUp() })
+            }
+            composable(
+                route = Screen.UpdatesScreen()
+            ) {
+                UpdatesScreen()
+            }
+            composable(
+                route = Screen.BugReportScreen()
+            ) {
+                BugReportScreen()
+            }
+            composable(
+                route = Screen.PrivacyPolicyScreen()
+            ) {
+                PrivacyPolicyScreen()
+            }
+            composable(
+                route = Screen.WidgetScreen()
+            ) {
+                WidgetScreen()
+            }
+            composable(
                 route = Screen.IgnoredScreen()
             ) {
                 IgnoredScreen(
@@ -840,248 +871,9 @@ fun NavigationComp(
                 )
             }
 
-            composable(
-                route = Screen.CategoriesScreen()
-            ) {
-                val categoriesViewModel = hiltViewModel<CategoriesViewModel>()
-                val categoriesWithCount by categoriesViewModel.categoriesWithCount.collectAsStateWithLifecycle()
-                val distributor = LocalMediaDistributor.current
-                val categoryMediaState by distributor.timelineMediaFlow.collectAsStateWithLifecycle(
-                    context = Dispatchers.IO,
-                    initialValue = MediaState()
-                )
-                CategoriesScreen(
-                    categoriesWithCount = categoriesWithCount,
-                    mediaState = categoryMediaState,
-                    sharedTransitionScope = this@SharedTransitionLayout,
-                    animatedContentScope = this
-                )
-            }
 
-            composable(
-                route = Screen.CategoriesSettingsScreen()
-            ) {
-                CategoriesSettingsScreen()
-            }
 
-            composable(
-                route = Screen.LocationsScreen.withMediaId(),
-                arguments = listOf(
-                    navArgument("mediaId") {
-                        type = NavType.LongType
-                        defaultValue = -1L
-                    }
-                )
-            ) { backStackEntry ->
-                val initialMediaId = remember(backStackEntry) {
-                    backStackEntry.arguments?.getLong("mediaId", -1L) ?: -1L
-                }
-                val locationsViewModel = hiltViewModel<CategoriesViewModel>()
-                val locations by locationsViewModel.locations.collectAsStateWithLifecycle()
-                val geoMedia by locationsViewModel.geoMedia.collectAsStateWithLifecycle()
-                LocationsScreen(
-                    metadataState = metadataState,
-                    locations = locations,
-                    geoMedia = geoMedia,
-                    initialMediaId = initialMediaId
-                )
-            }
 
-            composable(
-                route = Screen.AddCategoryScreen()
-            ) {
-                AddCategoryScreen(
-                    paddingValues = paddingValues,
-                    isScrolling = isScrolling,
-                    metadataState = metadataState,
-                    sharedTransitionScope = this@SharedTransitionLayout,
-                    animatedContentScope = this,
-                    onNavigateBack = { navController.navigateUp() }
-                )
-            }
-            
-            composable(
-                route = Screen.EditCategoryScreen.route(),
-                arguments = listOf(
-                    navArgument(name = "categoryId") {
-                        type = NavType.LongType
-                        defaultValue = -1
-                    }
-                )
-            ) { backStackEntry ->
-                val categoryId = remember(backStackEntry) {
-                    backStackEntry.arguments?.getLong("categoryId") ?: -1
-                }
-                EditCategoryScreen(
-                    categoryId = categoryId,
-                    paddingValues = paddingValues,
-                    isScrolling = isScrolling,
-                    metadataState = metadataState,
-                    sharedTransitionScope = this@SharedTransitionLayout,
-                    animatedContentScope = this,
-                    onNavigateBack = { navController.navigateUp() }
-                )
-            }
-
-            // Unified Category Editor — Create mode
-            composable(
-                route = Screen.CategoryEditorScreen.create()
-            ) {
-                CategoryEditorScreen(
-                    categoryId = null,
-                    paddingValues = paddingValues,
-                    isScrolling = isScrolling,
-                    metadataState = metadataState,
-                    sharedTransitionScope = this@SharedTransitionLayout,
-                    animatedContentScope = this,
-                    onNavigateBack = { navController.navigateUp() }
-                )
-            }
-
-            // Unified Category Editor — Edit mode
-            composable(
-                route = Screen.CategoryEditorScreen.edit(),
-                arguments = listOf(
-                    navArgument(name = "categoryId") {
-                        type = NavType.LongType
-                        defaultValue = -1
-                    }
-                )
-            ) { backStackEntry ->
-                val categoryId = remember(backStackEntry) {
-                    backStackEntry.arguments?.getLong("categoryId") ?: -1
-                }
-                CategoryEditorScreen(
-                    categoryId = categoryId,
-                    paddingValues = paddingValues,
-                    isScrolling = isScrolling,
-                    metadataState = metadataState,
-                    sharedTransitionScope = this@SharedTransitionLayout,
-                    animatedContentScope = this,
-                    onNavigateBack = { navController.navigateUp() }
-                )
-            }
-
-            composable(
-                route = Screen.CategoryViewScreen.category(),
-                arguments = listOf(
-                    navArgument(name = "category") {
-                        type = NavType.StringType
-                        defaultValue = ""
-                    }
-                )
-            ) { backStackEntry ->
-                val category: String = remember(backStackEntry) {
-                    backStackEntry.arguments?.getString("category") ?: ""
-                }
-                CategoryViewScreen(
-                    category = category,
-                    metadataState = metadataState,
-                    sharedTransitionScope = this@SharedTransitionLayout,
-                    animatedContentScope = this
-                )
-            }
-
-            // New ID-based category view route
-            composable(
-                route = Screen.CategoryViewScreen.categoryId(),
-                arguments = listOf(
-                    navArgument(name = "categoryId") {
-                        type = NavType.LongType
-                        defaultValue = -1L
-                    }
-                )
-            ) { backStackEntry ->
-                val categoryId: Long = remember(backStackEntry) {
-                    backStackEntry.arguments?.getLong("categoryId") ?: -1L
-                }
-                CategoryViewScreen(
-                    categoryId = categoryId,
-                    metadataState = metadataState,
-                    sharedTransitionScope = this@SharedTransitionLayout,
-                    animatedContentScope = this
-                )
-            }
-
-            composable(
-                route = Screen.MediaViewScreen.idAndCategory(),
-                arguments = listOf(
-                    navArgument(name = "mediaId") {
-                        type = NavType.LongType
-                        defaultValue = -1
-                    },
-                    navArgument(name = "category") {
-                        type = NavType.StringType
-                        defaultValue = "null"
-                    }
-                )
-            ) { backStackEntry ->
-                val mediaId: Long = remember(backStackEntry) {
-                    backStackEntry.arguments?.getLong("mediaId") ?: -1
-                }
-                val category: String = remember(backStackEntry) {
-                    backStackEntry.arguments?.getString("category", "null").toString()
-                }
-
-                val viewModel = hiltViewModel<CategoryViewModel>().apply {
-                    this.category = category
-                }
-                val mediaState = viewModel.mediaByCategory
-                    .collectAsStateWithLifecycle(MediaState())
-
-                MediaViewScreenRoute(
-                    toggleRotate = toggleRotate,
-                    paddingValues = paddingValues,
-                    mediaId = mediaId,
-                    target = "category_$category",
-                    mediaState = mediaState,
-                    metadataState = metadataState,
-                    albumsState = albumsState,
-                    vaultState = vaultState,
-                    sharedTransitionScope = this@SharedTransitionLayout,
-                    animatedContentScope = this
-                )
-            }
-
-            composable(
-                route = Screen.MediaViewScreen.idAndCategoryId(),
-                arguments = listOf(
-                    navArgument(name = "mediaId") {
-                        type = NavType.LongType
-                        defaultValue = -1
-                    },
-                    navArgument(name = "categoryId") {
-                        type = NavType.LongType
-                        defaultValue = -1
-                    }
-                )
-            ) { backStackEntry ->
-                val mediaId: Long = remember(backStackEntry) {
-                    backStackEntry.arguments?.getLong("mediaId") ?: -1
-                }
-                val categoryId: Long = remember(backStackEntry) {
-                    backStackEntry.arguments?.getLong("categoryId") ?: -1
-                }
-
-                val viewModel = hiltViewModel<CategoryViewModel>().apply {
-                    setCategoryId(categoryId)
-                }
-                val mediaState = viewModel.mediaByCategoryId
-                    .collectAsStateWithLifecycle(MediaState())
-
-                MediaViewScreenRoute(
-                    toggleRotate = toggleRotate,
-                    paddingValues = paddingValues,
-                    mediaId = mediaId,
-                    target = "categoryId_$categoryId",
-                    mediaState = mediaState,
-                    metadataState = metadataState,
-                    albumsState = albumsState,
-                    vaultState = vaultState,
-                    sharedTransitionScope = this@SharedTransitionLayout,
-                    animatedContentScope = this
-                )
-            }
 
             composable(
                 route = Screen.CollectionViewScreen.collectionId(),
@@ -1170,8 +962,8 @@ fun NavigationComp(
             composable(Screen.SettingsAppearanceScreen()) {
                 ColorPaletteScreen()
             }
-            composable(Screen.SettingsTimelineAlbumsScreen()) {
-                SettingsTimelineAlbumsScreen()
+            composable(Screen.SettingsPhotosAlbumsScreen()) {
+                SettingsPhotosAlbumsScreen()
             }
             composable(Screen.SettingsMediaViewerScreen()) {
                 SettingsMediaViewerScreen()
@@ -1198,7 +990,7 @@ fun NavigationComp(
             }
 
 
-            composable(Screen.LocationTimelineScreen.location()) { backStackEntry ->
+            composable(Screen.LocationPhotosScreen.location()) { backStackEntry ->
                 val gpsLocationNameCity: String = remember(backStackEntry) {
                     backStackEntry.arguments?.getString("gpsLocationNameCity", "null").toString()
                 }
@@ -1216,7 +1008,7 @@ fun NavigationComp(
                 val mediaState = locationsViewModel.mediaState.collectAsStateWithLifecycle()
                 val latestGeoMedia by locationsViewModel.latestGeoMedia.collectAsStateWithLifecycle()
 
-                LocationTimelineScreen(
+                LocationPhotosScreen(
                     gpsLocationNameCity = gpsLocationNameCity,
                     gpsLocationNameCountry = gpsLocationNameCountry,
                     mediaState = mediaState,
@@ -1269,7 +1061,7 @@ fun NavigationComp(
                     backStackEntry.arguments?.getString("gpsLocationNameCountry", "null").toString()
                 }
                 val parentEntry = remember(backStackEntry) {
-                    navController.getBackStackEntry(Screen.LocationTimelineScreen.location())
+                    navController.getBackStackEntry(Screen.LocationPhotosScreen.location())
                 }
 
                 val locationsViewModel =

@@ -14,7 +14,7 @@ import com.caverock.androidsvg.SVG
 import java.io.ByteArrayInputStream
 
 /**
- * Rasterizes SVG documents to a [Bitmap] using AndroidSVG. Glide (used for the timeline grid)
+ * Rasterizes SVG documents to a [Bitmap] using AndroidSVG. Glide (used for the photos grid)
  * has no SVG support, so SVG thumbnails would otherwise fail to load even though the Sketch-based
  * media viewer renders them fine.
  */

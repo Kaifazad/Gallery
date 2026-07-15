@@ -1,7 +1,7 @@
-package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
+﻿package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Restore
+import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -24,7 +24,7 @@ fun <T : Media> RowScope.RestoreButton(
     val confirmState = rememberAppBottomSheetState()
     MediaViewButton(
         currentMedia = media,
-        imageVector = Icons.Outlined.Restore,
+        imageVector = Icons.Rounded.Restore,
         followTheme = followTheme,
         title = stringResource(R.string.restore)
     ) {
@@ -41,3 +41,4 @@ fun <T : Media> RowScope.RestoreButton(
         }
     )
 }
+

@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -29,7 +29,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.rounded.ErrorOutline
 import com.dot.gallery.core.presentation.components.SetupButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -219,7 +219,7 @@ fun <T : Media> TrashDialog(
                         ) {
                             Icon(
                                 modifier = Modifier.size(18.dp),
-                                imageVector = Icons.Outlined.ErrorOutline,
+                                imageVector = Icons.Rounded.ErrorOutline,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onErrorContainer
                             )
@@ -364,3 +364,4 @@ fun <T : Media> TrashDialog(
 enum class TrashDialogAction {
     TRASH, DELETE, RESTORE
 }
+

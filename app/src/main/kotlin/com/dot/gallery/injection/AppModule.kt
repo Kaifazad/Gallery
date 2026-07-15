@@ -28,12 +28,10 @@ import com.dot.gallery.core.MediaSelectorImpl
 import com.dot.gallery.feature_node.data.data_source.InternalDatabase
 import com.dot.gallery.feature_node.data.data_source.KeychainHolder
 import com.dot.gallery.feature_node.data.data_source.migration.MIGRATION_12_13
+import com.dot.gallery.feature_node.data.data_source.migration.MIGRATION_34_35
 import com.dot.gallery.feature_node.data.repository.MediaRepositoryImpl
 import com.dot.gallery.feature_node.domain.repository.MediaRepository
 import com.dot.gallery.feature_node.domain.util.EventHandler
-import com.dot.gallery.core.ml.ModelManager
-import com.dot.gallery.feature_node.presentation.search.SearchHelper
-import com.dot.gallery.feature_node.presentation.search.SearchHelperImpl
 import com.dot.gallery.core.decryption.DecryptManager
 import com.dot.gallery.core.decryption.MediaMetadataSidecarCache
 import com.dot.gallery.core.memory.AdaptiveDecryptConfig
@@ -64,7 +62,7 @@ object AppModule {
             // fall back to plaintext database silently.
             StartupTracer.trace("AppModule.provideDatabase.fallbackPlaintext") {
                 Room.databaseBuilder(app, InternalDatabase::class.java, InternalDatabase.NAME)
-                    .addMigrations(MIGRATION_12_13)
+                    .addMigrations(MIGRATION_12_13, MIGRATION_34_35)
                     .fallbackToDestructiveMigrationOnDowngrade(true)
                     .fallbackToDestructiveMigration(false)
                     .build()
@@ -135,15 +133,6 @@ object AppModule {
         MediaRepositoryImpl(context, workManager, database, keychainHolder, geocoder, isolatedParser)
     }
 
-    @Provides
-    @Singleton
-    fun provideModelManager(@ApplicationContext context: Context): ModelManager =
-        StartupTracer.trace("AppModule.provideModelManager") { ModelManager(context) }
-
-    @Provides
-    @Singleton
-    fun provideSearchHelper(modelManager: ModelManager): SearchHelper =
-        StartupTracer.trace("AppModule.provideSearchHelper") { SearchHelperImpl(modelManager) }
 
     @Provides
     @Singleton

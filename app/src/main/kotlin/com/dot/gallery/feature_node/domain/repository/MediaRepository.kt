@@ -32,7 +32,7 @@ import com.dot.gallery.feature_node.domain.model.MediaMetadata
 import com.dot.gallery.feature_node.domain.model.LockedAlbum
 import com.dot.gallery.feature_node.domain.model.MergedSubfolderAlbum
 import com.dot.gallery.feature_node.domain.model.PinnedAlbum
-import com.dot.gallery.feature_node.domain.model.TimelineSettings
+import com.dot.gallery.feature_node.domain.model.PhotosSettings
 import com.dot.gallery.feature_node.domain.model.Vault
 import com.dot.gallery.feature_node.domain.util.MediaOrder
 import com.dot.gallery.feature_node.presentation.picker.AllowedMedia
@@ -201,9 +201,9 @@ interface MediaRepository {
 
     suspend fun restoreVault(vault: Vault)
 
-    fun getTimelineSettings(): Flow<TimelineSettings?>
+    fun getPhotosSettings(): Flow<PhotosSettings?>
 
-    suspend fun updateTimelineSettings(settings: TimelineSettings)
+    suspend fun updatePhotosSettings(settings: PhotosSettings)
 
     fun <Result> getSetting(key: Preferences.Key<Result>, defaultValue: Result): Flow<Result>
 

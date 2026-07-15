@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -73,7 +73,7 @@ import com.dot.gallery.feature_node.presentation.collection.components.Collectio
 import com.dot.gallery.feature_node.presentation.collection.components.CreateCollectionComponent
 import com.dot.gallery.feature_node.presentation.collection.components.CreateCollectionRowComponent
 import com.dot.gallery.feature_node.presentation.search.MainSearchBar
-import com.dot.gallery.feature_node.presentation.timeline.components.TimelineNavActions
+import com.dot.gallery.feature_node.presentation.photos.components.PhotosNavActions
 import com.dot.gallery.feature_node.presentation.util.LocalHazeState
 import com.dot.gallery.feature_node.presentation.util.mediaSharedElement
 import com.dot.gallery.feature_node.presentation.util.rememberActivityResult
@@ -81,9 +81,9 @@ import com.dot.gallery.feature_node.presentation.util.rememberBottomBarInset
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.ui.Alignment
 import com.dot.gallery.core.util.SdkCompat
 import com.dot.gallery.feature_node.presentation.library.components.LibrarySmallItem
@@ -126,7 +126,7 @@ fun AlbumsScreen(
     val mergedSubfolderIds = remember(mergedSubfolderAlbums) {
         mergedSubfolderAlbums.mapTo(HashSet()) { it.id }
     }
-    val mediaState = distributor.timelineMediaFlow.collectAsStateWithLifecycle(
+    val mediaState = distributor.photosMediaFlow.collectAsStateWithLifecycle(
         context = Dispatchers.IO,
         initialValue = MediaState()
     )
@@ -162,7 +162,7 @@ fun AlbumsScreen(
                 isScrolling = isScrolling,
                 sharedTransitionScope = sharedTransitionScope,
                 animatedContentScope = animatedContentScope,
-                menuItems = { TimelineNavActions() },
+                menuItems = { PhotosNavActions() },
             )
         }
     ) { innerPaddingValues ->
@@ -432,7 +432,7 @@ fun AlbumsScreen(
                                             if (SdkCompat.supportsTrash) {
                                                 LibrarySmallItem(
                                                     title = stringResource(R.string.trash),
-                                                    icon = Icons.Outlined.DeleteOutline,
+                                                    icon = Icons.Rounded.Delete,
                                                     contentColor = MaterialTheme.colorScheme.primary,
                                                     modifier = Modifier.weight(1f).clickable { onNavigate(Screen.TrashedScreen.route) }
                                                 )
@@ -440,7 +440,7 @@ fun AlbumsScreen(
                                             if (SdkCompat.supportsFavorites) {
                                                 LibrarySmallItem(
                                                     title = stringResource(R.string.favorites),
-                                                    icon = Icons.Outlined.FavoriteBorder,
+                                                    icon = Icons.Rounded.Favorite,
                                                     contentColor = MaterialTheme.colorScheme.error,
                                                     modifier = Modifier.weight(1f).clickable { onNavigate(Screen.FavoriteScreen.route) }
                                                 )
@@ -459,7 +459,7 @@ fun AlbumsScreen(
                                         )
                                         LibrarySmallItem(
                                             title = stringResource(R.string.ignored),
-                                            icon = Icons.Outlined.VisibilityOff,
+                                            icon = Icons.Rounded.VisibilityOff,
                                             contentColor = MaterialTheme.colorScheme.tertiary,
                                             modifier = Modifier.weight(1f).clickable { onNavigate(Screen.IgnoredScreen()) }
                                         )
@@ -700,7 +700,7 @@ fun AlbumsScreen(
                                         if (SdkCompat.supportsTrash) {
                                             LibrarySmallItem(
                                                 title = stringResource(R.string.trash),
-                                                icon = Icons.Outlined.DeleteOutline,
+                                                icon = Icons.Rounded.Delete,
                                                 contentColor = MaterialTheme.colorScheme.primary,
                                                 modifier = Modifier.weight(1f).clickable { onNavigate(Screen.TrashedScreen.route) }
                                             )
@@ -708,7 +708,7 @@ fun AlbumsScreen(
                                         if (SdkCompat.supportsFavorites) {
                                             LibrarySmallItem(
                                                 title = stringResource(R.string.favorites),
-                                                icon = Icons.Outlined.FavoriteBorder,
+                                                icon = Icons.Rounded.Favorite,
                                                 contentColor = MaterialTheme.colorScheme.error,
                                                 modifier = Modifier.weight(1f).clickable { onNavigate(Screen.FavoriteScreen.route) }
                                             )
@@ -727,7 +727,7 @@ fun AlbumsScreen(
                                     )
                                     LibrarySmallItem(
                                         title = stringResource(R.string.ignored),
-                                        icon = Icons.Outlined.VisibilityOff,
+                                        icon = Icons.Rounded.VisibilityOff,
                                         contentColor = MaterialTheme.colorScheme.tertiary,
                                         modifier = Modifier.weight(1f).clickable { onNavigate(Screen.IgnoredScreen()) }
                                     )
@@ -749,3 +749,7 @@ fun AlbumsScreen(
     }
     /** ************ **/
 }
+
+
+
+

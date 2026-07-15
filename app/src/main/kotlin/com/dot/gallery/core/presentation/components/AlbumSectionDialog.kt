@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -16,10 +16,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -143,7 +143,7 @@ fun DeleteSectionSheet(
         containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
         content = {
             OptionButton(
-                icon = Icons.Outlined.Delete,
+                icon = Icons.Rounded.Delete,
                 containerColor = MaterialTheme.colorScheme.errorContainer,
                 contentColor = MaterialTheme.colorScheme.onErrorContainer,
                 textContainer = {
@@ -184,7 +184,7 @@ fun MoveToSectionSheet(
             // "Automatic" option first
             val isAuto = currentSectionId == null
             OptionButton(
-                icon = Icons.Outlined.AutoAwesome,
+                icon = Icons.Rounded.AutoAwesome,
                 textContainer = {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -197,7 +197,7 @@ fun MoveToSectionSheet(
                         )
                         if (isAuto) {
                             Icon(
-                                imageVector = Icons.Outlined.Check,
+                                imageVector = Icons.Rounded.Check,
                                 contentDescription = null,
                                 modifier = Modifier.size(20.dp),
                                 tint = MaterialTheme.colorScheme.primary
@@ -222,7 +222,7 @@ fun MoveToSectionSheet(
                     else -> OptionPosition.MIDDLE
                 }
                 OptionButton(
-                    icon = Icons.Outlined.Folder,
+                    icon = Icons.Rounded.Folder,
                     textContainer = {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -235,7 +235,7 @@ fun MoveToSectionSheet(
                             )
                             if (isCurrent) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Check,
+                                    imageVector = Icons.Rounded.Check,
                                     contentDescription = null,
                                     modifier = Modifier.size(20.dp),
                                     tint = MaterialTheme.colorScheme.primary
@@ -255,3 +255,5 @@ fun MoveToSectionSheet(
         }
     )
 }
+
+

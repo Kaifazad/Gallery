@@ -26,7 +26,7 @@ data class IgnoredAlbum(
 
     private val hiddenInBoth get() = location == ALBUMS_AND_TIMELINE
     val hiddenInAlbums get() = location == ALBUMS_ONLY || hiddenInBoth
-    val hiddenInTimeline get() = location == TIMELINE_ONLY || hiddenInBoth
+    val hiddenInPhotos get() = location == TIMELINE_ONLY || hiddenInBoth
 
     fun matchesMedia(media: Media): Boolean =
         matches(
@@ -34,7 +34,7 @@ data class IgnoredAlbum(
             path = media.path,
             relativePath = media.relativePath,
             volume = media.volume,
-            shouldRemove = hiddenInTimeline
+            shouldRemove = hiddenInPhotos
         )
 
     fun matchesAlbum(album: Album): Boolean =
@@ -80,4 +80,4 @@ fun Regex.matchesAlbum(album: Album): Boolean {
     return album.pathToThumbnail.matches(this) || album.relativePath.matches(this) || album.volume.matches(this)
 }
 fun IgnoredAlbum.shouldIgnore(media: Media, albumId: Long = -1L) =
-    matchesMedia(media) && (hiddenInTimeline && albumId == -1L || hiddenInAlbums && albumId != -1L)
+    matchesMedia(media) && (hiddenInPhotos && albumId == -1L || hiddenInAlbums && albumId != -1L)

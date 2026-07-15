@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -23,8 +23,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.outlined.BurstMode
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.BurstMode
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -70,8 +70,8 @@ import com.github.panpf.sketch.sketch
  * Per-grid hoist of the global flows every [MediaImage] cell would otherwise collect
  * individually (selection state, the favorite-icon preference, cloud sync states).
  *
- * Heavy grids (timeline, mosaic) collect these once at grid scope and provide them via
- * [LocalMediaCellState] so each cell becomes a pure reader — no per-cell
+ * Heavy grids (photos, mosaic) collect these once at grid scope and provide them via
+ * [LocalMediaCellState] so each cell becomes a pure reader â€” no per-cell
  * `collectAsStateWithLifecycle` coroutine/observer churn while cells recycle during a fast fling.
  */
 @Immutable
@@ -240,7 +240,7 @@ fun <T : Media> MediaImage(
                 Spacer(modifier = Modifier.width(2.dp))
                 Icon(
                     modifier = Modifier.size(12.dp),
-                    imageVector = Icons.Outlined.BurstMode,
+                    imageVector = Icons.Rounded.BurstMode,
                     tint = Color.White,
                     contentDescription = null
                 )
@@ -262,7 +262,7 @@ fun <T : Media> MediaImage(
                     .scale(scale)
                     .padding(8.dp)
                     .size(16.dp),
-                imageVector = Icons.Filled.Favorite,
+                imageVector = Icons.Rounded.Favorite,
                 tint = Color.Red,
                 contentDescription = null
             )
@@ -307,3 +307,5 @@ fun <T : Media> MediaImage(
         }
     }
 }
+
+

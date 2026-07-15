@@ -35,7 +35,7 @@ import java.util.UUID
 
 /**
  * Unified worker for vault related operations (encrypt/add to vault, restore/decrypt, hide/delete encrypted).
- * Also re-used for simple hide from main timeline by moving into a vault or performing repository mutation.
+ * Also re-used for simple hide from main photos by moving into a vault or performing repository mutation.
  */
 @HiltWorker
 class VaultOperationWorker @AssistedInject constructor(

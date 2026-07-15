@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.settings.subsettings
+﻿package com.dot.gallery.feature_node.presentation.settings.subsettings
 
 import androidx.activity.compose.BackHandler
 import androidx.appcompat.content.res.AppCompatResources
@@ -19,8 +19,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -203,7 +203,7 @@ private fun SecureModePreview(isChecked: Boolean) {
         ) {
             if (overlayAlpha > 0f) {
                 Icon(
-                    imageVector = Icons.Filled.Shield,
+                    imageVector = Icons.Rounded.Shield,
                     contentDescription = null,
                     modifier = Modifier.size(40.dp),
                     tint = MaterialTheme.colorScheme.primary.copy(alpha = overlayAlpha)
@@ -213,5 +213,7 @@ private fun SecureModePreview(isChecked: Boolean) {
     }
 }
 
+
+
 
 

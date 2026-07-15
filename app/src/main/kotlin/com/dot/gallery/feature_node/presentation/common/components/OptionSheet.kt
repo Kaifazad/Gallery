@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.common.components
+﻿package com.dot.gallery.feature_node.presentation.common.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -22,7 +22,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
@@ -197,7 +197,7 @@ fun LazyListScope.SettingsOptionLayout(
                         contentAlignment = Alignment.CenterEnd
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Delete,
+                            imageVector = Icons.Rounded.Delete,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onErrorContainer,
                             modifier = Modifier.padding(16.dp)
@@ -519,7 +519,7 @@ private fun OptionLayoutAlonePreview() {
             val list = remember {
                 mutableStateListOf(
                     OptionItem(
-                        icon = Icons.Outlined.Delete,
+                        icon = Icons.Rounded.Delete,
                         text = "Alone Option",
                         onClick = {}
                     )
@@ -538,12 +538,12 @@ private fun OptionLayoutTwoItemsPreview() {
             val list = remember {
                 mutableStateListOf(
                     OptionItem(
-                        icon = Icons.Outlined.Delete,
+                        icon = Icons.Rounded.Delete,
                         text = "First Option",
                         onClick = {}
                     ),
                     OptionItem(
-                        icon = Icons.Outlined.Delete,
+                        icon = Icons.Rounded.Delete,
                         text = "Second Option",
                         onClick = {}
                     )
@@ -564,27 +564,27 @@ private fun OptionLayoutGridPreview() {
             val list = remember(customContainerColor, customContentColor) {
                 mutableStateListOf(
                     OptionItem(
-                        icon = Icons.Outlined.Delete,
+                        icon = Icons.Rounded.Delete,
                         text = "Delete",
                         onClick = {}
                     ),
                     OptionItem(
-                        icon = Icons.Outlined.Delete,
+                        icon = Icons.Rounded.Delete,
                         text = "Pin",
                         onClick = {}
                     ),
                     OptionItem(
-                        icon = Icons.Outlined.Delete,
+                        icon = Icons.Rounded.Delete,
                         text = "Change cover",
                         onClick = {}
                     ),
                     OptionItem(
-                        icon = Icons.Outlined.Delete,
+                        icon = Icons.Rounded.Delete,
                         text = "Lock album",
                         onClick = {}
                     ),
                     OptionItem(
-                        icon = Icons.Outlined.Delete,
+                        icon = Icons.Rounded.Delete,
                         text = "Odd Item",
                         containerColor = customContainerColor,
                         contentColor = customContentColor,
@@ -596,3 +596,5 @@ private fun OptionLayoutGridPreview() {
         }
     }
 }
+
+

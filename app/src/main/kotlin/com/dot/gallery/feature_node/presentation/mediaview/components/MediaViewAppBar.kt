@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -22,11 +22,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.MotionPhotosOn
-import androidx.compose.material.icons.outlined.MotionPhotosPaused
-import androidx.compose.material.icons.outlined.ScreenRotationAlt
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.MotionPhotosOn
+import androidx.compose.material.icons.rounded.MotionPhotosPaused
+import androidx.compose.material.icons.rounded.ScreenRotationAlt
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -218,7 +218,7 @@ fun MediaViewAppBar(
                     ) {
                         IconButton(onClick = onShowInfo) {
                             Icon(
-                                imageVector = Icons.Outlined.Info,
+                                imageVector = Icons.Rounded.Info,
                                 contentDescription = "info",
                                 tint = contentColor,
                                 modifier = Modifier.height(48.dp)
@@ -238,7 +238,7 @@ fun MediaViewAppBar(
                 modifier = Modifier.graphicsLayer { alpha = topExtrasAlpha() }
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Lock,
+                    imageVector = Icons.Rounded.Lock,
                     contentDescription = stringResource(R.string.locked),
                     modifier = Modifier.height(20.dp)
                 )
@@ -262,8 +262,8 @@ fun MediaViewAppBar(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        imageVector = if (isMotionPlaying) Icons.Outlined.MotionPhotosPaused
-                            else Icons.Outlined.MotionPhotosOn,
+                        imageVector = if (isMotionPlaying) Icons.Rounded.MotionPhotosPaused
+                            else Icons.Rounded.MotionPhotosOn,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp)
@@ -294,7 +294,7 @@ fun MediaViewAppBar(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.ScreenRotationAlt,
+                        imageVector = Icons.Rounded.ScreenRotationAlt,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onTertiaryContainer,
                     )
@@ -308,3 +308,4 @@ fun MediaViewAppBar(
         }
     }
 }
+

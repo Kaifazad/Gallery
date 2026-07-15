@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.ignored.setup.components
+﻿package com.dot.gallery.feature_node.presentation.ignored.setup.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -7,9 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -58,7 +58,7 @@ fun OptionItem(
 private fun OptionItemDefaultPreview() {
     PreviewHost {
         OptionItem(
-            icon = Icons.Outlined.Settings,
+            icon = Icons.Rounded.Settings,
             title = "Settings",
             onClick = {}
         )
@@ -70,7 +70,7 @@ private fun OptionItemDefaultPreview() {
 private fun OptionItemEditPreview() {
     PreviewHost {
         OptionItem(
-            icon = Icons.Outlined.Edit,
+            icon = Icons.Rounded.Edit,
             title = "Edit",
             onClick = {}
         )
@@ -82,10 +82,12 @@ private fun OptionItemEditPreview() {
 private fun OptionItemDeletePreview() {
     PreviewHost {
         OptionItem(
-            icon = Icons.Outlined.Delete,
+            icon = Icons.Rounded.Delete,
             title = "Delete",
             tint = MaterialTheme.colorScheme.error,
             onClick = {}
         )
     }
 }
+
+

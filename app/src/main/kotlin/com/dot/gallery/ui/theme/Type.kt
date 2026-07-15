@@ -7,14 +7,51 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.dot.gallery.R
 
+import androidx.compose.ui.text.font.FontVariation
+
+const val GoogleSansFlexRond = 100f
+
 val GoogleSansFontFamily = FontFamily(
-    Font(R.font.google_sans_regular, FontWeight.Normal),
-    Font(R.font.google_sans_italic, FontWeight.Normal, FontStyle.Italic),
-    Font(R.font.google_sans_medium, FontWeight.Medium),
-    Font(R.font.google_sans_medium_italic, FontWeight.Medium, FontStyle.Italic),
-    Font(R.font.google_sans_semibold, FontWeight.SemiBold),
-    Font(R.font.google_sans_bold, FontWeight.Bold),
-    Font(R.font.google_sans_bold_italic, FontWeight.Bold, FontStyle.Italic),
+    Font(
+        resId = R.font.gflex_variable,
+        weight = FontWeight.Light,
+        variationSettings = FontVariation.Settings(
+            FontVariation.weight(FontWeight.Light.weight),
+            FontVariation.Setting("ROND", GoogleSansFlexRond)
+        )
+    ),
+    Font(
+        resId = R.font.gflex_variable,
+        weight = FontWeight.Normal,
+        variationSettings = FontVariation.Settings(
+            FontVariation.weight(FontWeight.Normal.weight),
+            FontVariation.Setting("ROND", GoogleSansFlexRond)
+        )
+    ),
+    Font(
+        resId = R.font.gflex_variable,
+        weight = FontWeight.Medium,
+        variationSettings = FontVariation.Settings(
+            FontVariation.weight(FontWeight.Medium.weight),
+            FontVariation.Setting("ROND", GoogleSansFlexRond)
+        )
+    ),
+    Font(
+        resId = R.font.gflex_variable,
+        weight = FontWeight.SemiBold,
+        variationSettings = FontVariation.Settings(
+            FontVariation.weight(FontWeight.SemiBold.weight),
+            FontVariation.Setting("ROND", GoogleSansFlexRond)
+        )
+    ),
+    Font(
+        resId = R.font.gflex_variable,
+        weight = FontWeight.Bold,
+        variationSettings = FontVariation.Settings(
+            FontVariation.weight(FontWeight.Bold.weight),
+            FontVariation.Setting("ROND", GoogleSansFlexRond)
+        )
+    )
 )
 
 private val defaultTypography = Typography()

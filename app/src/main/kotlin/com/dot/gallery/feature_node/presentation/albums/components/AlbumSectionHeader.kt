@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -17,11 +17,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.CameraAlt
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.CameraAlt
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -52,10 +52,10 @@ fun AlbumSectionHeader(
     )
 
     val sectionIcon = when (section.sectionType) {
-        AlbumSectionType.COMMON -> Icons.Outlined.CameraAlt
-        AlbumSectionType.APPS -> Icons.Outlined.Apps
-        AlbumSectionType.CUSTOM -> Icons.Outlined.Folder
-        AlbumSectionType.UNCATEGORIZED -> Icons.Outlined.Inventory2
+        AlbumSectionType.COMMON -> Icons.Rounded.CameraAlt
+        AlbumSectionType.APPS -> Icons.Rounded.Apps
+        AlbumSectionType.CUSTOM -> Icons.Rounded.Folder
+        AlbumSectionType.UNCATEGORIZED -> Icons.Rounded.Inventory2
     }
 
     Row(
@@ -66,7 +66,7 @@ fun AlbumSectionHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = Icons.Outlined.ExpandMore,
+            imageVector = Icons.Rounded.ExpandMore,
             contentDescription = null,
             modifier = Modifier
                 .size(20.dp)
@@ -105,3 +105,5 @@ fun AlbumSectionHeader(
         }
     }
 }
+
+

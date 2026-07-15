@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -22,7 +22,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LargeTopAppBar
@@ -53,7 +53,7 @@ import com.dot.gallery.feature_node.domain.model.LocationMedia
 import com.dot.gallery.feature_node.domain.model.MediaMetadataState
 import com.dot.gallery.feature_node.domain.util.getUri
 import com.dot.gallery.feature_node.domain.util.isCloud
-import androidx.compose.material.icons.outlined.Cloud
+import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material3.Icon
 import androidx.compose.ui.graphics.Color
 import com.dot.gallery.core.presentation.components.util.advancedShadow
@@ -152,13 +152,13 @@ internal fun ListLocationsContent(
                         modifier = Modifier.clickable {
                             if (city.isNotEmpty() && country.isNotEmpty()) {
                                 eventHandler.navigate(
-                                    Screen.LocationTimelineScreen.location(city, country)
+                                    Screen.LocationPhotosScreen.location(city, country)
                                 )
                             }
                         },
                         title = location,
                         subtitle = "${mediaList.size} ${if (mediaList.size == 1) "item" else "items"}",
-                        icon = Icons.Outlined.LocationOn,
+                        icon = Icons.Rounded.LocationOn,
                         useIndicator = true,
                         indicatorCounter = mediaList.size
                     )
@@ -274,7 +274,7 @@ internal fun MediaGridPanel(
                                         shadowBlurRadius = 4.dp,
                                         alpha = 0.3f
                                     ),
-                                imageVector = Icons.Outlined.Cloud,
+                                imageVector = Icons.Rounded.Cloud,
                                 contentDescription = null,
                                 tint = Color.White.copy(alpha = 0.7f)
                             )
@@ -285,3 +285,5 @@ internal fun MediaGridPanel(
         }
     }
 }
+
+

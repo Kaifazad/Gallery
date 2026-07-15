@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.vault.components
+﻿package com.dot.gallery.feature_node.presentation.vault.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -7,9 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.LockOpen
-import androidx.compose.material.icons.outlined.Password
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.Password
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -83,7 +83,7 @@ fun VaultSecuritySheet(
                         if (currentAuthType != null) {
                             add(
                                 OptionItem(
-                                    icon = Icons.Outlined.LockOpen,
+                                    icon = Icons.Rounded.LockOpen,
                                     text = removeText,
                                     summary = removeSummary,
                                     onClick = { onRemoveCustomSecurity() }
@@ -92,7 +92,7 @@ fun VaultSecuritySheet(
                         }
                         add(
                             OptionItem(
-                                icon = if (currentAuthType != null) Icons.Outlined.Password else Icons.Outlined.Lock,
+                                icon = if (currentAuthType != null) Icons.Rounded.Password else Icons.Rounded.Lock,
                                 text = if (currentAuthType != null) setPasswordText else changeText,
                                 summary = changeSummary,
                                 onClick = { onSetCustomSecurity() }
@@ -109,3 +109,5 @@ fun VaultSecuritySheet(
         }
     }
 }
+
+

@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.mediaview.components
+﻿package com.dot.gallery.feature_node.presentation.mediaview.components
 
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -89,7 +89,7 @@ fun LocationItem(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.LocationOn,
+                        imageVector = Icons.Rounded.LocationOn,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
@@ -148,3 +148,4 @@ fun LocationItem(
         }
     }
 }
+

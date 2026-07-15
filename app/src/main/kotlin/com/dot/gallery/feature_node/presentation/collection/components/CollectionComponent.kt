@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -28,11 +28,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Collections
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.LibraryAdd
-import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material.icons.rounded.Collections
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.LibraryAdd
+import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -91,7 +91,7 @@ fun CollectionComponent(
     val optionList = remember(collection.isPinned, onRename, onDelete, onTogglePin, onEditAlbums) {
         mutableListOf(
             OptionItem(
-                icon = Icons.Outlined.LibraryAdd,
+                icon = Icons.Rounded.LibraryAdd,
                 text = addAlbumsTitle,
                 containerColor = secondaryContainer,
                 contentColor = onSecondaryContainer,
@@ -104,7 +104,7 @@ fun CollectionComponent(
                 }
             ),
             OptionItem(
-                icon = Icons.Outlined.PushPin,
+                icon = Icons.Rounded.PushPin,
                 text = pinTitle,
                 containerColor = secondaryContainer,
                 contentColor = onSecondaryContainer,
@@ -117,7 +117,7 @@ fun CollectionComponent(
                 }
             ),
             OptionItem(
-                icon = Icons.Outlined.Edit,
+                icon = Icons.Rounded.Edit,
                 text = renameTitle,
                 containerColor = tertiaryContainer,
                 contentColor = onTertiaryContainer,
@@ -130,7 +130,7 @@ fun CollectionComponent(
                 }
             ),
             OptionItem(
-                icon = Icons.Outlined.Delete,
+                icon = Icons.Rounded.Delete,
                 text = deleteTitle,
                 containerColor = primaryContainer,
                 contentColor = onPrimaryContainer,
@@ -209,7 +209,7 @@ fun CollectionComponent(
                 )
             } else {
                 Icon(
-                    imageVector = Icons.Outlined.Collections,
+                    imageVector = Icons.Rounded.Collections,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
@@ -243,7 +243,7 @@ fun CollectionComponent(
                         .padding(8.dp)
                         .size(20.dp)
                         .align(Alignment.TopEnd),
-                    imageVector = Icons.Outlined.PushPin,
+                    imageVector = Icons.Rounded.PushPin,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurface
                 )
@@ -311,7 +311,7 @@ fun CollectionRowComponent(
     val optionList = remember(collection.isPinned, onRename, onDelete, onTogglePin, onEditAlbums) {
         mutableListOf(
             OptionItem(
-                icon = Icons.Outlined.LibraryAdd,
+                icon = Icons.Rounded.LibraryAdd,
                 text = addAlbumsTitle,
                 containerColor = secondaryContainer,
                 contentColor = onSecondaryContainer,
@@ -324,7 +324,7 @@ fun CollectionRowComponent(
                 }
             ),
             OptionItem(
-                icon = Icons.Outlined.PushPin,
+                icon = Icons.Rounded.PushPin,
                 text = pinTitle,
                 containerColor = secondaryContainer,
                 contentColor = onSecondaryContainer,
@@ -337,7 +337,7 @@ fun CollectionRowComponent(
                 }
             ),
             OptionItem(
-                icon = Icons.Outlined.Edit,
+                icon = Icons.Rounded.Edit,
                 text = renameTitle,
                 containerColor = tertiaryContainer,
                 contentColor = onTertiaryContainer,
@@ -350,7 +350,7 @@ fun CollectionRowComponent(
                 }
             ),
             OptionItem(
-                icon = Icons.Outlined.Delete,
+                icon = Icons.Rounded.Delete,
                 text = deleteTitle,
                 containerColor = primaryContainer,
                 contentColor = onPrimaryContainer,
@@ -422,7 +422,7 @@ fun CollectionRowComponent(
                 )
             } else {
                 Icon(
-                    imageVector = Icons.Outlined.Collections,
+                    imageVector = Icons.Rounded.Collections,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
@@ -471,10 +471,12 @@ fun CollectionRowComponent(
                 modifier = Modifier
                     .size(20.dp)
                     .align(Alignment.CenterVertically),
-                imageVector = Icons.Outlined.PushPin,
+                imageVector = Icons.Rounded.PushPin,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface
             )
         }
     }
 }
+
+

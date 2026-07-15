@@ -58,7 +58,7 @@ import com.dot.gallery.core.LocalMediaSelector
 import com.dot.gallery.core.Settings
 import com.dot.gallery.core.Settings.Misc.rememberGridSize
 import com.dot.gallery.core.Settings.Misc.rememberMosaicGridSize
-import com.dot.gallery.core.Settings.Misc.rememberTimelineLayoutType
+import com.dot.gallery.core.Settings.Misc.rememberPhotosLayoutType
 import com.dot.gallery.core.navigate
 import com.dot.gallery.core.presentation.components.EmptyMedia
 import com.dot.gallery.core.presentation.components.NavigationActions
@@ -71,7 +71,7 @@ import com.dot.gallery.feature_node.domain.model.MediaState
 import com.dot.gallery.feature_node.presentation.common.components.MediaGridView
 import com.dot.gallery.feature_node.presentation.common.components.MosaicMediaGrid
 import com.dot.gallery.feature_node.presentation.common.components.MosaicPinchZoomLayout
-import com.dot.gallery.feature_node.presentation.common.components.TimelineScroller
+import com.dot.gallery.feature_node.presentation.common.components.PhotosScroller
 import com.dot.gallery.feature_node.presentation.common.components.rememberMosaicMonthSegments
 import com.dot.gallery.feature_node.presentation.common.components.rememberMosaicPinchZoomState
 import com.dot.gallery.feature_node.presentation.common.components.TwoLinedDateToolbarTitle
@@ -221,8 +221,8 @@ fun <T: Media> MediaScreen(
                 isRefreshing = isRefreshing,
                 onRefresh = { refreshScope.launch { distributor.invalidate() } },
             ) {
-                val timelineLayoutType by rememberTimelineLayoutType()
-                val isMosaicLayout = timelineLayoutType == Settings.Misc.LAYOUT_MOSAIC && allowHeaders
+                val photosLayoutType by rememberPhotosLayoutType()
+                val isMosaicLayout = photosLayoutType == Settings.Misc.LAYOUT_MOSAIC && allowHeaders
                 if (isMosaicLayout) {
                     var lastMosaicCellIndex by rememberMosaicGridSize()
                     val mosaicPinchState = rememberMosaicPinchZoomState(
@@ -259,7 +259,7 @@ fun <T: Media> MediaScreen(
                     state = mosaicPinchState,
                     indicatorTopPadding = mosaicPaddingValues.calculateTopPadding() + 16.dp,
                 ) { currentColumns ->
-                TimelineScroller(
+                PhotosScroller(
                     modifier = Modifier
                         .padding(mosaicPaddingValues)
                         .padding(top = 32.dp)

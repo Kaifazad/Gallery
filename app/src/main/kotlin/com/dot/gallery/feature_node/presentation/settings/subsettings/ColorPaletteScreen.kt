@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.settings.subsettings
+﻿package com.dot.gallery.feature_node.presentation.settings.subsettings
 
 import android.content.res.Configuration
 import android.os.Build
@@ -38,11 +38,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.Photo
-import androidx.compose.material.icons.outlined.PhotoLibrary
-import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Photo
+import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ColorScheme
@@ -457,14 +457,14 @@ private fun SystemColorOption(
     ) {
         if (isSelected) {
             Icon(
-                imageVector = Icons.Outlined.Check,
+                imageVector = Icons.Rounded.Check,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(24.dp)
             )
         } else {
             Icon(
-                imageVector = Icons.Outlined.Palette,
+                imageVector = Icons.Rounded.Palette,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.size(24.dp)
@@ -534,7 +534,7 @@ private fun ColorCircleItem(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Check,
+                    imageVector = Icons.Rounded.Check,
                     contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier.size(20.dp)
@@ -648,7 +648,7 @@ private fun PortraitPreviewContent() {
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Outlined.Settings,
+                        imageVector = Icons.Rounded.Settings,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onTertiaryFixed,
                         modifier = Modifier.size(14.dp)
@@ -708,7 +708,7 @@ private fun PortraitPreviewContent() {
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Timeline (selected)
+                // Photos (selected)
                 Box(
                     modifier = Modifier
                         .width(32.dp)
@@ -718,7 +718,7 @@ private fun PortraitPreviewContent() {
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Photo,
+                        imageVector = Icons.Rounded.Photo,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.size(12.dp)
@@ -733,7 +733,7 @@ private fun PortraitPreviewContent() {
                 )
                 // Library
                 Icon(
-                    imageVector = Icons.Outlined.PhotoLibrary,
+                    imageVector = Icons.Rounded.PhotoLibrary,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(12.dp)
@@ -899,6 +899,8 @@ private fun MiniPhoneFrame(
         }
     }
 }
+
+
 
 
 

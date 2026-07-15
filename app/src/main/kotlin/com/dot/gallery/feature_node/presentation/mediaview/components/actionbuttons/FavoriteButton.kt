@@ -1,8 +1,8 @@
-package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
+﻿package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,8 +35,8 @@ fun <T : Media> RowScope.FavoriteButton(
     val favoriteIcon by remember(lastFavorite) {
         mutableStateOf(
             if (lastFavorite)
-                Icons.Filled.Favorite
-            else Icons.Outlined.FavoriteBorder
+                Icons.Rounded.Favorite
+            else Icons.Rounded.Favorite
         )
     }
     if (!media.readUriOnly) {
@@ -53,3 +53,6 @@ fun <T : Media> RowScope.FavoriteButton(
         }
     }
 }
+
+
+

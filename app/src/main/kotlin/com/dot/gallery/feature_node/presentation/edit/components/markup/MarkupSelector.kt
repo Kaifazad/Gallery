@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.edit.components.markup
+﻿package com.dot.gallery.feature_node.presentation.edit.components.markup
 
 import android.graphics.Color.HSVToColor
 import android.graphics.Color.colorToHSV
@@ -22,8 +22,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -196,9 +196,9 @@ private fun MarkupSelectorPhone(
             drawMode == DrawMode.Draw && drawType == DrawType.Stylus -> MarkupItems.Stylus.icon
             drawMode == DrawMode.Draw && drawType == DrawType.Highlighter -> MarkupItems.Highlighter.icon
             drawMode == DrawMode.Draw && drawType == DrawType.Marker -> MarkupItems.Marker.icon
-            isText -> Icons.Outlined.TextFields
+            isText -> Icons.Rounded.TextFields
             drawMode == DrawMode.Erase -> MarkupItems.Eraser.icon
-            else -> Icons.Outlined.Edit
+            else -> Icons.Rounded.Edit
         }
 
         // Determine the effective selected color
@@ -398,3 +398,4 @@ private fun MarkupSelectorTablet(
         }
     }
 }
+

@@ -1,15 +1,15 @@
-package com.dot.gallery.feature_node.domain.model.editor
+﻿package com.dot.gallery.feature_node.domain.model.editor
 
 import androidx.annotation.Keep
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Brightness5
-import androidx.compose.material.icons.outlined.Circle
-import androidx.compose.material.icons.outlined.Contrast
-import androidx.compose.material.icons.outlined.FilterDrama
-import androidx.compose.material.icons.outlined.Layers
-import androidx.compose.material.icons.outlined.RadioButtonUnchecked
-import androidx.compose.material.icons.outlined.Tonality
-import androidx.compose.material.icons.outlined.Vignette
+import androidx.compose.material.icons.rounded.Brightness5
+import androidx.compose.material.icons.rounded.Circle
+import androidx.compose.material.icons.rounded.Contrast
+import androidx.compose.material.icons.rounded.FilterDrama
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
+import androidx.compose.material.icons.rounded.Tonality
+import androidx.compose.material.icons.rounded.Vignette
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -43,14 +43,14 @@ enum class LightingTool {
 
     val icon: ImageVector
         get() = when (this) {
-            Brightness -> Icons.Outlined.Brightness5
-            Tone -> Icons.Outlined.Tonality
-            Contrast -> Icons.Outlined.Contrast
-            BlackPoint -> Icons.Outlined.RadioButtonUnchecked
-            WhitePoint -> Icons.Outlined.Circle
-            Highlights -> Icons.Outlined.Layers
-            Shadows -> Icons.Outlined.FilterDrama
-            Vignette -> Icons.Outlined.Vignette
+            Brightness -> Icons.Rounded.Brightness5
+            Tone -> Icons.Rounded.Tonality
+            Contrast -> Icons.Rounded.Contrast
+            BlackPoint -> Icons.Rounded.RadioButtonUnchecked
+            WhitePoint -> Icons.Rounded.Circle
+            Highlights -> Icons.Rounded.Layers
+            Shadows -> Icons.Rounded.FilterDrama
+            Vignette -> Icons.Rounded.Vignette
         }
 
     val allowNegative: Boolean
@@ -65,3 +65,5 @@ enum class LightingTool {
     val defaultValue: Float
         get() = 0f
 }
+
+

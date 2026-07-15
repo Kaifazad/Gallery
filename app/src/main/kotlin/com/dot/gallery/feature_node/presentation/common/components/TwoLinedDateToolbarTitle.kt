@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -21,6 +21,7 @@ fun TwoLinedDateToolbarTitle(
     Column {
         Text(
             text = albumName,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
             overflow = TextOverflow.Ellipsis,
             maxLines = 1
         )

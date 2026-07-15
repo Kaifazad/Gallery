@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -50,13 +50,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.RadioButtonUnchecked
-import androidx.compose.material.icons.outlined.AutoDelete
-import androidx.compose.material.icons.outlined.DeleteForever
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
+import androidx.compose.material.icons.rounded.AutoDelete
+import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -231,7 +231,7 @@ fun EditBackupsViewerScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Image,
+                        imageVector = Icons.Rounded.Image,
                         contentDescription = null,
                         modifier = Modifier.size(48.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
@@ -286,7 +286,7 @@ fun EditBackupsViewerScreen(
         }
     }
 
-    // Main content — always dark regardless of system theme
+    // Main content â€” always dark regardless of system theme
     val backgroundColor = Color.Black
     val accentColor = MaterialTheme.colorScheme.primary
 
@@ -295,7 +295,7 @@ fun EditBackupsViewerScreen(
             .fillMaxSize()
             .background(backgroundColor)
     ) {
-        // ── Media Pager ──
+        // â”€â”€ Media Pager â”€â”€
         // Top padding animates with card expansion so media slides under the card
         val pagerTopPadding by animateDpAsState(
             targetValue = statusBarPadding + 64.dp + (160.dp * animatedExpansion),
@@ -416,7 +416,7 @@ fun EditBackupsViewerScreen(
             }
         }
 
-        // ── Drag gesture area for header expansion ──
+        // â”€â”€ Drag gesture area for header expansion â”€â”€
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -435,7 +435,7 @@ fun EditBackupsViewerScreen(
                 }
         )
 
-        // ── Top Bar ──
+        // â”€â”€ Top Bar â”€â”€
         AnimatedVisibility(
             visible = showUI,
             enter = enterAnimation(DEFAULT_TOP_BAR_ANIMATION_DURATION),
@@ -508,14 +508,14 @@ fun EditBackupsViewerScreen(
                         onClick = { showActionMenu = true }
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.MoreVert,
+                            imageVector = Icons.Rounded.MoreVert,
                             contentDescription = stringResource(R.string.edit_backups_section_actions),
                             tint = Color.White
                         )
                     }
                 }
 
-                // ── Expanded storage card ──
+                // â”€â”€ Expanded storage card â”€â”€
                 val cardAlpha by animateFloatAsState(
                     targetValue = animatedExpansion,
                     label = "cardAlpha"
@@ -590,7 +590,7 @@ fun EditBackupsViewerScreen(
             }
         }
 
-        // ── Bottom bar: Selection (left) + Segmented toggle (right) ──
+        // â”€â”€ Bottom bar: Selection (left) + Segmented toggle (right) â”€â”€
         AnimatedVisibility(
             visible = showUI,
             enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
@@ -617,7 +617,7 @@ fun EditBackupsViewerScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // ── Selection pill (left) ──
+                // â”€â”€ Selection pill (left) â”€â”€
                 Row(
                     modifier = Modifier
                         .fillMaxHeight()
@@ -627,7 +627,7 @@ fun EditBackupsViewerScreen(
                         .padding(horizontal = 4.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // Select button — icon + text as single clickable
+                    // Select button â€” icon + text as single clickable
                     Row(
                         modifier = Modifier
                             .clip(pillShape)
@@ -654,8 +654,8 @@ fun EditBackupsViewerScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Icon(
-                            imageVector = if (isCurrentSelected) Icons.Outlined.CheckCircle
-                            else Icons.Outlined.RadioButtonUnchecked,
+                            imageVector = if (isCurrentSelected) Icons.Rounded.CheckCircle
+                            else Icons.Rounded.RadioButtonUnchecked,
                             contentDescription = stringResource(R.string.edit_backups_select),
                             tint = Color.White,
                             modifier = Modifier.size(20.dp)
@@ -687,7 +687,7 @@ fun EditBackupsViewerScreen(
                         modifier = Modifier.size(40.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.DeleteOutline,
+                            imageVector = Icons.Rounded.Delete,
                             contentDescription = stringResource(R.string.edit_backups_delete_selected),
                             tint = if (selectionMode && selectedIds.isNotEmpty())
                                 Color(0xFFFF6B6B)
@@ -696,7 +696,7 @@ fun EditBackupsViewerScreen(
                     }
                 }
 
-                // ── Segmented toggle (right) — only if backup exists ──
+                // â”€â”€ Segmented toggle (right) â€” only if backup exists â”€â”€
                 if (hasBackup) {
                     val selectedSegmentBg = Color.White.copy(alpha = 0.2f)
 
@@ -767,7 +767,7 @@ fun EditBackupsViewerScreen(
         }
     }
 
-    // ── Actions Bottom Sheet ──
+    // â”€â”€ Actions Bottom Sheet â”€â”€
     val actionSheetState = rememberAppBottomSheetState()
     val scope = rememberCoroutineScope()
 
@@ -784,7 +784,7 @@ fun EditBackupsViewerScreen(
     ) {
         mutableStateListOf(
             OptionItem(
-                icon = Icons.Outlined.AutoDelete,
+                icon = Icons.Rounded.AutoDelete,
                 text = autoCleanupText,
                 summary = autoCleanupSummary,
                 onClick = {
@@ -793,7 +793,7 @@ fun EditBackupsViewerScreen(
                 }
             ),
             OptionItem(
-                icon = Icons.Outlined.DeleteForever,
+                icon = Icons.Rounded.DeleteForever,
                 text = deleteAllText,
                 summary = deleteAllSummary,
                 containerColor = errorContainer,
@@ -819,7 +819,7 @@ fun EditBackupsViewerScreen(
         optionList = arrayOf(actionOptions)
     )
 
-    // ── Delete All Dialog ──
+    // â”€â”€ Delete All Dialog â”€â”€
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
@@ -850,6 +850,10 @@ fun EditBackupsViewerScreen(
         )
     }
 }
+
+
+
+
 
 
 

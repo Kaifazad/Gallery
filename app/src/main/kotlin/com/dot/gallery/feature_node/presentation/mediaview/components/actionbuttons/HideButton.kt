@@ -1,11 +1,11 @@
-package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
+﻿package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
 
 import android.content.Intent
 import android.provider.MediaStore
 import android.widget.Toast
 import androidx.activity.result.IntentSenderRequest
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -44,7 +44,7 @@ fun <T : Media> RowScope.HideButton(
     val scope = rememberCoroutineScope()
     MediaViewButton(
         currentMedia = media,
-        imageVector = Icons.Outlined.Lock,
+        imageVector = Icons.Rounded.Lock,
         followTheme = followTheme,
         enabled = enabled,
         title = stringResource(R.string.hide),
@@ -136,3 +136,4 @@ fun <T : Media> RowScope.HideButton(
         }
     }
 }
+

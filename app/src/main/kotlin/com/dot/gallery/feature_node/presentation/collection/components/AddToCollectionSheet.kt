@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -22,8 +22,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Collections
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Collections
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -147,7 +147,7 @@ fun AddToCollectionSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Add,
+                    imageVector = Icons.Rounded.Add,
                     contentDescription = null,
                     modifier = Modifier
                         .size(48.dp)
@@ -207,7 +207,7 @@ fun AddToCollectionSheet(
                             )
                         } else {
                             Icon(
-                                imageVector = Icons.Outlined.Collections,
+                                imageVector = Icons.Rounded.Collections,
                                 contentDescription = null,
                                 modifier = Modifier
                                     .size(48.dp)
@@ -235,3 +235,5 @@ fun AddToCollectionSheet(
         }
     }
 }
+
+

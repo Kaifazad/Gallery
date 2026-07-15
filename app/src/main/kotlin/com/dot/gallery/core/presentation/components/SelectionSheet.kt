@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -39,11 +39,11 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Deselect
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Restore
-import androidx.compose.material.icons.outlined.SelectAll
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Deselect
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Restore
+import androidx.compose.material.icons.rounded.SelectAll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -169,7 +169,7 @@ fun <T : Media> BoxScope.SelectionSheet(
     // re-emitting), which would orphan an active selection and silently no-op
     // the hide. Resolving from the raw selector ids against this broader source
     // keeps local selections intact regardless of what the screen currently shows.
-    val timelineMediaState = LocalMediaDistributor.current.timelineMediaFlow.collectAsStateWithLifecycle(
+    val photosMediaState = LocalMediaDistributor.current.photosMediaFlow.collectAsStateWithLifecycle(
         initialValue = MediaState<Media.UriMedia>()
     )
     // Resolve the currently selected ids to hideable (non-cloud) URIs, using the
@@ -181,7 +181,7 @@ fun <T : Media> BoxScope.SelectionSheet(
         val byId = HashMap<Long, Media>(ids.size)
         selectedMedia.forEach { if (it.id in ids) byId.putIfAbsent(it.id, it) }
         allMedia.media.forEach { if (it.id in ids) byId.putIfAbsent(it.id, it) }
-        timelineMediaState.value.media.forEach { if (it.id in ids) byId.putIfAbsent(it.id, it) }
+        photosMediaState.value.media.forEach { if (it.id in ids) byId.putIfAbsent(it.id, it) }
         ids.mapNotNull { byId[it] }
             .filterNot { it.isCloud }
             .map { it.getUri() }
@@ -245,7 +245,7 @@ fun <T : Media> BoxScope.SelectionSheet(
                 .align(Alignment.BottomEnd),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Top row — driven by config, horizontally scrollable with fade
+            // Top row â€” driven by config, horizontally scrollable with fade
             val topScrollState = rememberScrollState()
             val rightAligned = sanitizedConfig.topActionsRightAligned
             Box(
@@ -281,7 +281,7 @@ fun <T : Media> BoxScope.SelectionSheet(
                                         selector.clearSelection()
                                     }
                                 },
-                                imageVector = Icons.Outlined.Close,
+                                imageVector = Icons.Rounded.Close,
                                 contentDescription = stringResource(R.string.selection_dialog_close_cd),
                                 text = selectedMedia.size.toString()
                             )
@@ -304,7 +304,7 @@ fun <T : Media> BoxScope.SelectionSheet(
                                             AnimatedVisibility(visible = selectedMedia.size == 1) {
                                                 SelectionAddon(
                                                     onClick = { showInfoSheet = true },
-                                                    imageVector = Icons.Outlined.Info,
+                                                    imageVector = Icons.Rounded.Info,
                                                     contentDescription = stringResource(R.string.media_details),
                                                     text = stringResource(R.string.media_details)
                                                 )
@@ -331,7 +331,7 @@ fun <T : Media> BoxScope.SelectionSheet(
                                                 selector.clearSelection()
                                             }
                                         },
-                                        imageVector = Icons.Outlined.Close,
+                                        imageVector = Icons.Rounded.Close,
                                         contentDescription = stringResource(R.string.selection_dialog_close_cd),
                                         text = selectedMedia.size.toString()
                                     )
@@ -345,7 +345,7 @@ fun <T : Media> BoxScope.SelectionSheet(
                                     AnimatedVisibility(visible = selectedMedia.size == 1) {
                                         SelectionAddon(
                                             onClick = { showInfoSheet = true },
-                                            imageVector = Icons.Outlined.Info,
+                                            imageVector = Icons.Rounded.Info,
                                             contentDescription = stringResource(R.string.media_details),
                                             text = stringResource(R.string.media_details)
                                         )
@@ -357,7 +357,7 @@ fun <T : Media> BoxScope.SelectionSheet(
                     }
                 }
             }
-            // Middle actions — full-width pill buttons
+            // Middle actions â€” full-width pill buttons
             sanitizedConfig.middleActions.forEach { action ->
                 val isVisible = isActionVisible(action, collectionId, showFavoriteButton, isInVault)
                 if (isVisible) {
@@ -399,12 +399,7 @@ fun <T : Media> BoxScope.SelectionSheet(
             Row(
                 modifier = Modifier
                     .then(sizeModifier)
-                    .then(backgroundModifier)
-                    .clip(shape)
-                    .shadow(
-                        elevation = 4.dp,
-                        shape = shape
-                    )
+                    .shadow(elevation = 4.dp, shape = shape).clip(shape).then(backgroundModifier)
                     .hazeEffect(
                         state = LocalHazeState.current,
                         style = HazeMaterials.regular(
@@ -505,7 +500,7 @@ fun <T : Media> BoxScope.SelectionSheet(
                             }
                             SelectionAction.ADD_TO_VAULT -> {
                                 SelectionBarColumn(
-                                    imageVector = if (isInVault) Icons.Outlined.Restore else action.icon,
+                                    imageVector = if (isInVault) Icons.Rounded.Restore else action.icon,
                                     tabletMode = tabletMode,
                                     title = stringResource(
                                         if (isInVault) R.string.restore else action.labelRes
@@ -741,7 +736,7 @@ fun <T : Media> BoxScope.SelectionSheet(
         }
     )
 
-    // Info bottom sheet — shows media details for a single selected item
+    // Info bottom sheet â€” shows media details for a single selected item
     if (showInfoSheet && selectedMedia.size == 1) {
         val media = selectedMedia.first()
         val metadata = remember(metadataState.value, media) {
@@ -826,9 +821,9 @@ fun <T: Media> SelectAllAddon(
     }
 
     val selectAllIcon = if (selectedAll) {
-        Icons.Outlined.Deselect
+        Icons.Rounded.Deselect
     } else {
-        Icons.Outlined.SelectAll
+        Icons.Rounded.SelectAll
     }
 
     val selectAllContainerColor by animateColorAsState(
@@ -880,12 +875,7 @@ fun SelectionAddon(
     val shape = Shapes.extraLarge
     Row(
         modifier = modifier
-            .then(backgroundModifier)
-            .clip(shape)
-            .shadow(
-                elevation = 4.dp,
-                shape = shape
-            )
+            .shadow(elevation = 4.dp, shape = shape).clip(shape).then(backgroundModifier)
             .hazeEffect(
                 state = LocalHazeState.current,
                 style = HazeMaterials.thin(
@@ -937,12 +927,7 @@ private fun MiddleActionButton(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .then(backgroundModifier)
-            .clip(shape)
-            .shadow(
-                elevation = 4.dp,
-                shape = shape
-            )
+            .shadow(elevation = 4.dp, shape = shape).clip(shape).then(backgroundModifier)
             .hazeEffect(
                 state = LocalHazeState.current,
                 style = HazeMaterials.regular(
@@ -1026,3 +1011,5 @@ private fun RowScope.SelectionBarColumn(
         }
     }
 }
+
+

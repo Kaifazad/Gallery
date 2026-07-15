@@ -14,7 +14,6 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 
 import com.dot.gallery.core.MediaDistributor
-import com.dot.gallery.core.ml.ModelManager
 import com.dot.gallery.core.sandbox.IsolatedImageDecoder
 import com.dot.gallery.core.sandbox.SandboxedDecoderHolder
 import com.dot.gallery.core.security.AdvancedProtectionMonitor
@@ -124,9 +123,6 @@ class GalleryApp : Application(), SingletonSketch.Factory, Configuration.Provide
     lateinit var mediaDistributor: MediaDistributor
 
     @Inject
-    lateinit var modelManager: ModelManager
-
-    @Inject
     lateinit var isolatedImageDecoder: IsolatedImageDecoder
 
 
@@ -169,14 +165,6 @@ class GalleryApp : Application(), SingletonSketch.Factory, Configuration.Provide
         appScope.launch(Dispatchers.IO) {
             TempVaultCleanupWorker.runLegacyFilesdirCleanup(this@GalleryApp)
         }
-
-        // Initialize ML models (copies from assets on withML, checks presence on noML)
-        appScope.launch {
-            StartupTracer.trace("ModelManager.initializeModels") {
-                modelManager.initializeModels()
-            }
-        }
-
 
         StartupTracer.end(onCreateSpan)
     }

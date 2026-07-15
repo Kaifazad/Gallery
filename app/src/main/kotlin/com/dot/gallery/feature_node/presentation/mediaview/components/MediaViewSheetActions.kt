@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.mediaview.components
+﻿package com.dot.gallery.feature_node.presentation.mediaview.components
 
 import android.content.Intent
 import android.provider.MediaStore
@@ -17,15 +17,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Collections
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.CopyAll
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.MovieCreation
-import androidx.compose.material.icons.outlined.Restore
-import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.rounded.Collections
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.CopyAll
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.MovieCreation
+import androidx.compose.material.icons.rounded.Restore
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -152,7 +152,7 @@ fun <T : Media> MediaViewSheetActions(
         buildList<ActionGridItem> {
             // Share
             add(ActionGridItem(
-                icon = Icons.Outlined.Share,
+                icon = Icons.Rounded.Share,
                 text = shareText,
                 onClick = {
                     scope.launch {
@@ -166,7 +166,7 @@ fun <T : Media> MediaViewSheetActions(
             ))
             // Copy to Clipboard
             add(ActionGridItem(
-                icon = Icons.Outlined.ContentCopy,
+                icon = Icons.Rounded.ContentCopy,
                 text = copyToClipboardText,
                 onClick = {
                     scope.launch {
@@ -183,7 +183,7 @@ fun <T : Media> MediaViewSheetActions(
                 val noVaults = vaults.value.vaults.isEmpty()
                 val createFirstText = context.getString(R.string.vault_create_first)
                 add(ActionGridItem(
-                    icon = Icons.Outlined.Lock,
+                    icon = Icons.Rounded.Lock,
                     text = hideText,
                     onClick = {
                         if (noVaults) {
@@ -197,7 +197,7 @@ fun <T : Media> MediaViewSheetActions(
             // Restore
             if (media.isEncrypted && restoreMedia != null && currentVault != null) {
                 add(ActionGridItem(
-                    icon = Icons.Outlined.Restore,
+                    icon = Icons.Rounded.Restore,
                     text = restoreText,
                     onClick = { scope.launch { restoreConfirmState.show() } }
                 ))
@@ -216,7 +216,7 @@ fun <T : Media> MediaViewSheetActions(
             // Save Motion Photo embedded video as a standalone file
             if (isMotionPhoto) {
                 add(ActionGridItem(
-                    icon = Icons.Outlined.MovieCreation,
+                    icon = Icons.Rounded.MovieCreation,
                     text = exportVideoText,
                     onClick = {
                         scope.launch {
@@ -238,7 +238,7 @@ fun <T : Media> MediaViewSheetActions(
             // Copy & Move
             if (albumsState.value.albums.isNotEmpty() && media.canMakeActions) {
                 add(ActionGridItem(
-                    icon = Icons.Outlined.CopyAll,
+                    icon = Icons.Rounded.CopyAll,
                     text = copyText,
                     onClick = { scope.launch { copySheetState.show() } }
                 ))
@@ -251,7 +251,7 @@ fun <T : Media> MediaViewSheetActions(
             // Edit
             if (!media.isEncrypted) {
                 add(ActionGridItem(
-                    icon = Icons.Outlined.Edit,
+                    icon = Icons.Rounded.Edit,
                     text = editText,
                     onClick = {
                         if (media.isImage && defaultEditor != Settings.Misc.EDITOR_BUILTIN) {
@@ -269,7 +269,7 @@ fun <T : Media> MediaViewSheetActions(
             // Add to Collection
             if (media.isLocalContent && media.canMakeActions) {
                 add(ActionGridItem(
-                    icon = Icons.Outlined.Collections,
+                    icon = Icons.Rounded.Collections,
                     text = addToCollectionText,
                     onClick = { showCollectionSheet = true }
                 ))
@@ -486,3 +486,4 @@ private fun ActionGridCell(
         )
     }
 }
+

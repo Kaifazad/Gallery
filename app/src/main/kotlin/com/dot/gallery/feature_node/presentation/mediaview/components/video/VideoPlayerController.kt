@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -43,14 +43,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeMute
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
-import androidx.compose.material.icons.filled.PauseCircleFilled
-import androidx.compose.material.icons.filled.PlayCircleFilled
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.ScreenRotation
-import androidx.compose.material.icons.outlined.Speed
-import androidx.compose.material.icons.outlined.Subtitles
-import androidx.compose.material.icons.outlined.SubtitlesOff
+import androidx.compose.material.icons.rounded.PauseCircleFilled
+import androidx.compose.material.icons.rounded.PlayCircleFilled
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.ScreenRotation
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Subtitles
+import androidx.compose.material.icons.rounded.SubtitlesOff
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -262,7 +262,7 @@ fun VideoPlayerController(
                                 onInteraction()
                             }) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Close,
+                                    imageVector = Icons.Rounded.Close,
                                     tint = contentColor,
                                     contentDescription = stringResource(R.string.close)
                                 )
@@ -275,7 +275,7 @@ fun VideoPlayerController(
                                 onInteraction()
                             }) {
                                 Icon(
-                                    imageVector = if (anySubtitleSelected) Icons.Outlined.Subtitles else Icons.Outlined.SubtitlesOff,
+                                    imageVector = if (anySubtitleSelected) Icons.Rounded.Subtitles else Icons.Rounded.SubtitlesOff,
                                     tint = contentColor,
                                     contentDescription = stringResource(R.string.change_subtitle_track_cd)
                                 )
@@ -313,7 +313,7 @@ fun VideoPlayerController(
                                     onInteraction()
                                 }) {
                                     Icon(
-                                        imageVector = Icons.Outlined.Speed,
+                                        imageVector = Icons.Rounded.Speed,
                                         tint = contentColor,
                                         contentDescription = stringResource(R.string.change_playback_speed_cd)
                                     )
@@ -353,7 +353,7 @@ fun VideoPlayerController(
                                 onInteraction()
                             }) {
                                 Icon(
-                                    imageVector = Icons.Outlined.ScreenRotation,
+                                    imageVector = Icons.Rounded.ScreenRotation,
                                     tint = contentColor,
                                     contentDescription = stringResource(R.string.rotate_screen_cd)
                                 )
@@ -393,7 +393,7 @@ fun VideoPlayerController(
                                 onInteraction()
                             }) {
                                 Icon(
-                                    imageVector = Icons.Outlined.MoreVert,
+                                    imageVector = Icons.Rounded.MoreVert,
                                     tint = contentColor,
                                     contentDescription = stringResource(R.string.more_options_cd)
                                 )
@@ -412,7 +412,7 @@ fun VideoPlayerController(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "${precisionLevel}× fine",
+                        text = "${precisionLevel}Ã— fine",
                         style = MaterialTheme.typography.labelMedium,
                         color = Color.White,
                         fontWeight = FontWeight.SemiBold,
@@ -484,7 +484,7 @@ fun VideoPlayerController(
                         colors = disabledColors
                     )
 
-                    // Active (position) slider — display only, gestures handled by overlay
+                    // Active (position) slider â€” display only, gestures handled by overlay
                     val activeColors = SliderDefaults.colors(
                         thumbColor = Color.White,
                         activeTrackColor = Color.White,
@@ -618,14 +618,14 @@ fun VideoPlayerController(
             if (isPlaying.value && player.isPlaying) {
                 Image(
                     modifier = Modifier.fillMaxSize(),
-                    imageVector = Icons.Filled.PauseCircleFilled,
+                    imageVector = Icons.Rounded.PauseCircleFilled,
                     contentDescription = stringResource(R.string.pause_video),
                     colorFilter = ColorFilter.tint(Color.White)
                 )
             } else {
                 Image(
                     modifier = Modifier.fillMaxSize(),
-                    imageVector = Icons.Filled.PlayCircleFilled,
+                    imageVector = Icons.Rounded.PlayCircleFilled,
                     contentDescription = stringResource(R.string.play_video),
                     colorFilter = ColorFilter.tint(Color.White)
                 )
@@ -633,3 +633,4 @@ fun VideoPlayerController(
         }
     }
 }
+

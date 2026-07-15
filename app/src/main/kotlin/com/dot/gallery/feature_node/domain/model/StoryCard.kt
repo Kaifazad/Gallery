@@ -10,7 +10,7 @@ import androidx.compose.runtime.Stable
 import kotlinx.serialization.Serializable
 
 /**
- * Represents the type of a Story Card displayed above the timeline.
+ * Represents the type of a Story Card displayed above the photos.
  */
 @Serializable
 enum class StoryCardType {
@@ -43,7 +43,7 @@ data class StoryCardsConfig(
 }
 
 /**
- * Represents a single Story Card to be displayed in the timeline carousel.
+ * Represents a single Story Card to be displayed in the photos carousel.
  * Each card has a type, title, subtitle, thumbnail, and the backing media list
  * that will be shown in the story viewer.
  */

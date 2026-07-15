@@ -210,7 +210,7 @@ private fun <T : Media> GridPinchZoomScope.MediaGridContentWithHeaders(
     val headers by rememberedDerivedState(mediaState.value) {
         mediaState.value.headers
     }
-    TimelineScroller(
+    PhotosScroller(
         modifier = modifier
             .padding(paddingValues)
             .padding(top = 32.dp)

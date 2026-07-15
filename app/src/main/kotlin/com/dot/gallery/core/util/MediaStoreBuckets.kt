@@ -16,7 +16,7 @@ enum class MediaStoreBuckets {
     MEDIA_STORE_BUCKET_TRASH,
 
     /**
-     * Timeline, contains all medias.
+     * Photos, contains all medias.
      */
     MEDIA_STORE_BUCKET_TIMELINE,
 
@@ -26,12 +26,12 @@ enum class MediaStoreBuckets {
     MEDIA_STORE_BUCKET_PLACEHOLDER,
 
     /**
-     * Timeline, contains only photos.
+     * Photos, contains only photos.
      */
     MEDIA_STORE_BUCKET_PHOTOS,
 
     /**
-     * Timeline, contains only videos.
+     * Photos, contains only videos.
      */
     MEDIA_STORE_BUCKET_VIDEOS;
 

@@ -32,7 +32,7 @@ import com.dot.gallery.feature_node.domain.model.MediaState
 import com.dot.gallery.feature_node.domain.model.LockedAlbum
 import com.dot.gallery.feature_node.domain.model.MergedSubfolderAlbum
 import com.dot.gallery.feature_node.domain.model.PinnedAlbum
-import com.dot.gallery.feature_node.domain.model.TimelineSettings
+import com.dot.gallery.feature_node.domain.model.PhotosSettings
 import com.dot.gallery.feature_node.domain.model.UIEvent
 import com.dot.gallery.feature_node.domain.model.Vault
 import com.dot.gallery.feature_node.domain.model.VaultState
@@ -173,21 +173,21 @@ class MediaDistributorImpl @Inject constructor(
         )
     )
     override var groupByMonth: Boolean
-        get() = settingsFlow.value?.groupTimelineByMonth == true
+        get() = settingsFlow.value?.groupPhotosByMonth == true
         set(value) {
             appScope.launch {
-                settingsFlow.value?.copy(groupTimelineByMonth = value)?.let {
-                    repository.updateTimelineSettings(it)
+                settingsFlow.value?.copy(groupPhotosByMonth = value)?.let {
+                    repository.updatePhotosSettings(it)
                 }
             }
         }
 
     override var groupByYear: Boolean
-        get() = settingsFlow.value?.groupTimelineByYear == true
+        get() = settingsFlow.value?.groupPhotosByYear == true
         set(value) {
             appScope.launch {
-                settingsFlow.value?.copy(groupTimelineByYear = value)?.let {
-                    repository.updateTimelineSettings(it)
+                settingsFlow.value?.copy(groupPhotosByYear = value)?.let {
+                    repository.updatePhotosSettings(it)
                 }
             }
         }
@@ -219,12 +219,12 @@ class MediaDistributorImpl @Inject constructor(
     /**
      * Settings
      */
-    override val settingsFlow: StateFlow<TimelineSettings?> = repository.getTimelineSettings()
+    override val settingsFlow: StateFlow<PhotosSettings?> = repository.getPhotosSettings()
         .distinctUntilChanged()
         .stateIn(
             scope = appScope,
             started = prioritySharingMethod,
-            initialValue = TimelineSettings()
+            initialValue = PhotosSettings()
         )
 
     /**
@@ -283,7 +283,7 @@ class MediaDistributorImpl @Inject constructor(
         set(value) {
             appScope.launch {
                 settingsFlow.value?.copy(albumMediaOrder = value)?.let {
-                    repository.updateTimelineSettings(it)
+                    repository.updatePhotosSettings(it)
                 }
             }
         }
@@ -408,7 +408,7 @@ class MediaDistributorImpl @Inject constructor(
             val pinnedAlbums = values[1] as List<PinnedAlbum>
             @Suppress("UNCHECKED_CAST")
             val lockedAlbums = values[3] as List<LockedAlbum>
-            val settings = values[4] as TimelineSettings?
+            val settings = values[4] as PhotosSettings?
             @Suppress("UNCHECKED_CAST")
             val thumbnails = values[5] as List<AlbumThumbnail>
             @Suppress("UNCHECKED_CAST")
@@ -509,23 +509,23 @@ class MediaDistributorImpl @Inject constructor(
     /**
      * Media
      */
-    override val timelineMediaFlow: SharedFlow<MediaState<Media.UriMedia>> =
+    override val photosMediaFlow: SharedFlow<MediaState<Media.UriMedia>> =
         mediaFlow(-1L, null, triggerDatabaseUpdate = true)
 
-    private val albumTimelineCache = ConcurrentHashMap<Long, StateFlow<MediaState<Media.UriMedia>>>()
+    private val albumPhotosCache = ConcurrentHashMap<Long, StateFlow<MediaState<Media.UriMedia>>>()
 
     @OptIn(ExperimentalCoroutinesApi::class)
     @Suppress("UNCHECKED_CAST")
-    override fun albumTimelineMediaFlow(albumId: Long): StateFlow<MediaState<Media.UriMedia>> =
-        albumTimelineCache.getOrPut(albumId) {
-            localAlbumTimelineMediaFlow(albumId)
+    override fun albumPhotosMediaFlow(albumId: Long): StateFlow<MediaState<Media.UriMedia>> =
+        albumPhotosCache.getOrPut(albumId) {
+            localAlbumPhotosMediaFlow(albumId)
         }
 
 
 
     @OptIn(ExperimentalCoroutinesApi::class)
     @Suppress("UNCHECKED_CAST")
-    private fun localAlbumTimelineMediaFlow(albumId: Long): StateFlow<MediaState<Media.UriMedia>> =
+    private fun localAlbumPhotosMediaFlow(albumId: Long): StateFlow<MediaState<Media.UriMedia>> =
         hasPermission.flatMapLatest { granted ->
             if (!granted) flowOf(MediaState())
             else {
@@ -539,7 +539,7 @@ class MediaDistributorImpl @Inject constructor(
                     enabledGroupTypes
                 ) { values ->
                     val mediaResult = values[0] as Resource<List<Media.UriMedia>>
-                    val settings = values[1] as TimelineSettings?
+                    val settings = values[1] as PhotosSettings?
                     @Suppress("UNCHECKED_CAST")
                     val blacklistedAlbums = values[2] as List<IgnoredAlbum>
                     @Suppress("UNCHECKED_CAST")
@@ -565,7 +565,7 @@ class MediaDistributorImpl @Inject constructor(
                         error = if (mediaResult is Resource.Error) mediaResult.message ?: "" else "",
                         albumId = albumId,
                         groupByMonth = true,
-                        groupByYear = settings?.groupTimelineByYear == true,
+                        groupByYear = settings?.groupPhotosByYear == true,
                         groupSimilarMedia = shouldGroupSimilar,
                         enabledGroupTypes = groupTypes,
                         defaultDateFormat = defaultDateFormat,
@@ -591,7 +591,7 @@ class MediaDistributorImpl @Inject constructor(
             target == Constants.Target.TARGET_FAVORITES -> "favorites"
             target == Constants.Target.TARGET_TRASH -> "trash"
             albumId > 0 -> "album($albumId)"
-            else -> "timeline"
+            else -> "photos"
         }
         var combineEmissionCount = 0
         return hasPermission.flatMapLatest { granted ->
@@ -599,7 +599,7 @@ class MediaDistributorImpl @Inject constructor(
         else {
             StartupTracer.begin("$tag.permission_granted→combine_setup")
             combineEmissionCount = 0
-            val isMainTimeline = albumId == -1L && target == null
+            val isMainPhotos = albumId == -1L && target == null
             val isFavorites = target == Constants.Target.TARGET_FAVORITES
             val isTrash = target == Constants.Target.TARGET_TRASH
 
@@ -625,7 +625,7 @@ class MediaDistributorImpl @Inject constructor(
             combineEmissionCount++
             val combineSpan = StartupTracer.begin("$tag.combine_body(#$combineEmissionCount)")
             val result = values[0] as Resource<List<Media.UriMedia>>
-            val settings = values[1] as TimelineSettings?
+            val settings = values[1] as PhotosSettings?
             @Suppress("UNCHECKED_CAST")
             val blacklistedAlbums = values[2] as List<IgnoredAlbum>
             @Suppress("UNCHECKED_CAST")
@@ -645,7 +645,7 @@ class MediaDistributorImpl @Inject constructor(
                     isLoading = false
                 )
             }
-            // Use custom sort for album timelines, default sort for favorites/trash
+            // Use custom sort for album photoss, default sort for favorites/trash
             val sorter = if (target == null && albumId > 0) {
                 when (albumSort.kind) {
                     FilterKind.DATE -> MediaOrder.Date(albumSort.orderType)
@@ -658,7 +658,7 @@ class MediaDistributorImpl @Inject constructor(
             val lockedAlbumIds = lockedAlbums.mapTo(HashSet()) { it.id }
             val data = (result.data ?: emptyList()).toMutableList().apply {
                 removeAll { media -> blacklistedAlbums.any { it.shouldIgnore(media, albumId) } }
-                if (isMainTimeline) {
+                if (isMainPhotos) {
                     removeAll { media -> media.albumID in lockedAlbumIds }
                 }
             }
@@ -669,7 +669,7 @@ class MediaDistributorImpl @Inject constructor(
                 error = result.message ?: "",
                 albumId = albumId,
                 groupByMonth = true,
-                groupByYear = settings?.groupTimelineByYear == true,
+                groupByYear = settings?.groupPhotosByYear == true,
                 groupSimilarMedia = shouldGroupSimilar,
                 enabledGroupTypes = groupTypes,
 
@@ -737,22 +737,22 @@ class MediaDistributorImpl @Inject constructor(
         gpsLocationNameCountry: String
     ): Flow<MediaState<Media.UriMedia>> = combine(
         repository.getMetadata(),
-        timelineMediaFlow,
+        photosMediaFlow,
         groupSimilarMedia,
         enabledGroupTypes
-    ) { metadata, timelineState, shouldGroupSimilar, groupTypes ->
+    ) { metadata, photosState, shouldGroupSimilar, groupTypes ->
         val matchingMediaIds = metadata
             .filter {
                 it.gpsLocationNameCity == gpsLocationNameCity &&
                         it.gpsLocationNameCountry == gpsLocationNameCountry
             }
             .mapTo(HashSet()) { it.mediaId }
-        val filteredMedia = timelineState.media.filter {
+        val filteredMedia = photosState.media.filter {
             it.id in matchingMediaIds
         }
         return@combine mapMediaToItem(
             data = filteredMedia,
-            error = timelineState.error,
+            error = photosState.error,
             albumId = -1L,
             groupSimilarMedia = shouldGroupSimilar,
             enabledGroupTypes = groupTypes,
@@ -764,9 +764,9 @@ class MediaDistributorImpl @Inject constructor(
 
     private val locationsAndGeoMediaFlow: SharedFlow<Pair<List<LocationMedia>, List<GeoMedia>>> = combine(
         repository.getMetadata(),
-        timelineMediaFlow
-    ) { metadata, timelineState ->
-        val dedupedMedia = timelineState.media
+        photosMediaFlow
+    ) { metadata, photosState ->
+        val dedupedMedia = photosState.media
         val mediaById = HashMap<Long, Media.UriMedia>(dedupedMedia.size)
         for (m in dedupedMedia) { mediaById[m.id] = m }
 
@@ -828,7 +828,7 @@ class MediaDistributorImpl @Inject constructor(
             error = result.message ?: "",
             albumId = -1L,
             groupByMonth = true,
-            groupByYear = settings?.groupTimelineByYear == true,
+            groupByYear = settings?.groupPhotosByYear == true,
             defaultDateFormat = defaultDateFormat,
             extendedDateFormat = extendedDateFormat,
             weeklyDateFormat = weeklyDateFormat
@@ -853,7 +853,7 @@ class MediaDistributorImpl @Inject constructor(
             @Suppress("UNCHECKED_CAST")
             val mediaIds = values[0] as List<Long>
             val allMediaResult = values[1] as Resource<List<Media.UriMedia>>
-            val settings = values[2] as TimelineSettings?
+            val settings = values[2] as PhotosSettings?
             @Suppress("UNCHECKED_CAST")
             val dateFormats = values[3] as Triple<String, String, String>
             val albumSort = values[4] as Settings.Album.LastSort
@@ -877,7 +877,7 @@ class MediaDistributorImpl @Inject constructor(
                 error = allMediaResult.message ?: "",
                 albumId = collectionId,
                 groupByMonth = true,
-                groupByYear = settings?.groupTimelineByYear == true,
+                groupByYear = settings?.groupPhotosByYear == true,
                 groupSimilarMedia = shouldGroupSimilar,
                 enabledGroupTypes = groupTypes,
                 defaultDateFormat = defaultDateFormat,
@@ -903,7 +903,7 @@ class MediaDistributorImpl @Inject constructor(
      * processed their EXIF data yet, so DATE_TAKEN is null and the app falls
      * back to DATE_MODIFIED (the transfer time). Rescanning forces MediaStore
      * to read EXIF immediately, populating DATE_TAKEN and triggering a
-     * ContentResolver change notification that refreshes the timeline.
+     * ContentResolver change notification that refreshes the photos.
      */
     private fun triggerRescanForMissingDateTaken(media: List<Media.UriMedia>): List<ScannedMedia> {
         val toScan = media.filter { it.takenTimestamp == null && rescanRequestedIds.add(it.id) }

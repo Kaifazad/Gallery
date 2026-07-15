@@ -187,7 +187,7 @@ fun ConfirmationSummaryCard(
             Text(
                 text = when (location) {
                     IgnoredAlbum.ALBUMS_ONLY -> stringResource(R.string.setup_location_options_albums)
-                    IgnoredAlbum.TIMELINE_ONLY -> stringResource(R.string.setup_location_options_timeline)
+                    IgnoredAlbum.TIMELINE_ONLY -> stringResource(R.string.setup_location_options_photos)
                     else -> stringResource(R.string.setup_location_options_both)
                 },
                 style = MaterialTheme.typography.bodyMedium,

@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.ignored.setup.components
+﻿package com.dot.gallery.feature_node.presentation.ignored.setup.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -10,8 +10,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.FolderCopy
-import androidx.compose.material.icons.outlined.PhotoAlbum
+import androidx.compose.material.icons.rounded.FolderCopy
+import androidx.compose.material.icons.rounded.PhotoAlbum
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -89,7 +89,7 @@ fun TypeOptionCard(
 private fun TypeOptionCardUnselectedPreview() {
     PreviewHost {
         TypeOptionCard(
-            icon = Icons.Outlined.PhotoAlbum,
+            icon = Icons.Rounded.PhotoAlbum,
             title = "Single",
             isSelected = false,
             onClick = {}
@@ -102,7 +102,7 @@ private fun TypeOptionCardUnselectedPreview() {
 private fun TypeOptionCardSelectedPreview() {
     PreviewHost {
         TypeOptionCard(
-            icon = Icons.Outlined.FolderCopy,
+            icon = Icons.Rounded.FolderCopy,
             title = "Multiple",
             isSelected = true,
             onClick = {}
@@ -115,10 +115,12 @@ private fun TypeOptionCardSelectedPreview() {
 private fun TypeOptionCardLongLabelPreview() {
     PreviewHost {
         TypeOptionCard(
-            icon = Icons.Outlined.FolderCopy,
+            icon = Icons.Rounded.FolderCopy,
             title = "Regular Expression",
             isSelected = false,
             onClick = {}
         )
     }
 }
+
+

@@ -1,7 +1,7 @@
-package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
+﻿package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -52,7 +52,7 @@ fun <T : Media> RowScope.TrashButton(
     )
     MediaViewButton(
         currentMedia = media,
-        imageVector = Icons.Outlined.DeleteOutline,
+        imageVector = Icons.Rounded.Delete,
         followTheme = followTheme,
         title = stringResource(id = trashEnabledRes),
         onItemLongClick = {
@@ -101,3 +101,6 @@ fun <T : Media> RowScope.TrashButton(
         }
     }
 }
+
+
+

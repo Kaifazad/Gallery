@@ -16,11 +16,11 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.GridOn
-import androidx.compose.material.icons.outlined.Password
-import androidx.compose.material.icons.outlined.Pin
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.rounded.GridOn
+import androidx.compose.material.icons.rounded.Password
+import androidx.compose.material.icons.rounded.Pin
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -60,9 +60,9 @@ import com.dot.gallery.feature_node.presentation.util.rememberFeedbackManager
 import com.dot.gallery.feature_node.presentation.vault.utils.VaultAuthType
 import kotlinx.coroutines.launch
 
-// ──────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 //  Unlock dialogs (type-aware)
-// ──────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 /**
  * Top-level unlock dialog that delegates to the correct input based on [authType].
@@ -172,6 +172,7 @@ private fun VaultTextPasswordUnlockDialog(
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
             label = { Text(stringResource(R.string.vault_enter_password)) },
             singleLine = true,
             visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
@@ -190,7 +191,7 @@ private fun VaultTextPasswordUnlockDialog(
             trailingIcon = {
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                     Icon(
-                        imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                        imageVector = if (passwordVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
                         contentDescription = stringResource(R.string.toggle_password_visibility_cd)
                     )
                 }
@@ -356,9 +357,9 @@ private fun VaultPatternUnlockDialog(
     }
 }
 
-// ──────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 //  Setup bottom sheet (type picker + two-step confirm)
-// ──────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 /**
  * Fullscreen bottom sheet for setting up vault authentication.
@@ -456,7 +457,7 @@ fun VaultPasswordSetupSheet(
                         val options = remember(pinLabel, patternLabel, passwordLabel) {
                             listOf(
                                 OptionItem(
-                                    icon = Icons.Outlined.Pin,
+                                    icon = Icons.Rounded.Pin,
                                     text = pinLabel,
                                     onClick = {
                                         feedbackManager.vibrate()
@@ -465,7 +466,7 @@ fun VaultPasswordSetupSheet(
                                     }
                                 ),
                                 OptionItem(
-                                    icon = Icons.Outlined.GridOn,
+                                    icon = Icons.Rounded.GridOn,
                                     text = patternLabel,
                                     onClick = {
                                         feedbackManager.vibrate()
@@ -474,7 +475,7 @@ fun VaultPasswordSetupSheet(
                                     }
                                 ),
                                 OptionItem(
-                                    icon = Icons.Outlined.Password,
+                                    icon = Icons.Rounded.Password,
                                     text = passwordLabel,
                                     onClick = {
                                         feedbackManager.vibrate()
@@ -602,6 +603,7 @@ private fun AuthInput(
                 OutlinedTextField(
                     value = password,
                     onValueChange = { password = it },
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
                     label = { Text(stringResource(R.string.vault_enter_password)) },
                     singleLine = true,
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
@@ -615,7 +617,7 @@ private fun AuthInput(
                     trailingIcon = {
                         IconButton(onClick = { passwordVisible = !passwordVisible }) {
                             Icon(
-                                imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                                imageVector = if (passwordVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
                                 contentDescription = stringResource(R.string.toggle_password_visibility_cd)
                             )
                         }
@@ -653,3 +655,5 @@ private fun ErrorText(message: String?) {
         modifier = Modifier.padding(horizontal = 4.dp)
     )
 }
+
+

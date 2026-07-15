@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -52,11 +52,11 @@ import com.dot.gallery.core.LocalMediaDistributor
 import com.dot.gallery.core.LocalMediaSelector
 import com.dot.gallery.core.Settings
 import com.dot.gallery.core.Settings.Album.rememberAlbumMediaSort
-import com.dot.gallery.core.Settings.Album.rememberHideTimelineOnAlbum
+import com.dot.gallery.core.Settings.Album.rememberHidePhotosOnAlbum
 import com.dot.gallery.core.Settings.Misc.rememberAlbumsGroupMethod
 import com.dot.gallery.core.Settings.Misc.rememberGridSize
 import com.dot.gallery.core.Settings.Misc.rememberMosaicGridSize
-import com.dot.gallery.core.Settings.Misc.rememberTimelineLayoutType
+import com.dot.gallery.core.Settings.Misc.rememberPhotosLayoutType
 import com.dot.gallery.core.navigate
 import com.dot.gallery.core.presentation.components.EmptyMedia
 import com.dot.gallery.core.presentation.components.NavigationBackButton
@@ -64,11 +64,11 @@ import com.dot.gallery.core.presentation.components.SelectionSheet
 import com.dot.gallery.feature_node.domain.model.Media
 import com.dot.gallery.feature_node.domain.model.MediaMetadataState
 import com.dot.gallery.feature_node.domain.model.MediaState
-import com.dot.gallery.feature_node.presentation.albumtimeline.components.AlbumSortDropdown
+import com.dot.gallery.feature_node.presentation.albumphotos.components.AlbumSortDropdown
 import com.dot.gallery.feature_node.presentation.common.components.MediaGridView
 import com.dot.gallery.feature_node.presentation.common.components.MosaicMediaGrid
 import com.dot.gallery.feature_node.presentation.common.components.MosaicPinchZoomLayout
-import com.dot.gallery.feature_node.presentation.common.components.TimelineScroller
+import com.dot.gallery.feature_node.presentation.common.components.PhotosScroller
 import com.dot.gallery.feature_node.presentation.common.components.rememberMosaicMonthSegments
 import com.dot.gallery.feature_node.presentation.common.components.rememberMosaicPinchZoomState
 import com.dot.gallery.feature_node.presentation.common.components.TwoLinedDateToolbarTitle
@@ -161,7 +161,7 @@ fun CollectionViewScreen(
                         if (onEditAlbums != null) {
                             IconButton(onClick = onEditAlbums) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Edit,
+                                    imageVector = Icons.Rounded.Edit,
                                     contentDescription = stringResource(R.string.edit)
                                 )
                             }
@@ -180,10 +180,10 @@ fun CollectionViewScreen(
                 )
             }
         ) { it ->
-            val hideTimelineOnAlbum by rememberHideTimelineOnAlbum()
+            val hidePhotosOnAlbum by rememberHidePhotosOnAlbum()
             val albumsGroupMethod by rememberAlbumsGroupMethod()
-            val timelineLayoutType by rememberTimelineLayoutType()
-            val isMosaicLayout = timelineLayoutType == Settings.Misc.LAYOUT_MOSAIC && !hideTimelineOnAlbum
+            val photosLayoutType by rememberPhotosLayoutType()
+            val isMosaicLayout = photosLayoutType == Settings.Misc.LAYOUT_MOSAIC && !hidePhotosOnAlbum
             if (isMosaicLayout) {
                 var lastMosaicCellIndex by rememberMosaicGridSize()
                 val mosaicPinchState = rememberMosaicPinchZoomState(
@@ -220,7 +220,7 @@ fun CollectionViewScreen(
                     state = mosaicPinchState,
                     indicatorTopPadding = mosaicPaddingValues.calculateTopPadding() + 16.dp,
                 ) { currentColumns ->
-                TimelineScroller(
+                PhotosScroller(
                     modifier = Modifier
                         .padding(mosaicPaddingValues)
                         .padding(top = 32.dp)
@@ -271,14 +271,14 @@ fun CollectionViewScreen(
                         metadataState = metadataState,
                         allowSelection = true,
                         showSearchBar = false,
-                        enableStickyHeaders = !hideTimelineOnAlbum,
-                        groupMethod = if (!hideTimelineOnAlbum) albumsGroupMethod else Settings.Misc.GROUP_NORMAL,
+                        enableStickyHeaders = !hidePhotosOnAlbum,
+                        groupMethod = if (!hidePhotosOnAlbum) albumsGroupMethod else Settings.Misc.GROUP_NORMAL,
                         paddingValues = PaddingValues(
                             top = it.calculateTopPadding(),
                             bottom = paddingValues.calculateBottomPadding() + 128.dp
                         ),
                         canScroll = canScroll,
-                        allowHeaders = !hideTimelineOnAlbum,
+                        allowHeaders = !hidePhotosOnAlbum,
                         aboveGridContent = null,
                         isScrolling = isScrolling,
                         emptyContent = {
@@ -307,4 +307,6 @@ fun CollectionViewScreen(
         )
     }
 }
+
+
 

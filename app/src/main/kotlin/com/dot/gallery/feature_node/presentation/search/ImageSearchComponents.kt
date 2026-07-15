@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -39,9 +39,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ImageSearch
-import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ImageSearch
+import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -130,7 +130,7 @@ fun ImageSearchChip(
                 .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.8f))
                 .clickable(onClick = onRemove)
                 .padding(1.dp),
-            imageVector = Icons.Outlined.Close,
+            imageVector = Icons.Rounded.Close,
             contentDescription = stringResource(R.string.remove_image),
             tint = MaterialTheme.colorScheme.onSurface
         )
@@ -185,7 +185,7 @@ fun ImageSearchPreviewDialog(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.SwapHoriz,
+                        imageVector = Icons.Rounded.SwapHoriz,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )
@@ -200,7 +200,7 @@ fun ImageSearchPreviewDialog(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Close,
+                        imageVector = Icons.Rounded.Close,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )
@@ -218,7 +218,7 @@ private sealed class ImagePickerNavState {
 
 /**
  * Bottom sheet media picker for selecting an image/video to use for visual search.
- * Modelled after PickerScreen with pill tabs (Timeline / Albums) and album drill-in.
+ * Modelled after PickerScreen with pill tabs (Photos / Albums) and album drill-in.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -229,7 +229,7 @@ fun ImageSearchPickerSheet(
     val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
     val distributor = LocalMediaDistributor.current
 
-    val timelineState by distributor.timelineMediaFlow.collectAsStateWithLifecycle(
+    val photosState by distributor.photosMediaFlow.collectAsStateWithLifecycle(
         context = Dispatchers.IO,
         initialValue = MediaState()
     )
@@ -242,9 +242,9 @@ fun ImageSearchPickerSheet(
     var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
     var selectedAlbum by remember { mutableStateOf<Album?>(null) }
 
-    // Per-album media: observe the distributor's album timeline flow when an album is selected
+    // Per-album media: observe the distributor's album photos flow when an album is selected
     val albumMediaState by remember(selectedAlbum) {
-        selectedAlbum?.let { distributor.albumTimelineMediaFlow(it.id) }
+        selectedAlbum?.let { distributor.albumPhotosMediaFlow(it.id) }
             ?: kotlinx.coroutines.flow.MutableStateFlow(MediaState<Media.UriMedia>())
     }.collectAsStateWithLifecycle()
 
@@ -305,7 +305,7 @@ fun ImageSearchPickerSheet(
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ImageSearch,
+                                imageVector = Icons.Rounded.ImageSearch,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -316,7 +316,7 @@ fun ImageSearchPickerSheet(
                             )
                             IconButton(onClick = onDismiss) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Close,
+                                    imageVector = Icons.Rounded.Close,
                                     contentDescription = stringResource(R.string.close)
                                 )
                             }
@@ -335,7 +335,7 @@ fun ImageSearchPickerSheet(
                             ) {
                                 PickerPillTab(
                                     selected = selectedTabIndex == 0,
-                                    text = stringResource(R.string.timeline),
+                                    text = stringResource(R.string.photos),
                                     onClick = { selectedTabIndex = 0 }
                                 )
                                 PickerPillTab(
@@ -386,7 +386,7 @@ fun ImageSearchPickerSheet(
                         when (state.tabIndex) {
                             0 -> {
                                 ImagePickerMediaGrid(
-                                    mediaState = timelineState,
+                                    mediaState = photosState,
                                     metadataState = metadataState,
                                     onMediaClick = { onMediaSelected(it) }
                                 )
@@ -559,3 +559,5 @@ private fun RowScope.PickerPillTab(
         )
     }
 }
+
+

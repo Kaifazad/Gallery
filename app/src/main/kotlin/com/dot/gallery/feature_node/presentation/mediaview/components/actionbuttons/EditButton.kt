@@ -1,7 +1,7 @@
-package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
+﻿package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,7 +28,7 @@ fun <T : Media> RowScope.EditButton(
     val defaultEditor by Settings.Misc.rememberDefaultImageEditor()
     MediaViewButton(
         currentMedia = media,
-        imageVector = Icons.Outlined.Edit,
+        imageVector = Icons.Rounded.Edit,
         followTheme = followTheme,
         title = stringResource(R.string.edit),
         enabled = enabled
@@ -44,3 +44,4 @@ fun <T : Media> RowScope.EditButton(
         }
     }
 }
+

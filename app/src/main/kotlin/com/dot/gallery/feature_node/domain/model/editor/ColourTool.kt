@@ -1,14 +1,14 @@
-package com.dot.gallery.feature_node.domain.model.editor
+﻿package com.dot.gallery.feature_node.domain.model.editor
 
 import androidx.annotation.Keep
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.FilterBAndW
-import androidx.compose.material.icons.outlined.Gradient
-import androidx.compose.material.icons.outlined.InvertColors
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.Thermostat
-import androidx.compose.material.icons.outlined.WaterDrop
-import androidx.compose.material.icons.outlined.Waves
+import androidx.compose.material.icons.rounded.FilterBAndW
+import androidx.compose.material.icons.rounded.Gradient
+import androidx.compose.material.icons.rounded.InvertColors
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Thermostat
+import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.Waves
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -40,16 +40,18 @@ enum class ColourTool {
 
     val icon: ImageVector
         get() = when (this) {
-            Saturation -> Icons.Outlined.WaterDrop
-            Warmth -> Icons.Outlined.Thermostat
-            Tint -> Icons.Outlined.Palette
-            SkinTone -> Icons.Outlined.InvertColors
-            BlueTone -> Icons.Outlined.Waves
-            Hue -> Icons.Outlined.Gradient
-            BlackWhite -> Icons.Outlined.FilterBAndW
+            Saturation -> Icons.Rounded.WaterDrop
+            Warmth -> Icons.Rounded.Thermostat
+            Tint -> Icons.Rounded.Palette
+            SkinTone -> Icons.Rounded.InvertColors
+            BlueTone -> Icons.Rounded.Waves
+            Hue -> Icons.Rounded.Gradient
+            BlackWhite -> Icons.Rounded.FilterBAndW
         }
 
     val minValue: Float get() = -1f
     val maxValue: Float get() = 1f
     val defaultValue: Float get() = 0f
 }
+
+

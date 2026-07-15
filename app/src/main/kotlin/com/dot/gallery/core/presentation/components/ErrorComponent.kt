@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Error
+import androidx.compose.material.icons.rounded.Error
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -48,7 +48,7 @@ fun Error(
         Icon(
             modifier = Modifier
                 .size(128.dp),
-            imageVector = Icons.Outlined.Error,
+            imageVector = Icons.Rounded.Error,
             contentDescription = stringResource(R.string.error_cd),
             tint = MaterialTheme.colorScheme.error
         )
@@ -71,3 +71,4 @@ fun Error(
         }
     }
 }
+

@@ -1,11 +1,11 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
 package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Collections
+import androidx.compose.material.icons.rounded.Collections
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -33,7 +33,7 @@ fun <T : Media> RowScope.AddToCollectionButton(
 
     MediaViewButton(
         currentMedia = media,
-        imageVector = Icons.Outlined.Collections,
+        imageVector = Icons.Rounded.Collections,
         followTheme = followTheme,
         title = stringResource(R.string.add_to_collection),
         enabled = enabled
@@ -56,3 +56,5 @@ fun <T : Media> RowScope.AddToCollectionButton(
         }
     )
 }
+
+

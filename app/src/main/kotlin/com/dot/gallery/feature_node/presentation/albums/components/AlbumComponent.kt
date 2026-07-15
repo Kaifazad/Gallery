@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -28,23 +28,23 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AccountTree
-import androidx.compose.material.icons.outlined.AddCircleOutline
-import androidx.compose.material.icons.outlined.CreateNewFolder
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.FileOpen
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.LockOpen
-import androidx.compose.material.icons.outlined.PushPin
-import androidx.compose.material.icons.outlined.RemoveCircleOutline
-import androidx.compose.material.icons.outlined.Restore
-import androidx.compose.material.icons.outlined.Cloud
-import androidx.compose.material.icons.outlined.SdCard
+import androidx.compose.material.icons.rounded.AccountTree
+import androidx.compose.material.icons.rounded.AddCircleOutline
+import androidx.compose.material.icons.rounded.CreateNewFolder
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.FileOpen
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.PushPin
+import androidx.compose.material.icons.rounded.RemoveCircleOutline
+import androidx.compose.material.icons.rounded.Restore
+import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.SdCard
 import androidx.compose.ui.graphics.Color
 import com.dot.gallery.core.presentation.components.util.advancedShadow
-import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.outlined.Wallpaper
+import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -150,7 +150,7 @@ fun AlbumComponent(
                         .padding(16.dp)
                         .size(24.dp)
                         .align(Alignment.BottomEnd),
-                    imageVector = Icons.Outlined.SdCard,
+                    imageVector = Icons.Rounded.SdCard,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurface
                 )
@@ -166,7 +166,7 @@ fun AlbumComponent(
                             shadowBlurRadius = 6.dp,
                             alpha = 0.3f
                         ),
-                    imageVector = Icons.Outlined.Cloud,
+                    imageVector = Icons.Rounded.Cloud,
                     contentDescription = null,
                     tint = Color.White.copy(alpha = 0.7f)
                 )
@@ -274,7 +274,7 @@ fun AlbumRowComponent(
                         .padding(16.dp)
                         .size(24.dp)
                         .align(Alignment.BottomEnd),
-                    imageVector = Icons.Outlined.SdCard,
+                    imageVector = Icons.Rounded.SdCard,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurface
                 )
@@ -290,7 +290,7 @@ fun AlbumRowComponent(
                             shadowBlurRadius = 6.dp,
                             alpha = 0.3f
                         ),
-                    imageVector = Icons.Outlined.Cloud,
+                    imageVector = Icons.Rounded.Cloud,
                     contentDescription = null,
                     tint = Color.White.copy(alpha = 0.7f)
                 )
@@ -379,12 +379,12 @@ fun AlbumOptionSheet(
         listOf(
             OptionItem(
                 text = "Select a new thumbnail",
-                icon = Icons.Outlined.FileOpen,
+                icon = Icons.Rounded.FileOpen,
                 onClick = { pickerLauncher.launch(Unit) }
             ),
             OptionItem(
                 text = "Change to default",
-                icon = Icons.Outlined.Restore,
+                icon = Icons.Rounded.Restore,
                 enabled = hasThumbnail,
                 onClick = {
                     scope.launch {
@@ -399,7 +399,7 @@ fun AlbumOptionSheet(
         mutableListOf<OptionItem>().apply {
             add(
                 OptionItem(
-                    icon = Icons.Outlined.Delete,
+                    icon = Icons.Rounded.Delete,
                     text = trashTitle,
                     enabled = onMoveAlbumToTrash != null,
                     onClick = {
@@ -413,7 +413,7 @@ fun AlbumOptionSheet(
             if (!isCloudAlbum) {
                 add(
                     OptionItem(
-                        icon = Icons.Outlined.PushPin,
+                        icon = Icons.Rounded.PushPin,
                         text = pinTitle,
                         enabled = onTogglePinClick != null,
                         onClick = {
@@ -426,7 +426,7 @@ fun AlbumOptionSheet(
                 )
                 add(
                     OptionItem(
-                        icon = Icons.Outlined.Wallpaper,
+                        icon = Icons.Rounded.Wallpaper,
                         text = changeThumbnailTitle,
                         onClick = { isSelectingThumbnail = true }
                     )
@@ -435,7 +435,7 @@ fun AlbumOptionSheet(
             if (onToggleLockClick != null && !isCloudAlbum) {
                 add(
                     OptionItem(
-                        icon = if (album.isLocked) Icons.Outlined.LockOpen else Icons.Outlined.Lock,
+                        icon = if (album.isLocked) Icons.Rounded.LockOpen else Icons.Rounded.Lock,
                         text = lockTitle,
                         onClick = {
                             scope.launch {
@@ -449,7 +449,7 @@ fun AlbumOptionSheet(
             if (onToggleIgnoreClick != null) {
                 add(
                     OptionItem(
-                        icon = Icons.Outlined.VisibilityOff,
+                        icon = Icons.Rounded.VisibilityOff,
                         text = ignoredTitle,
                         onClick = {
                             scope.launch {
@@ -463,7 +463,7 @@ fun AlbumOptionSheet(
             if (onAddToGroup != null && !isCloudAlbum) {
                 add(
                     OptionItem(
-                        icon = Icons.Outlined.CreateNewFolder,
+                        icon = Icons.Rounded.CreateNewFolder,
                         text = addToGroupTitle,
                         onClick = {
                             scope.launch {
@@ -477,7 +477,7 @@ fun AlbumOptionSheet(
             if (onMoveToSection != null && !isCloudAlbum) {
                 add(
                     OptionItem(
-                        icon = Icons.Outlined.Folder,
+                        icon = Icons.Rounded.Folder,
                         text = moveToSectionTitle,
                         onClick = {
                             scope.launch {
@@ -491,7 +491,7 @@ fun AlbumOptionSheet(
             if (onRemoveFromGroup != null && !isCloudAlbum) {
                 add(
                     OptionItem(
-                        icon = Icons.Outlined.RemoveCircleOutline,
+                        icon = Icons.Rounded.RemoveCircleOutline,
                         text = removeFromGroupTitle,
                         onClick = {
                             scope.launch {
@@ -505,7 +505,7 @@ fun AlbumOptionSheet(
             if (onToggleMergeSubfolders != null && !isCloudAlbum) {
                 add(
                     OptionItem(
-                        icon = Icons.Outlined.AccountTree,
+                        icon = Icons.Rounded.AccountTree,
                         text = mergeSubfoldersTitle,
                         onClick = {
                             scope.launch {
@@ -563,7 +563,7 @@ fun AlbumOptionSheet(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Lock,
+                            imageVector = Icons.Rounded.Lock,
                             contentDescription = stringResource(R.string.locked),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(36.dp)
@@ -637,7 +637,7 @@ fun AlbumImage(
     val feedbackManager = rememberFeedbackManager()
     if (album.isLocked) {
         Icon(
-            imageVector = Icons.Outlined.Lock,
+            imageVector = Icons.Rounded.Lock,
             contentDescription = stringResource(R.string.locked),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = modifier
@@ -668,7 +668,7 @@ fun AlbumImage(
         )
     } else if (album.id == -200L && album.count == 0L) {
         Icon(
-            imageVector = Icons.Outlined.AddCircleOutline,
+            imageVector = Icons.Rounded.AddCircleOutline,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = modifier
@@ -724,3 +724,4 @@ fun AlbumImage(
         )
     }
 }
+

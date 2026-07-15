@@ -50,7 +50,7 @@
     <string name="pinned_albums_title">Các bộ sưu tập đã ghim</string>
     <string name="unpin">Bỏ ghim</string>
     <string name="pin">Ghim</string>
-    <string name="nav_timeline">Photos</string>
+    <string name="nav_photos">Photos</string>
     <string name="location_cd">Địa điểm</string>
     <string name="location_map_cd">Bản đồ</string>
     <string name="show_in_app">Show in app</string>
@@ -82,7 +82,7 @@
     <string name="settings_dark_mode_title">Dùng chế độ tối</string>
     <string name="selection_dialog_close_cd">Đóng hộp thoại chọn</string>
     <string name="edit">Sửa</string>
-    <string name="trash_deletion_warning">Mọi thứ sẽ bị xóa vĩnh viễn sau 30 ngày.</string>
+    <string name="trash_deletion_warning">Items are permanently deleted after 30 days.</string>
     <string name="open_with">Mở bằng</string>
     <string name="select">Chọn</string>
     <string name="photos_and_videos">Ảnh và đoạn phim</string>
@@ -99,12 +99,12 @@
     <string name="reset">Đặt lại</string>
     <string name="set_wallpaper">Hình nền</string>
     <string name="set_wallpaper_error">Không thể đặt hình nền, không có ứng dụng nào hỗ trợ!</string>
-    <string name="monthly_timeline_title">Theo tháng</string>
-    <string name="monthly_timeline_summary">Sắp xếp thành nhóm theo dòng thời gian hàng tháng thay vì mỗi ngày (Khởi động lại ứng dụng)</string>
-    <string name="timeline_layout_type">Bố cục dòng thời gian</string>
-    <string name="timeline_layout_type_summary">Chọn giữa bố cục lưới đồng đều hoặc dạng khảm</string>
-    <string name="timeline_layout_grid">Lưới</string>
-    <string name="timeline_layout_mosaic">Dạng khảm</string>
+    <string name="monthly_photos_title">Theo tháng</string>
+    <string name="monthly_photos_summary">Sắp xếp thành nhóm theo dòng thời gian hàng tháng thay vì mỗi ngày (Khởi động lại ứng dụng)</string>
+    <string name="photos_layout_type">Bố cục dòng thời gian</string>
+    <string name="photos_layout_type_summary">Chọn giữa bố cục lưới đồng đều hoặc dạng khảm</string>
+    <string name="photos_layout_grid">Lưới</string>
+    <string name="photos_layout_mosaic">Dạng khảm</string>
     <string name="group_similar_media_title">Nhóm các ảnh tương tự</string>
     <string name="group_similar_media_summary">Nhóm các cặp ảnh RAW+JPG, ảnh đã chỉnh sửa và ảnh chụp liên tiếp vào cùng một nhóm trong dòng thời gian và album</string>
     <string name="allow_gif_animation_title">Phát ảnh GIF động trong lưới</string>
@@ -156,8 +156,8 @@
     <string name="auto_contrast_description">Liên tục phân tích màn hình để nhận diện độ sáng của ảnh và tự động điều chỉnh màu sắc giao diện trình xem phương tiện. Trên các vùng tối, nút bấm và biểu tượng sẽ hiển thị màu trắng với nền tối. Trên các vùng sáng, chúng sẽ chuyển sang màu đen với nền sáng. Hoạt động trên cả giao diện sáng và tối. Biểu tượng trên thanh trạng thái cũng tự động thích ứng theo độ sáng của ảnh phía sau. Cập nhật theo thời gian thực khi bạn phóng to, thu nhỏ, di chuyển hoặc vuốt giữa các phương tiện.</string>
     <string name="old_navbar">Sử dụng thanh điều hướng cũ</string>
     <string name="old_navbar_summary">Hiển thị giao diện thanh điều hướng cũ (có đường ray cho màn hình lớn hơn)</string>
-    <string name="hide_timeline_for_albums">Ẩn dòng thời gian cho bộ sưu tập</string>
-    <string name="hide_timeline_for_album_summary">Ẩn đầu đề chỉ mốc thời gian khi mở bộ sưu tập</string>
+    <string name="hide_photos_for_albums">Ẩn dòng thời gian cho bộ sưu tập</string>
+    <string name="hide_photos_for_album_summary">Ẩn đầu đề chỉ mốc thời gian khi mở bộ sưu tập</string>
     <string name="allow_vibrations">Cho phép rung</string>
     <string name="allow_vibrations_summary">Cho phép gửi phản hồi dưới dạng rung khi thực hiện một số hành động hoặc cử chỉ</string>
     <string name="album_name">Tên bộ sưu tập</string>
@@ -195,9 +195,8 @@
     <string name="favorite">Ưa thích</string>
     <string name="set_default_launch_screen">Đặt màn hình khởi chạy mặc định</string>
     <string name="use_last_opened_screen">Sử dụng màn hình được mở lần cuối</string>
-    <string name="timeline">Photos</string>
     <string name="albums">Các bộ sưu tập</string>
-    <string name="launch_on_timeline">Dòng thời gian</string>
+    <string name="launch_on_photos">Dòng thời gian</string>
     <string name="launch_on_albums">Bộ sưu tập</string>
     <string name="launch_auto">Bắt đầu với chỗ truy cập lần cuối trước khi đóng ứng dụng</string>
     <string name="set_default_screen">Đặt màn hình mặc định</string>
@@ -229,7 +228,7 @@
     <string name="delete_vault">Xóa két</string>
     <string name="unknown_vault">Két lạ</string>
     <string name="hide">Ẩn</string>
-    <string name="ignored_albums_text">Chọn các bộ sưu tập mà bạn không muốn thấy trên dòng thời gian, trong các thẻ bộ sưu tập hoặc cả hai.\n\nBạn có thể lựa chọn các bộ sưu tập riêng lẻ hoặc tạo một ký tự đại diện để giấu bất kỳ bộ sưu tập nào có nó.</string>
+    <string name="ignored_albums_text">Hide albums from Photos or Albums tabs.\nSelect individual albums or use a wildcard.</string>
     <string name="no_ignored_albums">Không có bộ sưu tập bị bỏ qua nào</string>
     <string name="wildcard_summary_first">Ký tự đại diện: %1$s\nKhớp với bộ sưu tập: %2$s</string>
     <string name="matched_albums">"Bộ sưu tập phù hợp: %1$s"</string>
@@ -240,7 +239,7 @@
     <string name="setup_location_location_title">Chỗ nào nên bỏ qua</string>
     <string name="setup_location_location_subtitle">Bộ sưu tập và nội dung của nó sẽ bị giấu tùy thuộc vào vị trí được đặt</string>
     <string name="setup_location_options_albums">Bộ sưu tập</string>
-    <string name="setup_location_options_timeline">Dòng thời gian</string>
+    <string name="setup_location_options_photos">Dòng thời gian</string>
     <string name="setup_location_options_both">Cả hai</string>
     <string name="setup_location_type_title">Ai nên bị bỏ qua</string>
     <string name="setup_location_type_subtitle">Bạn có thể chọn một bộ sưu tập duy nhất hoặc tạo một mẫu biểu thức chính quy để khớp với nhiều bộ sưu tập</string>
@@ -287,7 +286,7 @@
     <string name="action_continue">Tiếp tục</string>
     <string name="edit_location">Chỉnh sửa vị trí</string>
     <string name="edit_albums">Chỉnh sửa album</string>
-    <string name="albums_and_timeline">Cả Album và Dòng thời gian</string>
+    <string name="albums_and_photos">Cả Album và Dòng thời gian</string>
     <string name="filter_type_date">Ngày</string>
     <string name="filter_type_name">Tên</string>
     <string name="sort">Sắp xếp</string>
@@ -520,7 +519,7 @@
     <string name="resolution_with_mp">%1$d × %2$d • %3$s MP</string>
     <string name="ppi">PPI</string>
     <string name="ppcm">PPCM</string>
-    <string name="ppi_resolution_string">" • %.1f × %.1f %s"</string>
+    <string name="ppi_resolution_string" formatted="false">" • %.1f × %.1f %s"</string>
     <string name="at_kbps">" tại %1$s"</string>
     <string name="video_fps">%.1f khung hình trên giây</string>
     <string name="collecting_metadata">Collecting metadata…</string>
@@ -533,15 +532,15 @@
     <!-- Settings Overhaul: New Section Names & Summaries -->
     <string name="settings_appearance">Giao diện</string>
     <string name="settings_appearance_summary">Chủ đề, màu sắc, chế độ tối, hiệu ứng trực quan</string>
-    <string name="settings_timeline_albums">Dòng thời gian &amp; album</string>
-    <string name="settings_timeline_albums_summary">Bố cục, nhóm, định dạng ngày tháng và hành vi của album</string>
+    <string name="settings_photos_albums">Dòng thời gian &amp; album</string>
+    <string name="settings_photos_albums_summary">Bố cục, nhóm, định dạng ngày tháng và hành vi của album</string>
     <string name="settings_display_header">Display</string>
     <string name="settings_media_viewer">Trình xem phương tiện</string>
     <string name="settings_media_viewer_summary">Trải nghiệm xem, trình chỉnh sửa, trình phát đoạn phim</string>
     <string name="settings_navigation">Điều hướng</string>
     <string name="settings_navigation_summary">Màn hình khởi động, thanh điều hướng, hành vi giao diện</string>
     <!-- Settings Overhaul: Extended Descriptions -->
-    <string name="monthly_timeline_description">Nhóm tất cả ảnh và đoạn phim theo tháng thay vì theo từng ngày. Điều này giúp thư viện hiển thị gọn gàng hơn, nhưng sẽ mất khả năng phân tách theo từng ngày.\n\nThay đổi cài đặt này sẽ khởi động lại ứng dụng.</string>
+    <string name="monthly_photos_description">Nhóm tất cả ảnh và đoạn phim theo tháng thay vì theo từng ngày. Điều này giúp thư viện hiển thị gọn gàng hơn, nhưng sẽ mất khả năng phân tách theo từng ngày.\n\nThay đổi cài đặt này sẽ khởi động lại ứng dụng.</string>
     <string name="group_similar_media_description">Tự động nhóm các ảnh liên quan lại với nhau — các cặp RAW+JPG, bản sao đã chỉnh sửa và ảnh chụp liên tiếp. Khi bật, chỉ ảnh chính sẽ được hiển thị trong lưới; các ảnh đã nhóm sẽ xuất hiện trong trình xem ảnh.</string>
     <!-- Group similar: sub-type toggles -->
     <string name="group_raw_jpg_title">Các cặp RAW+JPG</string>
@@ -553,7 +552,7 @@
     <string name="group_cloud_local_title">Cloud + local copies</string>
     <string name="group_cloud_local_summary">Groups cloud and local copies of the same file. Shows a cloud badge on the thumbnail to indicate a matched pair.</string>
     <string name="allow_gif_animation_description">Khi bật, ảnh GIF sẽ phát hoạt ảnh trực tiếp trong dòng thời gian và lưới album. Tắt tùy chọn này để chỉ hiển thị ảnh thu nhỏ tĩnh, giúp giảm giật lag trong các thư mục chứa nhiều ảnh GIF.</string>
-    <string name="hide_timeline_for_albums_description">Ẩn các tiêu đề ngày tháng khi duyệt bên trong một bộ sưu tập, hiển thị lưới ảnh và đoạn phim liên tục gọn gàng hơn.</string>
+    <string name="hide_photos_for_albums_description">Ẩn các tiêu đề ngày tháng khi duyệt bên trong một bộ sưu tập, hiển thị lưới ảnh và đoạn phim liên tục gọn gàng hơn.</string>
     <string name="merge_albums_by_name_description">Gộp các bộ sưu tập có cùng tên từ nhiều vị trí lưu trữ khác nhau thành một bộ sưu tập duy nhất. Hữu ích nếu bạn có ảnh và đoạn phim được lưu trên cả bộ nhớ trong và thẻ SD.</string>
     <string name="full_brightness_view_description">Tự động đặt độ sáng màn hình ở mức tối đa khi xem ảnh hoặc đoạn phim toàn màn hình. Độ sáng sẽ trở về mức bình thường khi bạn thoát khỏi trình xem.</string>
     <string name="show_date_header_description">Hiển thị ngày và giờ của ảnh hiện tại ở phía trên cùng của màn hình trình xem ảnh.</string>
@@ -573,7 +572,7 @@
     <string name="follow_system_theme_description">When enabled, the app follows your device\'s light/dark mode setting automatically. Disable to manually choose light or dark mode below.</string>
     <string name="dark_mode_description">Forces the app to use dark mode regardless of your system setting. Only available when \"Follow System Theme\" is disabled.</string>
     <string name="amoled_mode_description">Uses a pure black background instead of dark grey, providing higher contrast and saving battery on AMOLED screens.</string>
-    <string name="timeline_layout_description">Choose how photos are arranged in the timeline grid. The uniform grid shows equal-sized thumbnails, while the mosaic layout varies sizes for a more dynamic look.</string>
+    <string name="photos_layout_description">Choose how photos are arranged in the photos grid. The uniform grid shows equal-sized thumbnails, while the mosaic layout varies sizes for a more dynamic look.</string>
     <string name="favorite_icon_description">Choose where the favorite heart icon appears on thumbnails in the grid, or hide it entirely.</string>
     <string name="default_editor_description">Choose which app opens when you tap the edit button. You can use the built-in editor or any compatible external photo editor installed on your device.</string>
     <string name="launch_screen_description">Choose which screen appears when you open the app. You can pick a specific screen or let the app remember the last one you used.</string>
@@ -827,7 +826,7 @@
     <string name="help_cat_basics">The basics</string>
     <string name="help_cat_navigation">Navigation</string>
     <string name="help_cat_personalization">Personalization</string>
-    <string name="help_cat_timeline_albums">Timeline &amp; album settings</string>
+    <string name="help_cat_photos_albums">Photos &amp; album settings</string>
     <string name="help_cat_viewing">Ảnh &amp; xem đoạn phim</string>
     <string name="help_cat_viewer_actions">Media viewer actions</string>
     <string name="help_cat_viewer_settings">Media viewer settings</string>
@@ -955,7 +954,7 @@
     <string name="security_private_folder">Private folder</string>
     <string name="security_private_folder_summary_none">Not configured</string>
     <string name="security_private_folder_summary">%s</string>
-    <string name="security_private_folder_description">Designate a folder on your device that is only accessible through this app. Its contents are completely hidden from the normal timeline, albums, and search results.\n\nHow it works — The folder is accessed through the Storage Access Framework (SAF), which means its contents are not indexed by the system media scanner and will not appear in other gallery apps or file managers that rely on MediaStore. When you pick a folder, a .nomedia file is automatically created inside it to prevent Android from scanning its contents. This ensures photos and videos in the folder stay hidden from all other apps.\n\nWhere you can find it — Once configured, a \"Private folder\" entry appears in your album list. Opening it requires authentication if you have app lock enabled.\n\nWhat you can do — Browse, view, and delete photos and videos inside the private folder. Files are displayed in a dedicated viewer with the same features as the main gallery (zoom, swipe, metadata).\n\nChoosing a folder — You can pick any folder your device allows, including internal storage, SD card, or a USB drive. The app remembers your choice across restarts. You can change or remove the folder at any time without affecting the files themselves.\n\nImportant — Do not delete the .nomedia file inside the private folder. If removed, Android will scan the folder and its contents may appear in other gallery apps. The app will recreate it automatically the next time you open the private folder settings.</string>
+    <string name="security_private_folder_description">Designate a folder on your device that is only accessible through this app. Its contents are completely hidden from the normal photos, albums, and search results.\n\nHow it works — The folder is accessed through the Storage Access Framework (SAF), which means its contents are not indexed by the system media scanner and will not appear in other gallery apps or file managers that rely on MediaStore. When you pick a folder, a .nomedia file is automatically created inside it to prevent Android from scanning its contents. This ensures photos and videos in the folder stay hidden from all other apps.\n\nWhere you can find it — Once configured, a \"Private folder\" entry appears in your album list. Opening it requires authentication if you have app lock enabled.\n\nWhat you can do — Browse, view, and delete photos and videos inside the private folder. Files are displayed in a dedicated viewer with the same features as the main gallery (zoom, swipe, metadata).\n\nChoosing a folder — You can pick any folder your device allows, including internal storage, SD card, or a USB drive. The app remembers your choice across restarts. You can change or remove the folder at any time without affecting the files themselves.\n\nImportant — Do not delete the .nomedia file inside the private folder. If removed, Android will scan the folder and its contents may appear in other gallery apps. The app will recreate it automatically the next time you open the private folder settings.</string>
     <string name="security_private_folder_status_active">Đã chỉnh sửa thư mục</string>
     <string name="security_private_folder_status_none">Không có thư mục nào được chọn</string>
     <string name="security_private_folder_pick">Chọn thư mục</string>
@@ -973,7 +972,7 @@
     <string name="private_folder_security_custom">Mật khẩu tùy chọn</string>
     <string name="private_folder_unlock">Mở khoá thư mục riêng tư</string>
     <string name="private_folder_unlock_subtitle">Xác minh để truy cập vào thư mục riêng tư của bạn</string>
-    <!-- Timeline Filter -->
+    <!-- Photos Filter -->
     <string name="filter">Bộ lọc</string>
     <string name="filter_title">Bộ lọc</string>
     <string name="filter_type">Loại</string>
@@ -986,14 +985,14 @@
     <string name="filter_active">Filter active</string>
     <string name="show_filter_button">Filter button</string>
     <string name="show_filter_button_summary">Show filter button in search bar</string>
-    <string name="show_filter_button_description">Shows a filter icon inside the search bar on the timeline screen. Tap it to open a sheet where you can narrow down your gallery by media type, favorites, year, or album.</string>
+    <string name="show_filter_button_description">Shows a filter icon inside the search bar on the photos screen. Tap it to open a sheet where you can narrow down your gallery by media type, favorites, year, or album.</string>
     <string name="show_searchbar_favorite_button">Favorite button</string>
     <string name="show_searchbar_favorite_button_summary">Show favorite button next to search bar</string>
-    <string name="show_searchbar_favorite_button_description">Shows a heart button next to the search bar on the timeline screen. Tap it to quickly open your favorites collection.</string>
+    <string name="show_searchbar_favorite_button_description">Shows a heart button next to the search bar on the photos screen. Tap it to quickly open your favorites collection.</string>
     <string name="trash_restore_all">Restore all</string>
     <string name="trash_delete_all">Delete all</string>
     <string name="favorites_info_title">Your Favorites</string>
-    <string name="favorites_info_summary">Ấn giữ lên bất kỳ ảnh hay đoạn phim nào để chọn nó, rồi ấn vào biểu tượng tim để thêm vào danh sách yêu thích. Các mục đã thêm vào sẽ trở thành lối tắt và sẽ không bị xóa khỏi bộ sưu tập gốc.</string>
+    <string name="favorites_info_summary">Tap the heart on media to save them here.</string>
     <string name="favorites_group_by_date">Group by date</string>
     <string name="favorites_group_by_date_on">Grouped by date</string>
     <string name="favorites_group_by_date_off">Showing all</string>
@@ -1001,7 +1000,7 @@
     <string name="date_headers_title">Date separators</string>
     <string name="date_headers_summary">Show or hide date separators per section</string>
     <string name="date_headers_description">Date separators organize your media into groups by date. Enable or disable them for each section of the app.</string>
-    <string name="date_headers_timeline">Timeline</string>
+    <string name="date_headers_photos">Photos</string>
     <string name="date_headers_albums">Albums</string>
     <string name="date_headers_favorites">Favorites</string>
     <string name="date_headers_vault">Vault</string>
@@ -1015,7 +1014,7 @@
     <string name="media_grouping_restart_note">Changes apply instantly across the app</string>
     <string name="group_method_monthly">Monthly</string>
     <string name="group_method_yearly">Yearly</string>
-    <string name="group_method_timeline">Timeline</string>
+    <string name="group_method_photos">Photos</string>
     <string name="group_method_albums">Albums</string>
     <string name="group_method_favorites">Favorites</string>
     <string name="group_method_vault">Vault</string>
@@ -1024,9 +1023,9 @@
     <string name="customize_date_formats">Customize date formats</string>
     <!-- Story Cards -->
     <string name="story_cards_settings_title">Story Cards</string>
-    <string name="story_cards_settings_summary">Configure story cards above the timeline</string>
+    <string name="story_cards_settings_summary">Configure story cards above the photos</string>
     <string name="story_cards_enabled">Show Story Cards</string>
-    <string name="story_cards_enabled_summary">Display story cards above the timeline</string>
+    <string name="story_cards_enabled_summary">Display story cards above the photos</string>
     <string name="story_cards_order_title">Card types &amp; order</string>
     <string name="story_viewer_settings_title">Story viewer</string>
     <string name="story_viewer_auto_advance">Auto-advance</string>
@@ -1117,7 +1116,7 @@
     <string name="cloud_archive">Archive</string>
     <string name="cloud_archive_empty">No archived items</string>
     <string name="cloud_archive_info_title">Archive</string>
-    <string name="cloud_archive_info_summary">Archived photos and videos are hidden from your timeline but can still be found here</string>
+    <string name="cloud_archive_info_summary">Archived photos and videos are hidden from your photos but can still be found here</string>
     <string name="cloud_shared_links">Shared Links</string>
     <string name="cloud_shared_links_empty">No shared links</string>
     <string name="cloud_shared_links_delete_title">Delete shared link</string>
@@ -1328,3 +1327,5 @@
     <string name="cloud_net_external_hint">https://immich.example.com</string>
     <string name="cloud_net_remove">Remove</string>
 </resources>
+
+

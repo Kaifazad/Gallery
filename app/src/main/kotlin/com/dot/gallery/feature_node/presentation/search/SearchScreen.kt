@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.search
+﻿package com.dot.gallery.feature_node.presentation.search
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContentScope
@@ -34,8 +34,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.ImageSearch
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.rounded.ImageSearch
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -80,7 +80,7 @@ import com.dot.gallery.core.LocalMediaSelector
 import com.dot.gallery.core.Settings
 import com.dot.gallery.core.Settings.Misc.rememberGridSize
 import com.dot.gallery.core.Settings.Misc.rememberMosaicGridSize
-import com.dot.gallery.core.Settings.Misc.rememberTimelineLayoutType
+import com.dot.gallery.core.Settings.Misc.rememberPhotosLayoutType
 import com.dot.gallery.core.Settings.Search.rememberSearchHistory
 import com.dot.gallery.core.SettingsEntity
 import com.dot.gallery.core.navigate
@@ -91,14 +91,12 @@ import com.dot.gallery.feature_node.domain.model.Media
 import com.dot.gallery.feature_node.domain.model.MediaItem
 import com.dot.gallery.feature_node.domain.model.MediaMetadataState
 import com.dot.gallery.feature_node.domain.model.MediaState
-import com.dot.gallery.feature_node.presentation.classifier.components.CategoryCarousel
-import com.dot.gallery.feature_node.presentation.classifier.components.LocationCarousel
-import com.dot.gallery.feature_node.presentation.classifier.components.SearchCarousel
+
 import com.dot.gallery.feature_node.presentation.common.components.MediaGridView
 import com.dot.gallery.feature_node.presentation.common.components.MosaicMediaGrid
 import com.dot.gallery.feature_node.presentation.common.components.MosaicPinchZoomLayout
 import com.dot.gallery.feature_node.presentation.common.components.SettingsOptionLayout
-import com.dot.gallery.feature_node.presentation.common.components.TimelineScroller
+import com.dot.gallery.feature_node.presentation.common.components.PhotosScroller
 import com.dot.gallery.feature_node.presentation.common.components.rememberMosaicMonthSegments
 import com.dot.gallery.feature_node.presentation.common.components.rememberMosaicPinchZoomState
 import com.dot.gallery.feature_node.presentation.mediaview.rememberedDerivedState
@@ -132,8 +130,7 @@ fun SearchScreen(
     var showPickerSheet by rememberSaveable { mutableStateOf(false) }
     var showPreviewDialog by rememberSaveable { mutableStateOf(false) }
 
-    // Categories for the carousel
-    val topCategories by viewModel.topCategories.collectAsStateWithLifecycle()
+
     val topLocations by viewModel.topLocations.collectAsStateWithLifecycle()
     val topMimeTypes by viewModel.topMimeTypes.collectAsStateWithLifecycle()
     val topLensModels by viewModel.topLensModels.collectAsStateWithLifecycle()
@@ -149,7 +146,7 @@ fun SearchScreen(
                     searchHistory.map { entry ->
                         if (entry.mediaId != null) {
                             SettingsEntity.Preference(
-                                icon = if (entry.mediaUri == null) Icons.Outlined.ImageSearch else null,
+                                icon = if (entry.mediaUri == null) Icons.Rounded.ImageSearch else null,
                                 iconUri = entry.mediaUri,
                                 title = entry.mediaLabel ?: entry.query,
                                 summary = visualSearchLabel,
@@ -294,7 +291,7 @@ fun SearchScreen(
                                             }
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Outlined.Search,
+                                                imageVector = Icons.Rounded.Search,
                                                 contentDescription = stringResource(id = R.string.search_images_videos),
                                                 tint = MaterialTheme.colorScheme.onSurface
                                             )
@@ -315,7 +312,7 @@ fun SearchScreen(
                                             onClick = { showPickerSheet = true }
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Outlined.ImageSearch,
+                                                imageVector = Icons.Rounded.ImageSearch,
                                                 contentDescription = stringResource(R.string.search_by_image),
                                                 tint = MaterialTheme.colorScheme.onSurface
                                             )
@@ -356,7 +353,7 @@ fun SearchScreen(
                                         .clip(RoundedCornerShape(16.dp)),
                                     leadingContent = {
                                         Icon(
-                                            imageVector = Icons.Outlined.ImageSearch,
+                                            imageVector = Icons.Rounded.ImageSearch,
                                             contentDescription = "Search Indexer",
                                             tint = MaterialTheme.colorScheme.onPrimary
                                         )
@@ -426,121 +423,9 @@ fun SearchScreen(
                             slimLayout = true
                         )
 
-                        // Category Carousel
-                        if (topCategories.isNotEmpty()) {
-                            SettingsOptionLayout(
-                                modifier = Modifier.padding(top = 12.dp),
-                                optionList = listOf(SettingsEntity.Header(resources.getString(R.string.browse_categories))),
-                                slimLayout = true
-                            )
-                            item {
-                                CategoryCarousel(
-                                    categories = topCategories,
-                                    onCategoryClick = { categoryMedia ->
-                                        eventHandler.navigate(
-                                            Screen.CategoryViewScreen.categoryId(
-                                                categoryMedia.category.id
-                                            )
-                                        )
-                                    },
-                                    title = null
-                                )
-                            }
-                        }
 
                         // Location Carousel
-                        if (topLocations.isNotEmpty()) {
-                            SettingsOptionLayout(
-                                modifier = Modifier.padding(top = 12.dp),
-                                optionList = listOf(SettingsEntity.Header(resources.getString(R.string.locations))),
-                                slimLayout = true
-                            )
-                            item {
-                                LocationCarousel(
-                                    locations = topLocations,
-                                    onLocationClick = { locationMedia ->
-                                        val city = locationMedia.location.substringBefore(",")
-                                        val country =
-                                            locationMedia.location.substringAfterLast(", ")
-                                        eventHandler.navigate(
-                                            Screen.LocationTimelineScreen.location(
-                                                gpsLocationNameCity = city,
-                                                gpsLocationNameCountry = country
-                                            )
-                                        )
-                                    },
-                                    title = null
-                                )
-                            }
-                        }
 
-                        // Media Types Carousel
-                        if (topMimeTypes.isNotEmpty()) {
-                            SettingsOptionLayout(
-                                modifier = Modifier.padding(top = 12.dp),
-                                optionList = listOf(SettingsEntity.Header(resources.getString(R.string.media_types))),
-                                slimLayout = true
-                            )
-                            item {
-                                SearchCarousel(
-                                    items = topMimeTypes,
-                                    onItemClick = { item ->
-                                        viewModel.setMimeTypeQuery(item.key)
-                                    }
-                                )
-                            }
-                        }
-
-                        // Camera Models Carousel
-                        if (topLensModels.isNotEmpty()) {
-                            SettingsOptionLayout(
-                                modifier = Modifier.padding(top = 12.dp),
-                                optionList = listOf(SettingsEntity.Header(resources.getString(R.string.camera_models))),
-                                slimLayout = true
-                            )
-                            item {
-                                SearchCarousel(
-                                    items = topLensModels,
-                                    onItemClick = { item ->
-                                        viewModel.setLensModelQuery(item.key)
-                                    }
-                                )
-                            }
-                        }
-
-                        // Media Modes Carousel (Night Mode, Panoramas, etc.)
-                        if (topMediaModes.isNotEmpty()) {
-                            SettingsOptionLayout(
-                                modifier = Modifier.padding(top = 12.dp),
-                                optionList = listOf(SettingsEntity.Header(resources.getString(R.string.special_modes))),
-                                slimLayout = true
-                            )
-                            item {
-                                SearchCarousel(
-                                    items = topMediaModes,
-                                    onItemClick = { item ->
-                                        viewModel.setMediaModeQuery(item.key)
-                                    }
-                                )
-                            }
-                        }
-
-                        // Media Groupings Carousel (Bursts, RAW+JPG, Edits)
-                        if (topGroupTypes.isNotEmpty()) {
-                            SettingsOptionLayout(
-                                modifier = Modifier.padding(top = 12.dp),
-                                optionList = listOf(SettingsEntity.Header(resources.getString(R.string.media_groupings))),
-                                slimLayout = true
-                            )
-                            item {
-                                SearchCarousel(
-                                    items = topGroupTypes,
-                                    onItemClick = { item ->
-                                        viewModel.setGroupTypeQuery(item.key)
-                                    }
-                                )
-                            }
-                        }
                     }
                 }
                 AnimatedVisibility(
@@ -559,7 +444,7 @@ fun SearchScreen(
                             modifier = Modifier.size(128.dp),
                         )
                         Icon(
-                            imageVector = Icons.Outlined.Search,
+                            imageVector = Icons.Rounded.Search,
                             contentDescription = stringResource(id = R.string.search_images_videos),
                             tint = MaterialTheme.colorScheme.onPrimary
                         )
@@ -576,7 +461,7 @@ fun SearchScreen(
                         distributor.metadataFlow.collectAsStateWithLifecycle(MediaMetadataState())
                     var canScroll by rememberSaveable { mutableStateOf(true) }
                     var lastCellIndex by rememberGridSize()
-                    val timelineLayoutType by rememberTimelineLayoutType()
+                    val photosLayoutType by rememberPhotosLayoutType()
 
                     var sortByRelevance by rememberSaveable { mutableStateOf(true) }
                     val isRelevanceSearch = searchResults.isRelevanceSearch
@@ -619,7 +504,7 @@ fun SearchScreen(
                     }
                     val mediaState = if (useRelevanceOrder) relevanceOrderedState else dateGroupedState
 
-                    val isMosaicLayout = timelineLayoutType == Settings.Misc.LAYOUT_MOSAIC && !useRelevanceOrder
+                    val isMosaicLayout = photosLayoutType == Settings.Misc.LAYOUT_MOSAIC && !useRelevanceOrder
 
                     val sortChipsContent: @Composable (() -> Unit)? = if (isRelevanceSearch) {
                         {
@@ -682,7 +567,7 @@ fun SearchScreen(
                             state = mosaicPinchState,
                             indicatorTopPadding = contentPadding.calculateTopPadding() + 16.dp,
                         ) { currentColumns ->
-                        TimelineScroller(
+                        PhotosScroller(
                             modifier = Modifier
                                 .padding(mosaicPaddingValues)
                                 .padding(top = 32.dp)
@@ -804,4 +689,6 @@ fun SearchScreen(
         }
     }
 }
+
+
 

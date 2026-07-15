@@ -14,6 +14,7 @@ import androidx.room.Room
 import com.dot.gallery.core.metrics.StartupTracer
 import com.dot.gallery.feature_node.data.data_source.InternalDatabase
 import com.dot.gallery.feature_node.data.data_source.migration.MIGRATION_12_13
+import com.dot.gallery.feature_node.data.data_source.migration.MIGRATION_34_35
 import com.dot.gallery.feature_node.presentation.util.printDebug
 import com.dot.gallery.feature_node.presentation.util.printWarning
 import net.zetetic.database.sqlcipher.SQLiteDatabase
@@ -88,7 +89,7 @@ object EncryptedDatabaseFactory {
                 InternalDatabase.NAME
             )
                 .openHelperFactory(factory)
-                .addMigrations(MIGRATION_12_13)
+                .addMigrations(MIGRATION_12_13, MIGRATION_34_35)
                 .fallbackToDestructiveMigrationOnDowngrade(true)
                 .fallbackToDestructiveMigration(false)
                 .build()

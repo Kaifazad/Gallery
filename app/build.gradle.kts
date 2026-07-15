@@ -336,8 +336,6 @@ dependencies {
     // Composable - Scrollbar
     implementation(project(":libs:scrollbar"))
 
-    // ONNX Runtime (CPU + NNAPI)
-    implementation(libs.onnxruntime.android)
 
     // Haze
     implementation(libs.haze)

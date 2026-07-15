@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.library
+﻿package com.dot.gallery.feature_node.presentation.library
 
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -31,17 +31,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Archive
-import androidx.compose.material.icons.outlined.Backup
-import androidx.compose.material.icons.outlined.Cloud
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.FolderOff
-import androidx.compose.material.icons.outlined.ImageSearch
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.People
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.rounded.Archive
+import androidx.compose.material.icons.rounded.Backup
+import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.ImageSearch
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.People
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -80,8 +80,7 @@ import com.dot.gallery.core.LocalEventHandler
 import com.dot.gallery.core.Settings
 import com.dot.gallery.core.Settings.Album.rememberAlbumGridSize
 import com.dot.gallery.core.Settings.Misc.rememberAllowBlur
-import com.dot.gallery.core.Settings.Misc.rememberNoClassification
-import com.dot.gallery.core.ml.ModelStatus
+
 import com.dot.gallery.core.navigate
 import com.dot.gallery.core.util.SdkCompat
 import com.dot.gallery.feature_node.domain.util.getUri
@@ -95,7 +94,7 @@ import com.dot.gallery.feature_node.presentation.search.MainSearchBar
 import com.dot.gallery.feature_node.presentation.util.GlideInvalidation
 import com.dot.gallery.feature_node.presentation.util.LocalHazeState
 import com.dot.gallery.feature_node.presentation.util.Screen
-import com.dot.gallery.feature_node.presentation.util.categorySharedElement
+
 import com.dot.gallery.feature_node.presentation.util.rememberBottomBarInset
 import com.dot.gallery.ui.core.icons.Encrypted
 import com.dot.gallery.ui.theme.BlackScrim
@@ -139,10 +138,7 @@ fun LibraryScreen(
 
     val indicatorState by viewModel.indicatorState.collectAsStateWithLifecycle()
 
-    // New category system
-    val topCategories by viewModel.topCategories.collectAsStateWithLifecycle()
-    val totalCategoryCount by viewModel.totalCategoryCount.collectAsStateWithLifecycle()
-    val noCategoriesFound by rememberedDerivedState { topCategories.isEmpty() }
+
 
     // Locations
     val noLocationsFound by rememberedDerivedState { locations.isEmpty() }
@@ -150,9 +146,7 @@ fun LibraryScreen(
     val mapsEnabled = remember { BuildConfig.MAPS_ENABLED }
     val isDark = isDarkTheme()
 
-    val modelStatus by viewModel.modelStatus.collectAsStateWithLifecycle()
-    val aiAvailable = viewModel.areAiFeaturesAvailable
-    var noClassification by rememberNoClassification()
+
 
 
 
@@ -203,7 +197,7 @@ fun LibraryScreen(
                         onClick = { eventHandler.navigate(Screen.SettingsScreen()) }
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Settings,
+                            imageVector = Icons.Rounded.Settings,
                             contentDescription = stringResource(R.string.settings_title),
                             tint = onTertiaryContainer
                         )
@@ -257,7 +251,7 @@ fun LibraryScreen(
                                 if (SdkCompat.supportsTrash) {
                                     LibrarySmallItem(
                                         title = stringResource(R.string.trash),
-                                        icon = Icons.Outlined.DeleteOutline,
+                                        icon = Icons.Rounded.Delete,
                                         contentColor = MaterialTheme.colorScheme.primary,
                                         useIndicator = true,
                                         indicatorCounter = indicatorState.trashCount,
@@ -271,7 +265,7 @@ fun LibraryScreen(
                                 if (SdkCompat.supportsFavorites) {
                                     LibrarySmallItem(
                                         title = stringResource(R.string.favorites),
-                                        icon = Icons.Outlined.FavoriteBorder,
+                                        icon = Icons.Rounded.Favorite,
                                         contentColor = MaterialTheme.colorScheme.error,
                                         useIndicator = true,
                                         indicatorCounter = indicatorState.favoriteCount,
@@ -303,7 +297,7 @@ fun LibraryScreen(
                             )
                             LibrarySmallItem(
                                 title = stringResource(R.string.ignored),
-                                icon = Icons.Outlined.VisibilityOff,
+                                icon = Icons.Rounded.VisibilityOff,
                                 contentColor = MaterialTheme.colorScheme.tertiary,
                                 modifier = Modifier
                                     .weight(1f)
@@ -322,7 +316,7 @@ fun LibraryScreen(
                             ) {
                                 LibrarySmallItem(
                                     title = stringResource(R.string.security_private_folder),
-                                    icon = Icons.Outlined.FolderOff,
+                                    icon = Icons.Rounded.Lock,
                                     contentColor = MaterialTheme.colorScheme.secondary,
                                     modifier = Modifier
                                         .weight(1f)
@@ -424,7 +418,7 @@ fun LibraryScreen(
                                                 val gpsLocationNameCountry =
                                                     location.substringAfterLast(", ")
                                                 eventHandler.navigate(
-                                                    Screen.LocationTimelineScreen.location(
+                                                    Screen.LocationPhotosScreen.location(
                                                         gpsLocationNameCity = gpsLocationNameCity,
                                                         gpsLocationNameCountry = gpsLocationNameCountry
                                                     )
@@ -469,226 +463,13 @@ fun LibraryScreen(
 
 
 
-                if (aiAvailable && !noClassification) {
-                    if (!noCategoriesFound) {
-                        // "See all categories" header below carousel
-                        item(
-                            span = { GridItemSpan(maxLineSpan) },
-                            key = "CategoriesHeader"
-                        ) {
-                            Column(
-                                modifier = Modifier
-                                    .animateItem()
-                                    .pinchItem(key = "CategoriesHeader")
-                                    .padding(horizontal = 16.dp)
-                                    .padding(top = 8.dp),
-                                verticalArrangement = Arrangement.spacedBy(16.dp)
-                            ) {
-                                LibrarySmallItem(
-                                    title = stringResource(R.string.categories),
-                                    icon = null,
-                                    contentColor = MaterialTheme.colorScheme.onSurface,
-                                    containerColor = MaterialTheme.colorScheme.surface,
-                                    useIndicator = true,
-                                    indicatorCounter = totalCategoryCount,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable {
-                                            eventHandler.navigate(Screen.CategoriesScreen())
-                                        }
-                                )
-                            }
-                        }
-                        // Categories carousel first
-                        item(
-                            span = { GridItemSpan(maxLineSpan) },
-                            key = "CategoriesList"
-                        ) {
-                            LazyRow(
-                                modifier = Modifier
-                                    .padding(horizontal = 16.dp)
-                                    .padding(top = 8.dp)
-                                    .clip(RoundedCornerShape(16.dp)),
-                                horizontalArrangement = Arrangement.spacedBy(16.dp)
-                            ) {
-                                items(
-                                    items = topCategories,
-                                    key = { categoryMedia -> "category_${categoryMedia.category.id}" }
-                                ) { (category, thumbnailMedia) ->
-                                    with(sharedTransitionScope) {
-                                        val isDarkTheme = isDarkTheme()
-                                        val allowBlur by rememberAllowBlur()
-                                        val followTheme = remember(allowBlur) { !allowBlur }
-                                        val gradientColor by animateColorAsState(
-                                            if (followTheme) {
-                                                if (isDarkTheme) BlackScrim else WhiterBlackScrim
-                                            } else BlackScrim,
-                                        )
-                                        Box(
-                                            modifier = Modifier
-                                                .width(164.dp)
-                                                .height(256.dp)
-                                                .categorySharedElement(
-                                                    categoryId = category.id,
-                                                    animatedVisibilityScope = animatedContentScope
-                                                )
-                                                .clip(RoundedCornerShape(24.dp))
-                                                .combinedClickable(
-                                                    onClick = {
-                                                        eventHandler.navigate(
-                                                            Screen.CategoryViewScreen.categoryId(
-                                                                category.id
-                                                            )
-                                                        )
-                                                    },
-                                                    onLongClick = {
-                                                        eventHandler.navigate(
-                                                            Screen.EditCategoryScreen.categoryId(
-                                                                category.id
-                                                            )
-                                                        )
-                                                    }
-                                                ),
-                                        ) {
-                                            if (thumbnailMedia != null) {
-                                                GlideImage(
-                                                    modifier = Modifier.fillMaxSize(),
-                                                    contentScale = ContentScale.Crop,
-                                                    model = thumbnailMedia.getUri(),
-                                                    contentDescription = category.name,
-                                                    requestBuilderTransform = {
-                                                        it.signature(
-                                                            GlideInvalidation.signature(
-                                                                thumbnailMedia
-                                                            )
-                                                        )
-                                                    }
-                                                )
-                                            } else {
-                                                Box(
-                                                    modifier = Modifier
-                                                        .fillMaxSize()
-                                                        .background(MaterialTheme.colorScheme.surfaceVariant),
-                                                    contentAlignment = Alignment.Center
-                                                ) {
-                                                    Icon(
-                                                        imageVector = Icons.Outlined.ImageSearch,
-                                                        contentDescription = null,
-                                                        modifier = Modifier.size(48.dp),
-                                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(
-                                                            alpha = 0.5f
-                                                        )
-                                                    )
-                                                }
-                                            }
-                                            Column(
-                                                modifier = Modifier
-                                                    .align(Alignment.BottomCenter)
-                                                    .fillMaxWidth()
-                                                    .background(
-                                                        Brush.verticalGradient(
-                                                            colors = listOf(
-                                                                Color.Transparent,
-                                                                gradientColor
-                                                            )
-                                                        )
-                                                    )
-                                                    .padding(16.dp),
-                                                horizontalAlignment = Alignment.CenterHorizontally
-                                            ) {
-                                                Text(
-                                                    text = category.name,
-                                                    style = MaterialTheme.typography.titleMedium,
-                                                    color = Color.White,
-                                                    fontWeight = FontWeight.SemiBold,
-                                                    textAlign = TextAlign.Center,
-                                                    overflow = TextOverflow.Ellipsis,
-                                                    maxLines = 1
-                                                )
-                                                Text(
-                                                    text = stringResource(
-                                                        R.string.category_media_count,
-                                                        category.mediaCount
-                                                    ),
-                                                    style = MaterialTheme.typography.bodySmall,
-                                                    color = Color.White.copy(alpha = 0.7f),
-                                                    textAlign = TextAlign.Center
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (noCategoriesFound && modelStatus == ModelStatus.READY) {
-                        item(
-                            span = { GridItemSpan(maxLineSpan) },
-                            key = "NoCategories"
-                        ) {
-                            NoCategories(
-                                modifier = Modifier
-                                    .animateItem()
-                                    .pinchItem(key = "NoCategories")
-                                    .padding(16.dp)
-                            ) {
-                                eventHandler.navigate(Screen.CategoriesScreen())
-                            }
-                        }
-                    }
-                }
             }
         }
     }
 
 }
 
-@Composable
-fun NoCategories(
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit = {}
-) {
-    val brush = Brush.linearGradient(
-        colors = listOf(
-            MaterialTheme.colorScheme.primary,
-            MaterialTheme.colorScheme.secondary,
-            MaterialTheme.colorScheme.tertiary,
-        )
-    )
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .dashedBorder(
-                brush = brush,
-                shape = RoundedCornerShape(16.dp),
-                gapLength = 8.dp
-            )
-            .clip(RoundedCornerShape(16.dp))
-            .clickable(onClick = onClick)
-            .padding(32.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Image(
-            painter = rememberVectorPainter(image = Icons.Outlined.ImageSearch),
-            contentDescription = null,
-            modifier = Modifier
-                .size(64.dp)
-                .drawWithContent {
-                    with(drawContext.canvas.nativeCanvas) {
-                        val checkPoint = saveLayer(null, null)
-                        drawContent()
-                        drawRect(
-                            brush = brush,
-                            blendMode = BlendMode.SrcIn
-                        )
-                        restoreToCount(checkPoint)
-                    }
-                }
-        )
-        Text(
-            text = stringResource(R.string.categorise_your_media),
-            style = MaterialTheme.typography.titleMedium.copy(brush = brush),
-        )
-    }
-}
+
+
+
+

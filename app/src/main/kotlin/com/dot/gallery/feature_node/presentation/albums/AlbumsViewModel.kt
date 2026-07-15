@@ -25,7 +25,7 @@ import com.dot.gallery.feature_node.domain.model.IgnoredAlbum
 import com.dot.gallery.feature_node.domain.model.LockedAlbum
 import com.dot.gallery.feature_node.domain.model.MergedSubfolderAlbum
 import com.dot.gallery.feature_node.domain.model.PinnedAlbum
-import com.dot.gallery.feature_node.domain.model.TimelineSettings
+import com.dot.gallery.feature_node.domain.model.PhotosSettings
 import com.dot.gallery.feature_node.domain.repository.MediaRepository
 import com.dot.gallery.feature_node.domain.util.MediaOrder
 import com.dot.gallery.feature_node.domain.util.OrderType
@@ -137,8 +137,8 @@ class AlbumsViewModel @Inject constructor(
         }
     }
 
-    private val settingsFlow = repository.getTimelineSettings()
-        .stateIn(viewModelScope, started = SharingStarted.Eagerly, TimelineSettings())
+    private val settingsFlow = repository.getPhotosSettings()
+        .stateIn(viewModelScope, started = SharingStarted.Eagerly, PhotosSettings())
 
 
     private var albumOrder: MediaOrder
@@ -146,7 +146,7 @@ class AlbumsViewModel @Inject constructor(
         set(value) {
             viewModelScope.launch(Dispatchers.IO) {
                 settingsFlow.value?.copy(albumMediaOrder = value)?.let {
-                    repository.updateTimelineSettings(it)
+                    repository.updatePhotosSettings(it)
                 }
             }
         }

@@ -50,7 +50,7 @@
     <string name="pinned_albums_title">Albums épinglés</string>
     <string name="unpin">Désépingler</string>
     <string name="pin">Épingler</string>
-    <string name="nav_timeline">Photos</string>
+    <string name="nav_photos">Photos</string>
     <string name="location_cd">Emplacement du média</string>
     <string name="location_map_cd">Carte de localisation</string>
     <string name="show_in_app">Afficher dans l\'application</string>
@@ -82,7 +82,7 @@
     <string name="settings_dark_mode_title">Utiliser le mode sombre</string>
     <string name="selection_dialog_close_cd">Fermer le dialogue de sélection</string>
     <string name="edit">Éditer</string>
-    <string name="trash_deletion_warning">Les photos et vidéos dans la corbeille seront supprimés au bout de 30 jours.</string>
+    <string name="trash_deletion_warning">Items are permanently deleted after 30 days.</string>
     <string name="open_with">Ouvrir avec</string>
     <string name="select">Sélectionner</string>
     <string name="photos_and_videos">Photos et vidéos</string>
@@ -99,12 +99,12 @@
     <string name="reset">Réinitialiser</string>
     <string name="set_wallpaper">Fond d\'écran</string>
     <string name="set_wallpaper_error">Impossible d\'appliquer le fond d\'écran, aucune application disponible !</string>
-    <string name="monthly_timeline_title">Chronologie mensuelle</string>
-    <string name="monthly_timeline_summary">Grouper la chronologie par mois au lieu de la grouper par date (redémarre l\'application)</string>
-    <string name="timeline_layout_type">Mise en page chronologique</string>
-    <string name="timeline_layout_type_summary">Choisissez entre une grille uniforme ou une disposition en mosaïque</string>
-    <string name="timeline_layout_grid">Grille</string>
-    <string name="timeline_layout_mosaic">Mosaïque</string>
+    <string name="monthly_photos_title">Chronologie mensuelle</string>
+    <string name="monthly_photos_summary">Grouper la chronologie par mois au lieu de la grouper par date (redémarre l\'application)</string>
+    <string name="photos_layout_type">Mise en page chronologique</string>
+    <string name="photos_layout_type_summary">Choisissez entre une grille uniforme ou une disposition en mosaïque</string>
+    <string name="photos_layout_grid">Grille</string>
+    <string name="photos_layout_mosaic">Mosaïque</string>
     <string name="group_similar_media_title">Grouper les photos similaires</string>
     <string name="group_similar_media_summary">Grouper les paires RAW+JPG, éditions et rafales ensembles dans la chronologie et les albums</string>
     <string name="allow_gif_animation_title">Animer les GIFs dans la grille</string>
@@ -156,8 +156,8 @@
     <string name="auto_contrast_description">Échantillonne en continu l\'écran pour détecter la luminosité de l\'image et ajuster les couleurs de l\'interface du visionneur d\'image en conséquence. Dans les zones sombres, les boutons et icônes apparaissent blancs avec un fond sombre. Dans les zones claires, ils basculent en noir avec un fond clair. Fonctionne en thème clair et sombre. Les icônes de la barre d\'état s\'adaptent aussi pour correspondre à la luminosité de l\'image derrière eux. Se met à jour en direct pendant le zoom, le déplacement et le swipe entre les médias.</string>
     <string name="old_navbar">Utiliser la navigation Material</string>
     <string name="old_navbar_summary">Afficher l\'ancienne barre de navigation (avec des rails pour les écrans plus grands)</string>
-    <string name="hide_timeline_for_albums">Masquer la chronologie dans les albums</string>
-    <string name="hide_timeline_for_album_summary">Masque les en-têtes de date lors de l\'ouverture d\'un album</string>
+    <string name="hide_photos_for_albums">Masquer la chronologie dans les albums</string>
+    <string name="hide_photos_for_album_summary">Masque les en-têtes de date lors de l\'ouverture d\'un album</string>
     <string name="allow_vibrations">Autoriser les vibrations</string>
     <string name="allow_vibrations_summary">Permet les retours sous forme de vibrations lors de l\'exécution de certaines actions ou de certains gestes</string>
     <string name="album_name">Nom de l\'album</string>
@@ -195,9 +195,8 @@
     <string name="favorite">Favoris</string>
     <string name="set_default_launch_screen">Définir l\'écran de lancement par défaut</string>
     <string name="use_last_opened_screen">Utiliser la dernière page ouverte</string>
-    <string name="timeline">Photos</string>
     <string name="albums">Albums</string>
-    <string name="launch_on_timeline">Démarrer dans Chronologie</string>
+    <string name="launch_on_photos">Démarrer dans Chronologie</string>
     <string name="launch_on_albums">Démarrer dans Albums</string>
     <string name="launch_auto">Démarrer avec le dernier écran lorsque l\'application a été fermée</string>
     <string name="set_default_screen">Définir l\'écran par défaut</string>
@@ -229,7 +228,7 @@
     <string name="delete_vault">Supprimer le coffre-fort</string>
     <string name="unknown_vault">Coffre-fort inconnu</string>
     <string name="hide">Masquer</string>
-    <string name="ignored_albums_text">Sélectionnez les albums que vous ne souhaitez pas voir dans la Chrnologie principale, dans l\'onglet Albums ou les deux.\n\nVous pouvez sélectionner des albums individuellement ou créer un motif de caractère générique pour masquer automatiquement tous les albums qui y correspondent.</string>
+    <string name="ignored_albums_text">Hide albums from Photos or Albums tabs.\nSelect individual albums or use a wildcard.</string>
     <string name="no_ignored_albums">Aucun album ignoré</string>
     <string name="wildcard_summary_first">Caractère générique : %1$s\nAlbums correspondants : %2$s</string>
     <string name="matched_albums">"Albums correspondants : %1$s"</string>
@@ -240,7 +239,7 @@
     <string name="setup_location_location_title">Où faut-il ignorer</string>
     <string name="setup_location_location_subtitle">L\'album et son contenu seront masqués en fonction de l\'endroit où l\'emplacement est défini</string>
     <string name="setup_location_options_albums">Albums</string>
-    <string name="setup_location_options_timeline">Chronologie</string>
+    <string name="setup_location_options_photos">Chronologie</string>
     <string name="setup_location_options_both">Les deux</string>
     <string name="setup_location_type_title">Qui doit être ignoré</string>
     <string name="setup_location_type_subtitle">Vous pouvez sélectionner un seul album ou créer un motif Regex pour en faire correspondre plusieurs</string>
@@ -287,7 +286,7 @@
     <string name="action_continue">Continuer</string>
     <string name="edit_location">Modifier l\'Emplacement</string>
     <string name="edit_albums">Éditer les Albums</string>
-    <string name="albums_and_timeline">Albums et Chronologie</string>
+    <string name="albums_and_photos">Albums et Chronologie</string>
     <string name="filter_type_date">Date</string>
     <string name="filter_type_name">Nom</string>
     <string name="sort">Trier</string>
@@ -520,7 +519,7 @@
     <string name="resolution_with_mp">%1$d × %2$d • %3$s MP</string>
     <string name="ppi">PPP</string>
     <string name="ppcm">PPCM</string>
-    <string name="ppi_resolution_string">" • %.1f × %.1f %s"</string>
+    <string name="ppi_resolution_string" formatted="false">" • %.1f × %.1f %s"</string>
     <string name="at_kbps">" à %1$s"</string>
     <string name="video_fps">%.1f ips</string>
     <string name="collecting_metadata">Collecte de métadonnées...</string>
@@ -533,15 +532,15 @@
     <!-- Settings Overhaul: New Section Names & Summaries -->
     <string name="settings_appearance">Apparence</string>
     <string name="settings_appearance_summary">Thème, couleurs, mode sombre, effets visuels</string>
-    <string name="settings_timeline_albums">Chronologie &amp; Albums</string>
-    <string name="settings_timeline_albums_summary">Mise en page, regroupement, format de date, comportement des albums</string>
+    <string name="settings_photos_albums">Chronologie &amp; Albums</string>
+    <string name="settings_photos_albums_summary">Mise en page, regroupement, format de date, comportement des albums</string>
     <string name="settings_display_header">Affichage</string>
     <string name="settings_media_viewer">Visionneuse de médias</string>
     <string name="settings_media_viewer_summary">Expérience de visualisation, éditeur, lecture vidéo</string>
     <string name="settings_navigation">Navigation</string>
     <string name="settings_navigation_summary">Launch screen, bars, interface behavior</string>
     <!-- Settings Overhaul: Extended Descriptions -->
-    <string name="monthly_timeline_description">Regroupe toutes vos photos et vidéos par mois au lieu de les classer par date. Cela permet d\'obtenir une vue d\'ensemble plus compacte lorsque vous parcourez de grandes bibliothèques, mais vous perdez la séparation par jour.\n\nLa modification de ce paramètre entraîne le redémarrage de l\'application.</string>
+    <string name="monthly_photos_description">Regroupe toutes vos photos et vidéos par mois au lieu de les classer par date. Cela permet d\'obtenir une vue d\'ensemble plus compacte lorsque vous parcourez de grandes bibliothèques, mais vous perdez la séparation par jour.\n\nLa modification de ce paramètre entraîne le redémarrage de l\'application.</string>
     <string name="group_similar_media_description">Regroupe automatiquement les photos apparentées - paires RAW+JPG, copies éditées et séquences en rafale. Lorsque cette fonction est activée, seule la photo principale est affichée dans la grille ; les éléments groupés apparaissent dans la visionneuse de médias.</string>
     <!-- Group similar: sub-type toggles -->
     <string name="group_raw_jpg_title">Paires RAW+JPG</string>
@@ -553,7 +552,7 @@
     <string name="group_cloud_local_title">Cloud + copies locales</string>
     <string name="group_cloud_local_summary">Groups cloud and local copies of the same file. Shows a cloud badge on the thumbnail to indicate a matched pair.</string>
     <string name="allow_gif_animation_description">Lorsque cette option est activée, les images GIF affichent leur animation directement dans la chronologie et les grilles d\'album. Désactivez cette option pour afficher des vignettes statiques à la place, ce qui peut réduire le temps de latence dans les dossiers contenant de nombreux GIF.</string>
-    <string name="hide_timeline_for_albums_description">Removes the date section headers when browsing inside an album, showing a cleaner continuous grid of media.</string>
+    <string name="hide_photos_for_albums_description">Removes the date section headers when browsing inside an album, showing a cleaner continuous grid of media.</string>
     <string name="merge_albums_by_name_description">Combine des albums qui partagent le même nom à partir de différents emplacements de stockage en un seul album. Utile si vous avez des médias répartis sur le stockage interne et la carte SD.</string>
     <string name="full_brightness_view_description">Règle automatiquement la luminosité de l\'écran au maximum lors de la visualisation d\'une photo ou d\'une vidéo en plein écran. La luminosité revient à votre niveau normal lorsque vous quittez la visionneuse.</string>
     <string name="show_date_header_description">Affiche la date et l\'heure de la photo actuelle en haut de l\'écran de la visionneuse multimédia.</string>
@@ -573,7 +572,7 @@
     <string name="follow_system_theme_description">Lorsque cette option est activée, l\'application suit automatiquement le réglage du mode clair/sombre de votre appareil. Désactivez pour choisir manuellement le mode clair ou sombre ci-dessous.</string>
     <string name="dark_mode_description">Choisissez la disposition des photos dans la grille. La grille uniforme affiche des vignettes de taille égale, tandis que la disposition de la mosaïque varie en taille pour un aspect plus dynamique.</string>
     <string name="amoled_mode_description">Utiliser un fond noir pur au lieu du gris foncé, offre un contraste plus élevé et économise la batterie sur les écrans AMOLED.</string>
-    <string name="timeline_layout_description">Choisissez la disposition des photos dans la grille. La grille uniforme affiche des vignettes de taille égale, tandis que la disposition de la mosaïque varie en taille pour un aspect plus dynamique.</string>
+    <string name="photos_layout_description">Choisissez la disposition des photos dans la grille. La grille uniforme affiche des vignettes de taille égale, tandis que la disposition de la mosaïque varie en taille pour un aspect plus dynamique.</string>
     <string name="favorite_icon_description">Choisissez l\'emplacement de l\'icône cœur Favoris sur les vignettes de la grille ou masquez-la entièrement.</string>
     <string name="default_editor_description">Choisissez l\'application qui s\'ouvre lorsque vous appuyez sur le bouton Modifier. Vous pouvez utiliser l\'éditeur intégré ou tout éditeur de photos externe compatible installé sur votre appareil.</string>
     <string name="launch_screen_description">Choisissez l\'écran qui apparaît lorsque vous ouvrez l\'application. Vous pouvez choisir un écran spécifique ou laisser l\'application se souvenir du dernier que vous avez utilisé.</string>
@@ -829,7 +828,7 @@
     <string name="help_cat_basics">The basics</string>
     <string name="help_cat_navigation">Navigation</string>
     <string name="help_cat_personalization">Personalization</string>
-    <string name="help_cat_timeline_albums">Timeline &amp; album settings</string>
+    <string name="help_cat_photos_albums">Photos &amp; album settings</string>
     <string name="help_cat_viewing">Photo &amp; video viewing</string>
     <string name="help_cat_viewer_actions">Media viewer actions</string>
     <string name="help_cat_viewer_settings">Paramètres de la visionneuse de médias</string>
@@ -957,7 +956,7 @@
     <string name="security_private_folder">Dossier privé</string>
     <string name="security_private_folder_summary_none">Not configured</string>
     <string name="security_private_folder_summary">%s</string>
-    <string name="security_private_folder_description">Designate a folder on your device that is only accessible through this app. Its contents are completely hidden from the normal timeline, albums, and search results.\n\nHow it works — The folder is accessed through the Storage Access Framework (SAF), which means its contents are not indexed by the system media scanner and will not appear in other gallery apps or file managers that rely on MediaStore. When you pick a folder, a .nomedia file is automatically created inside it to prevent Android from scanning its contents. This ensures photos and videos in the folder stay hidden from all other apps.\n\nWhere you can find it — Once configured, a \"Private folder\" entry appears in your album list. Opening it requires authentication if you have app lock enabled.\n\nWhat you can do — Browse, view, and delete photos and videos inside the private folder. Files are displayed in a dedicated viewer with the same features as the main gallery (zoom, swipe, metadata).\n\nChoosing a folder — You can pick any folder your device allows, including internal storage, SD card, or a USB drive. The app remembers your choice across restarts. You can change or remove the folder at any time without affecting the files themselves.\n\nImportant — Do not delete the .nomedia file inside the private folder. If removed, Android will scan the folder and its contents may appear in other gallery apps. The app will recreate it automatically the next time you open the private folder settings.</string>
+    <string name="security_private_folder_description">Designate a folder on your device that is only accessible through this app. Its contents are completely hidden from the normal photos, albums, and search results.\n\nHow it works — The folder is accessed through the Storage Access Framework (SAF), which means its contents are not indexed by the system media scanner and will not appear in other gallery apps or file managers that rely on MediaStore. When you pick a folder, a .nomedia file is automatically created inside it to prevent Android from scanning its contents. This ensures photos and videos in the folder stay hidden from all other apps.\n\nWhere you can find it — Once configured, a \"Private folder\" entry appears in your album list. Opening it requires authentication if you have app lock enabled.\n\nWhat you can do — Browse, view, and delete photos and videos inside the private folder. Files are displayed in a dedicated viewer with the same features as the main gallery (zoom, swipe, metadata).\n\nChoosing a folder — You can pick any folder your device allows, including internal storage, SD card, or a USB drive. The app remembers your choice across restarts. You can change or remove the folder at any time without affecting the files themselves.\n\nImportant — Do not delete the .nomedia file inside the private folder. If removed, Android will scan the folder and its contents may appear in other gallery apps. The app will recreate it automatically the next time you open the private folder settings.</string>
     <string name="security_private_folder_status_active">Folder configured</string>
     <string name="security_private_folder_status_none">Aucun dossier sélectionné</string>
     <string name="security_private_folder_pick">Choisir un dossier</string>
@@ -975,7 +974,7 @@
     <string name="private_folder_security_custom">Mot de passe personnalisé</string>
     <string name="private_folder_unlock">Unlock private folder</string>
     <string name="private_folder_unlock_subtitle">Authentifiez-vous pour accéder à votre dossier privé</string>
-    <!-- Timeline Filter -->
+    <!-- Photos Filter -->
     <string name="filter">Filter</string>
     <string name="filter_title">Filter</string>
     <string name="filter_type">Type</string>
@@ -995,7 +994,7 @@
     <string name="trash_restore_all">Tout restaurer</string>
     <string name="trash_delete_all">Tout supprimer</string>
     <string name="favorites_info_title">Vos Favoris</string>
-    <string name="favorites_info_summary">Appuyez longuement sur une photo ou une vidéo pour la sélectionner, puis appuyez sur l\'icône en forme de cœur pour l\'ajouter à vos favoris. Les éléments ajoutés aux favoris sont des raccourcis et ne seront pas supprimés de leur album d\'origine.</string>
+    <string name="favorites_info_summary">Tap the heart on media to save them here.</string>
     <string name="favorites_group_by_date">Group by date</string>
     <string name="favorites_group_by_date_on">Grouped by date</string>
     <string name="favorites_group_by_date_off">Showing all</string>
@@ -1003,7 +1002,7 @@
     <string name="date_headers_title">Date separators</string>
     <string name="date_headers_summary">Show or hide date separators per section</string>
     <string name="date_headers_description">Date separators organize your media into groups by date. Enable or disable them for each section of the app.</string>
-    <string name="date_headers_timeline">Timeline</string>
+    <string name="date_headers_photos">Photos</string>
     <string name="date_headers_albums">Albums</string>
     <string name="date_headers_favorites">Favoris</string>
     <string name="date_headers_vault">Coffre-fort</string>
@@ -1017,7 +1016,7 @@
     <string name="media_grouping_restart_note">Changes apply instantly across the app</string>
     <string name="group_method_monthly">Mensuel</string>
     <string name="group_method_yearly">Annuel</string>
-    <string name="group_method_timeline">Timeline</string>
+    <string name="group_method_photos">Photos</string>
     <string name="group_method_albums">Albums</string>
     <string name="group_method_favorites">Favoris</string>
     <string name="group_method_vault">Coffre-fort</string>
@@ -1028,7 +1027,7 @@
     <string name="story_cards_settings_title">Cartes Histoire</string>
     <string name="story_cards_settings_summary">Configurer les cartes d\'histoire au-dessus de la chronologie</string>
     <string name="story_cards_enabled">Afficher les Cartes Histoire</string>
-    <string name="story_cards_enabled_summary">Display story cards above the timeline</string>
+    <string name="story_cards_enabled_summary">Display story cards above the photos</string>
     <string name="story_cards_order_title">Card types &amp; order</string>
     <string name="story_viewer_settings_title">Story viewer</string>
     <string name="story_viewer_auto_advance">Auto-advance</string>
@@ -1119,7 +1118,7 @@
     <string name="cloud_archive">Archive</string>
     <string name="cloud_archive_empty">No archived items</string>
     <string name="cloud_archive_info_title">Archive</string>
-    <string name="cloud_archive_info_summary">Archived photos and videos are hidden from your timeline but can still be found here</string>
+    <string name="cloud_archive_info_summary">Archived photos and videos are hidden from your photos but can still be found here</string>
     <string name="cloud_shared_links">Shared Links</string>
     <string name="cloud_shared_links_empty">No shared links</string>
     <string name="cloud_shared_links_delete_title">Delete shared link</string>
@@ -1330,3 +1329,5 @@
     <string name="cloud_net_external_hint">https://immich.example.com</string>
     <string name="cloud_net_remove">Remove</string>
 </resources>
+
+

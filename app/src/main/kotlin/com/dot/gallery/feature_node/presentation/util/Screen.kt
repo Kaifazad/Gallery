@@ -6,7 +6,7 @@
 package com.dot.gallery.feature_node.presentation.util
 
 sealed class Screen(val route: String) {
-    data object TimelineScreen : Screen("timeline_screen")
+    data object PhotosScreen : Screen("photos_screen")
     data object AlbumsScreen : Screen("albums_screen")
 
     data object AlbumViewScreen : Screen("album_view_screen") {
@@ -48,7 +48,7 @@ sealed class Screen(val route: String) {
         fun idAndLocation(id: Long, gpsLocationNameCity: String, gpsLocationNameCountry: String) = "$route?mediaId=$id&gpsLocationNameCity=$gpsLocationNameCity&gpsLocationNameCountry=$gpsLocationNameCountry"
     }
 
-    data object LocationTimelineScreen : Screen("location_timeline_screen") {
+    data object LocationPhotosScreen : Screen("location_photos_screen") {
 
         fun location() = "$route?gpsLocationNameCity={gpsLocationNameCity}&gpsLocationNameCountry={gpsLocationNameCountry}"
 
@@ -65,7 +65,7 @@ sealed class Screen(val route: String) {
 
     data object EditBackupsViewerScreen : Screen("edit_backups_viewer_screen")
     data object SettingsAppearanceScreen : Screen("settings_appearance_screen")
-    data object SettingsTimelineAlbumsScreen : Screen("settings_timeline_albums_screen")
+    data object SettingsPhotosAlbumsScreen : Screen("settings_photos_albums_screen")
     data object SettingsMediaViewerScreen : Screen("settings_media_viewer_screen")
     data object SettingsNavigationScreen : Screen("settings_navigation_screen")
     data object SettingsSecurityScreen : Screen("settings_security_screen")
@@ -77,6 +77,11 @@ sealed class Screen(val route: String) {
     data object IgnoredScreen : Screen("ignored_screen")
 
     data object SetupScreen: Screen("setup_screen")
+    data object AboutScreen : Screen("about_screen")
+    data object UpdatesScreen : Screen("updates_screen")
+    data object BugReportScreen : Screen("bug_report_screen")
+    data object PrivacyPolicyScreen : Screen("privacy_policy_screen")
+    data object WidgetScreen : Screen("widget_screen")
 
     data object VaultScreen : Screen("vault_screen")
     data object PrivateFolderScreen : Screen("private_folder_screen")
@@ -84,10 +89,7 @@ sealed class Screen(val route: String) {
 
     data object LibraryScreen : Screen("library_screen")
 
-    data object CategoriesScreen : Screen("categories_screen")
-    
-    data object CategoriesSettingsScreen : Screen("categories_settings_screen")
-    
+
     data object LocationsScreen : Screen("locations_screen") {
 
         fun withMediaId() = "$route?mediaId={mediaId}"
@@ -96,37 +98,6 @@ sealed class Screen(val route: String) {
 
     }
 
-    data object CategoryViewScreen : Screen("category_view_screen") {
-
-        fun category() = "$route?category={category}"
-
-        fun category(string: String) = "$route?category=$string"
-        
-        // New ID-based routing for the new category system
-        fun categoryId() = "$route?categoryId={categoryId}"
-        
-        fun categoryId(id: Long) = "$route?categoryId=$id"
-
-    }
-    
-    data object CategoryEditScreen : Screen("category_edit_screen") {
-        fun categoryId() = "$route?categoryId={categoryId}"
-        
-        fun categoryId(id: Long) = "$route?categoryId=$id"
-    }
-
-    data object AddCategoryScreen : Screen("add_category_screen")
-    
-    data object EditCategoryScreen : Screen("edit_category_screen") {
-        fun route() = "$route?categoryId={categoryId}"
-        fun categoryId(id: Long) = "$route?categoryId=$id"
-    }
-
-    data object CategoryEditorScreen : Screen("category_editor_screen") {
-        fun create() = route
-        fun edit() = "$route?categoryId={categoryId}"
-        fun edit(categoryId: Long) = "$route?categoryId=$categoryId"
-    }
 
     data object AlbumGroupViewScreen : Screen("album_group_view_screen") {
 

@@ -1,4 +1,4 @@
-package com.dot.gallery.feature_node.presentation.ignored.setup.components
+﻿package com.dot.gallery.feature_node.presentation.ignored.setup.components
 
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -16,9 +16,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.PhotoAlbum
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.PhotoAlbum
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -133,12 +133,12 @@ fun OptionsMenuStep(
             val options = remember(resources) {
                 mutableStateListOf(
                     OptionItemData(
-                        icon = Icons.Outlined.Edit,
+                        icon = Icons.Rounded.Edit,
                         text = resources.getString(R.string.action_edit),
                         onClick = { onEdit() }
                     ),
                     OptionItemData(
-                        icon = Icons.Outlined.Delete,
+                        icon = Icons.Rounded.Delete,
                         text = resources.getString(R.string.action_delete),
                         containerColor = containerColor,
                         contentColor = contentColor,
@@ -253,7 +253,7 @@ fun IgnoredAlbumThumbnail(
 
                     else -> {
                         Icon(
-                            imageVector = Icons.Outlined.PhotoAlbum,
+                            imageVector = Icons.Rounded.PhotoAlbum,
                             contentDescription = null,
                             modifier = Modifier.size(48.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
@@ -416,3 +416,5 @@ private fun OptionsMenuStepTabletPreview() {
         )
     }
 }
+
+

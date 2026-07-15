@@ -1,4 +1,4 @@
-/*
+﻿/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -24,9 +24,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Collections
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.rounded.Collections
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -84,7 +84,7 @@ fun AlbumGroupComponent(
             if (onEditGroup != null) {
                 add(
                     OptionItem(
-                        icon = Icons.Outlined.Collections,
+                        icon = Icons.Rounded.Collections,
                         text = editTitle,
                         containerColor = secondaryContainer,
                         contentColor = onSecondaryContainer,
@@ -100,7 +100,7 @@ fun AlbumGroupComponent(
             if (onRenameGroup != null) {
                 add(
                     OptionItem(
-                        icon = Icons.Outlined.Edit,
+                        icon = Icons.Rounded.Edit,
                         text = renameTitle,
                         containerColor = secondaryContainer,
                         contentColor = onSecondaryContainer,
@@ -116,7 +116,7 @@ fun AlbumGroupComponent(
             if (onDeleteGroup != null) {
                 add(
                     OptionItem(
-                        icon = Icons.Outlined.Delete,
+                        icon = Icons.Rounded.Delete,
                         text = deleteTitle,
                         containerColor = primaryContainer,
                         contentColor = onPrimaryContainer,
@@ -196,7 +196,7 @@ fun AlbumGroupComponent(
                 }
             } else {
                 Icon(
-                    imageVector = Icons.Outlined.Collections,
+                    imageVector = Icons.Rounded.Collections,
                     contentDescription = null,
                     modifier = Modifier.height(64.dp).padding(16.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
@@ -247,7 +247,7 @@ fun AlbumGroupComponent(
             val albums = groupWithAlbums.albums
             if (albums.isEmpty()) {
                 Icon(
-                    imageVector = Icons.Outlined.Collections,
+                    imageVector = Icons.Rounded.Collections,
                     contentDescription = null,
                     modifier = Modifier
                         .align(Alignment.Center)
@@ -373,7 +373,7 @@ fun AlbumGroupRowComponent(
             if (onEditGroup != null) {
                 add(
                     OptionItem(
-                        icon = Icons.Outlined.Collections,
+                        icon = Icons.Rounded.Collections,
                         text = editTitle,
                         containerColor = secondaryContainer,
                         contentColor = onSecondaryContainer,
@@ -389,7 +389,7 @@ fun AlbumGroupRowComponent(
             if (onRenameGroup != null) {
                 add(
                     OptionItem(
-                        icon = Icons.Outlined.Edit,
+                        icon = Icons.Rounded.Edit,
                         text = renameTitle,
                         containerColor = secondaryContainer,
                         contentColor = onSecondaryContainer,
@@ -405,7 +405,7 @@ fun AlbumGroupRowComponent(
             if (onDeleteGroup != null) {
                 add(
                     OptionItem(
-                        icon = Icons.Outlined.Delete,
+                        icon = Icons.Rounded.Delete,
                         text = deleteTitle,
                         containerColor = primaryContainer,
                         contentColor = onPrimaryContainer,
@@ -466,7 +466,7 @@ fun AlbumGroupRowComponent(
         ) {
             if (albums.isEmpty()) {
                 Icon(
-                    imageVector = Icons.Outlined.Collections,
+                    imageVector = Icons.Rounded.Collections,
                     contentDescription = null,
                     modifier = Modifier
                         .align(Alignment.Center)
@@ -569,3 +569,5 @@ internal fun GroupThumbnailCell(
         )
     }
 }
+
+
