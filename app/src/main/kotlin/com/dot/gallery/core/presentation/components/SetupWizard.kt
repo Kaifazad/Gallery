@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.core.presentation.components
+package com.dot.gallery.core.presentation.components
 
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -171,8 +171,8 @@ fun SetupWizard(
                 modifier = Modifier
                     .widthIn(max = 600.dp)
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .padding(horizontal = 32.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .padding(horizontal = 16.dp)
                     .padding(bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(contentPadding),
                 horizontalAlignment = Alignment.CenterHorizontally

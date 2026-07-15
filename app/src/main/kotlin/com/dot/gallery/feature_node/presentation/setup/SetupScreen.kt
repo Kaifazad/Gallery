@@ -115,9 +115,12 @@ fun SetupScreen(
             Text(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 16.dp)
-                    .padding(horizontal = 16.dp),
-                text = stringResource(R.string.required)
+                    .padding(bottom = 8.dp)
+                    .padding(horizontal = 24.dp),
+                text = stringResource(R.string.required).uppercase(),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold
             )
             val options = remember(context) {
                 context.requiredPermissionsList.map { (icon, title, summary) ->
@@ -131,9 +134,7 @@ fun SetupScreen(
                 }.toMutableStateList()
             }
             OptionLayout(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .alpha(0.8f),
+                modifier = Modifier.fillMaxWidth(),
                 optionList = options
             )
 
@@ -148,8 +149,12 @@ fun SetupScreen(
                 Text(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp),
-                    text = stringResource(R.string.optional)
+                        .padding(top = 24.dp, bottom = 8.dp)
+                        .padding(horizontal = 24.dp),
+                    text = stringResource(R.string.optional).uppercase(),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold
                 )
                 val grantedString = stringResource(R.string.granted)
                 val optionsList = remember(useMediaManager, isStorageManager) {
@@ -209,9 +214,7 @@ fun SetupScreen(
                     )
                 }
                 OptionLayout(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .alpha(0.8f),
+                    modifier = Modifier.fillMaxWidth(),
                     optionList = optionsList
                 )
             }
