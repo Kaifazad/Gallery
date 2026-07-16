@@ -1,4 +1,4 @@
-﻿<resources>
+<resources>
     <string name="app_name">Gallery</string>
     <string name="app_name_gallery">Gallery</string>
     <string name="change_app_name">App name</string>
@@ -133,7 +133,7 @@
     <string name="dialog_delete">Deleting Permanently</string>
     <string name="s_items">%1$s items</string>
     <string name="trashing_items">Trashing %1$s items..</string>
-    <string name="deleting_items">Deleting %1$s itemsâ€¦</string>
+    <string name="deleting_items">Deleting %1$s items…</string>
     <string name="long_press_to_remove">Long press to remove</string>
     <string name="dialog_from_trash">Restoring from Trash</string>
     <string name="restoring_items">Restoring %1$s items..</string>
@@ -247,7 +247,7 @@
     <string name="apply">Apply</string>
     <string name="setup_location_title">Options</string>
     <string name="setup_location_location_title">Where should be ignored</string>
-    <string name="setup_location_location_subtitle">The album and itâ€™s content will be hidden depending where the location is set</string>
+    <string name="setup_location_location_subtitle">The album and it’s content will be hidden depending where the location is set</string>
     <string name="setup_location_options_albums">Albums</string>
     <string name="setup_location_options_photos">Photos</string>
     <string name="setup_location_options_both">Both</string>
@@ -331,7 +331,7 @@
     <string name="view_all_metadata">View all metadata</string>
     <string name="all_metadata">All Metadata</string>
     <string name="no_metadata_found">No metadata found</string>
-    <string name="loading_metadata">Loading metadataâ€¦</string>
+    <string name="loading_metadata">Loading metadata…</string>
     <string name="categorise_your_media">Categorise your media</string>
     <string name="disclaimer_classification">Your media is not uploaded to any server, all classification is done locally on your device using ONNX Runtime with a pre-trained model available in the app\'s assets.</string>
     <string name="ai_category">Smart Features</string>
@@ -341,17 +341,17 @@
     <string name="ai_models_manager">AI Models Manager</string>
     <string name="ai_models_download">Download AI Models</string>
     <string name="ai_models_download_summary">Download AI models for image search and classification (~147 MB)</string>
-    <string name="ai_models_downloading">Downloading AI Modelsâ€¦</string>
+    <string name="ai_models_downloading">Downloading AI Models…</string>
     <string name="ai_models_ready_summary">AI-powered search and classification are available</string>
     <string name="ai_models_error">AI Model Error</string>
     <string name="ai_models_delete">Delete AI Models</string>
     <string name="ai_models_delete_confirm">Are you sure you want to delete the AI models? You will need to download them again to use AI features.</string>
     <string name="ai_models_size">Model size: %s</string>
-    <string name="ai_models_unavailable">Unavailable â€” Requires AI Models Feature</string>
+    <string name="ai_models_unavailable">Unavailable — Requires AI Models Feature</string>
     <string name="ai_models_description">AI models enable intelligent image search and automatic media classification. The app uses CLIP (Contrastive Language-Image Pretraining) models in ONNX format to understand the content of your photos.</string>
     <string name="ai_models_privacy_description">All AI processing is performed entirely on your device. No images, search queries, or classification data ever leave your phone. The models run locally using ONNX Runtime and do not require an internet connection once downloaded. Your media remains fully private.</string>
     <string name="ai_models_source">Source</string>
-    <string name="ai_models_source_url">github.com/IacobIonut01/ReFra</string>
+    <string name="ai_models_source_url">github.com/IacobIonut01/Gallery</string>
     <string name="ai_models_files">Model Files</string>
     <string name="ai_models_feature_search">Search by Description</string>
     <string name="ai_models_feature_categories">Automatic Categories</string>
@@ -402,8 +402,8 @@
     <string name="sensitivity_exact">Exact</string>
     <string name="sensitivity_exact_desc">Near-perfect matches only</string>
     <string name="fine_tune">Fine-tune</string>
-    <string name="category_created">Category created â€” classifying photosâ€¦</string>
-    <string name="category_updated">Category updated â€” reclassifyingâ€¦</string>
+    <string name="category_created">Category created — classifying photos…</string>
+    <string name="category_updated">Category updated — reclassifying…</string>
     <string name="category_deleted">Category deleted</string>
 
     <!-- Reference images (image-to-image search) -->
@@ -421,8 +421,8 @@
     <string name="categories">Categories</string>
     <string name="classified_media">%1$s classified media</string>
     <string name="scan_for_new_categories">Scan for new categories</string>
-    <string name="ai_models_not_available">AI models are not downloaded. Download them from Settings â†’ Smart Features.</string>
-    <string name="scanning_media">Scanning mediaâ€¦</string>
+    <string name="ai_models_not_available">AI models are not downloaded. Download them from Settings → Smart Features.</string>
+    <string name="scanning_media">Scanning media…</string>
     <string name="date_header_title">Date Header</string>
     <string name="media_view">Media View</string>
     <string name="exif_date">Exif Date</string>
@@ -446,7 +446,7 @@
     <string name="filters">Filters</string>
     <string name="markup">Markup</string>
     <string name="type_size">Size</string>
-    <string name="encrypting_media">Encrypting mediaâ€¦</string>
+    <string name="encrypting_media">Encrypting media…</string>
     <string name="vault_encrypt_notification_title">Encrypting media</string>
     <string name="vault_decrypt_notification_title">Decrypting media</string>
     <string name="vault_operation_in_progress">%1$d%% completed</string>
@@ -504,7 +504,7 @@
     <string name="vault_create_vault">Create Vault</string>
     <string name="verify_identity">Verify your identity</string>
     <string name="vault_encrypt_failed">Failed to encrypt %1$d item(s)</string>
-    <string name="vault_hide_in_progress">Hiding mediaâ€¦</string>
+    <string name="vault_hide_in_progress">Hiding media…</string>
     <string name="vault_hide_no_local_items">Cloud items can\'t be added to a vault</string>
     <string name="vault_setup_password_prompt">Would you like to set a custom password for this vault?</string>
     <string name="vault_skip_password">Use device security</string>
@@ -534,13 +534,13 @@
     <string name="dimensions">Dimensions</string>
     <string name="duration">Duration</string>
     <string name="frame_rate">Frame Rate</string>
-    <string name="resolution_with_mp">%1$d Ã— %2$d â€¢ %3$s MP</string>
+    <string name="resolution_with_mp">%1$d × %2$d • %3$s MP</string>
     <string name="ppi">PPI</string>
     <string name="ppcm">PPCM</string>
-    <string name="ppi_resolution_string" formatted="false">" â€¢ %.1f Ã— %.1f %s"</string>
+    <string name="ppi_resolution_string" formatted="false">" • %.1f × %.1f %s"</string>
     <string name="at_kbps">" at %1$s"</string>
     <string name="video_fps">%.1f fps</string>
-    <string name="collecting_metadata">Collecting metadataâ€¦</string>
+    <string name="collecting_metadata">Collecting metadata…</string>
     <string name="database">Database</string>
     <string name="refresh_metadata">Refresh Metadata</string>
     <string name="change_thumbnail">Change album cover</string>
@@ -567,9 +567,9 @@
     <string name="group_raw_jpg_title">RAW+JPG pairs</string>
     <string name="group_raw_jpg_summary">Matches RAW files with their JPG/HEIF counterpart that share the same base filename and folder.\n\nSupported RAW formats:\nDNG, CR2, CR3, NEF, ARW, RAF, ORF, RW2, PEF, SRW, NRW</string>
     <string name="group_edited_copies_title">Edited copies</string>
-    <string name="group_edited_copies_summary">Matches files with edit suffixes to the original.\n\nPatterns detected:\nâ€¢ (1), (2) â€” copy/duplicate numbering\nâ€¢ ~2, ~3 â€” tilde duplicates\nâ€¢ _edited, -edited\nâ€¢ _HDR\nâ€¢ .NIGHT, .PORTRAIT, .LONG_EXPOSURE\nâ€¢ .ORIGINAL, .PANO, .COVER</string>
+    <string name="group_edited_copies_summary">Matches files with edit suffixes to the original.\n\nPatterns detected:\n• (1), (2) — copy/duplicate numbering\n• ~2, ~3 — tilde duplicates\n• _edited, -edited\n• _HDR\n• .NIGHT, .PORTRAIT, .LONG_EXPOSURE\n• .ORIGINAL, .PANO, .COVER</string>
     <string name="group_burst_sequences_title">Burst sequences</string>
-    <string name="group_burst_sequences_summary">Matches burst photos that share a timestamp.\n\nPatterns detected:\nâ€¢ Samsung â€” 20151021_072800_007\nâ€¢ Pixel/Motorola â€” IMG_20151021_072800_BURST007\nâ€¢ Sony â€” DSC_0007_BURST20151021072800\nâ€¢ OnePlus â€” IMG_20151021_072800_BURST(007)\nâ€¢ Generic â€” _BURST###, _COVER suffixes</string>
+    <string name="group_burst_sequences_summary">Matches burst photos that share a timestamp.\n\nPatterns detected:\n• Samsung — 20151021_072800_007\n• Pixel/Motorola — IMG_20151021_072800_BURST007\n• Sony — DSC_0007_BURST20151021072800\n• OnePlus — IMG_20151021_072800_BURST(007)\n• Generic — _BURST###, _COVER suffixes</string>
     <string name="group_cloud_local_title">Cloud + local copies</string>
     <string name="group_cloud_local_summary">Groups cloud and local copies of the same file. Shows a cloud badge on the thumbnail to indicate a matched pair.</string>
     <string name="allow_gif_animation_description">Play GIFs directly in grid.</string>
@@ -601,8 +601,8 @@
     <string name="app_name_description">Change app name and icon.</string>
 
     <!-- Settings Overhaul: Metadata worker feedback -->
-    <string name="metadata_collecting">Collecting metadataâ€¦</string>
-    <string name="metadata_collecting_progress">Collecting metadataâ€¦ %1$d%%</string>
+    <string name="metadata_collecting">Collecting metadata…</string>
+    <string name="metadata_collecting_progress">Collecting metadata… %1$d%%</string>
     <string name="metadata_idle">Tap to refresh media metadata from your library</string>
 
     <string name="video_playback">Video Playback</string>
@@ -635,10 +635,10 @@
     <string name="action_desc_trash">Move selected items to the trash</string>
     <string name="action_desc_hide">Encrypt and hide selected items in the vault</string>
     <string name="action_desc_edit">Open the selected item in the photo editor</string>
-    <string name="action_desc_rotate">Rotate selected items 90Â° clockwise</string>
+    <string name="action_desc_rotate">Rotate selected items 90° clockwise</string>
     <string name="action_desc_download">Download cloud media to your device</string>
     <string name="download">Download</string>
-    <string name="downloading">Downloadingâ€¦</string>
+    <string name="downloading">Downloading…</string>
     <string name="download_complete">Download complete</string>
     <string name="download_failed">Download failed</string>
     <string name="extended_date_header_title">Extended Date Header</string>
@@ -681,7 +681,7 @@
     <string name="motion_photos">Motion Photos</string>
     <string name="motion_photo_pill">Motion</string>
     <string name="motion_photo_export_video">Save as video</string>
-    <string name="motion_photo_exporting">Saving videoâ€¦</string>
+    <string name="motion_photo_exporting">Saving video…</string>
     <string name="motion_photo_export_success">Video saved to gallery</string>
     <string name="motion_photo_export_failed">Couldn\'t save video</string>
     <string name="media_groupings">Media Groupings</string>
@@ -897,7 +897,7 @@
     <string name="cast_disconnect">Disconnect</string>
     <string name="cast_select_device">Select a device</string>
     <string name="cast_connected_to">Connected to %1$s</string>
-    <string name="cast_searching">Searching for devicesâ€¦</string>
+    <string name="cast_searching">Searching for devices…</string>
     <string name="cast_casting_to">Casting to %1$s</string>
     <string name="cast_stop">Stop casting</string>
     <string name="cast_manual_connect">Connect manually</string>
@@ -939,7 +939,7 @@
     <string name="backup_import_done">Imported %1$d settings, %2$d cloud favorites, %3$d cloud accounts, %4$d vaults (%5$d items). %6$d local favorites pending confirmation.</string>
     <string name="backup_error">Backup failed: %1$s</string>
     <string name="backup_export_vault_notice">Vault media will be decrypted into the backup in binary form. You\'ll be asked to verify your vault security before exporting.</string>
-    <string name="backup_export_password_notice">For extra safety you can encrypt the whole backup with a password. You\'ll need it to import the backup later â€” it cannot be recovered.</string>
+    <string name="backup_export_password_notice">For extra safety you can encrypt the whole backup with a password. You\'ll need it to import the backup later — it cannot be recovered.</string>
     <string name="backup_protect_with_password">Encrypt backup with a password</string>
     <string name="backup_password">Password</string>
     <string name="backup_password_confirm">Confirm password</string>
@@ -1102,7 +1102,7 @@
     <string name="cloud_display_name">Display name</string>
     <string name="cloud_display_name_hint">My server</string>
     <string name="cloud_test_connection">Test connection</string>
-    <string name="cloud_testing">Testing connectionâ€¦</string>
+    <string name="cloud_testing">Testing connection…</string>
     <string name="cloud_test_success">Connected to %s</string>
     <string name="cloud_test_failed">Connection failed: %s</string>
     <string name="cloud_save">Save</string>
@@ -1115,17 +1115,17 @@
     <string name="cloud_connected">Connected</string>
     <string name="cloud_disconnected">Disconnected</string>
     <string name="cloud_error">Error</string>
-    <string name="cloud_syncing">Syncingâ€¦</string>
-    <string name="cloud_authenticating">Authenticatingâ€¦</string>
+    <string name="cloud_syncing">Syncing…</string>
+    <string name="cloud_authenticating">Authenticating…</string>
     <string name="cloud_assets_count">%d remote assets</string>
     <string name="cloud_last_connected">Last connected: %s</string>
     <string name="cloud_media">Cloud</string>
     <string name="cloud_sync_header">Sync</string>
     <string name="cloud_sync_now">Sync now</string>
-    <string name="cloud_sync_now_syncing">Syncingâ€¦</string>
-    <string name="cloud_sync_fetching_media">Fetching mediaâ€¦</string>
-    <string name="cloud_sync_synced_media">Synced %d media itemsâ€¦</string>
-    <string name="cloud_sync_fetching_albums">Fetching albumsâ€¦</string>
+    <string name="cloud_sync_now_syncing">Syncing…</string>
+    <string name="cloud_sync_fetching_media">Fetching media…</string>
+    <string name="cloud_sync_synced_media">Synced %d media items…</string>
+    <string name="cloud_sync_fetching_albums">Fetching albums…</string>
     <string name="cloud_sync_done">Done: %1$d media, %2$d albums</string>
     <string name="cloud_sync_failed">Sync failed: %s</string>
     <string name="cloud_sync_enabled_toast">Sync enabled for this album</string>
@@ -1140,12 +1140,12 @@
     <string name="cloud_storage_used">%1$s of %2$s used</string>
     <string name="cloud_no_providers">No cloud providers configured</string>
     <string name="cloud_no_providers_description">Add cloud server to browse media.</string>
-    <string name="cloud_loading">Loading cloud mediaâ€¦</string>
+    <string name="cloud_loading">Loading cloud media…</string>
     <string name="cloud_empty">No cloud media found</string>
     <string name="cloud_empty_description">Cloud server is empty or syncing.</string>
     <string name="cloud_error_title">Could not load cloud media</string>
     <string name="cloud_retry">Retry</string>
-    <string name="cloud_offline">Offline â€” showing cached data</string>
+    <string name="cloud_offline">Offline — showing cached data</string>
     <string name="cloud_album_not_found">Cloud album not found</string>
     <string name="cloud_url_required">Server URL is required</string>
     <string name="cloud_url_invalid">Invalid URL format</string>
@@ -1158,7 +1158,7 @@
     <string name="cloud_delete_local_after_upload">Delete local copy</string>
     <string name="cloud_delete_local_after_upload_summary">Remove local files after successful upload to cloud</string>
     <string name="cloud_upload_sync_now">Upload selected albums now</string>
-    <string name="cloud_upload_syncing">Uploadingâ€¦</string>
+    <string name="cloud_upload_syncing">Uploading…</string>
     <string name="cloud_upload_settings_header">Upload settings</string>
     <string name="cloud_dedup_header">De-duplication</string>
     <string name="cloud_find_duplicates">Find duplicates</string>
@@ -1268,7 +1268,7 @@
     <string name="cloud_free_space_6m">6 months</string>
     <string name="cloud_free_space_1y">1 year</string>
     <string name="cloud_free_space_scan">Scan for backed-up items</string>
-    <string name="cloud_free_space_scanning">Scanningâ€¦</string>
+    <string name="cloud_free_space_scanning">Scanning…</string>
     <string name="cloud_free_space_remove_count">Remove %1$d local copies</string>
     <!-- Memories -->
     <string name="cloud_memories">Memories</string>
@@ -1362,8 +1362,8 @@
     <string name="cloud_upload_failed_count">%1$d failed</string>
     <string name="cloud_upload_item_done">Completed</string>
     <string name="cloud_upload_item_failed">Failed</string>
-    <string name="cloud_upload_item_uploading">Uploadingâ€¦</string>
-    <string name="cloud_upload_item_pending">Waitingâ€¦</string>
+    <string name="cloud_upload_item_uploading">Uploading…</string>
+    <string name="cloud_upload_item_pending">Waiting…</string>
     <!-- Person birthday -->
     <string name="cloud_person_add_birthday">Add a birthday</string>
     <string name="cloud_person_edit_birthday">Edit birthday</string>

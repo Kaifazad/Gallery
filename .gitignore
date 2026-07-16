@@ -21,4 +21,5 @@ app/universalNoML/
 # Signing material (PQC hybrid signing, #901) — never commit
 new_release.jks
 *.lineage
+*.keystore*.jks
 *.keystore
