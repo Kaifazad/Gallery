@@ -224,7 +224,9 @@ fun MosaicPinchZoomLayout(
                     scaleY = scale
                 }
         ) {
-            content(state.currentColumns)
+            androidx.compose.runtime.key(state.currentColumns) {
+                content(state.currentColumns)
+            }
         }
 
         MosaicZoomIndicator(

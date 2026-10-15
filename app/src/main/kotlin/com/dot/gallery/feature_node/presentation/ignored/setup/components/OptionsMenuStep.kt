@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.feature_node.presentation.ignored.setup.components
+package com.dot.gallery.feature_node.presentation.ignored.setup.components
 
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -40,9 +40,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
 import com.dot.gallery.R
+import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import com.dot.gallery.feature_node.domain.model.Album
 import com.dot.gallery.feature_node.domain.model.AlbumState
 import com.dot.gallery.feature_node.domain.model.IgnoredAlbum
@@ -52,7 +51,6 @@ import com.dot.gallery.ui.core.icons.RegularExpression
 import com.dot.gallery.feature_node.presentation.common.components.OptionItem as OptionItemData
 import com.dot.gallery.ui.core.Icons as GalleryIcons
 
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun OptionsMenuStep(
     ignoredAlbum: IgnoredAlbum,
@@ -157,7 +155,6 @@ fun OptionsMenuStep(
 }
 
 
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun IgnoredAlbumThumbnail(
     primaryAlbum: Album?,
@@ -167,6 +164,7 @@ fun IgnoredAlbumThumbnail(
     matchedCount: Int,
     modifier: Modifier = Modifier
 ) {
+    val renderer = LocalMediaImageRenderer.current
     Box(
         modifier = modifier.size(128.dp),
         contentAlignment = Alignment.Center
@@ -180,7 +178,7 @@ fun IgnoredAlbumThumbnail(
                     .clip(RoundedCornerShape(12.dp))
                     .background(MaterialTheme.colorScheme.surfaceContainerHighest)
             ) {
-                GlideImage(
+                renderer.RenderImage(
                     model = secondaryAlbum.uri,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
@@ -199,7 +197,7 @@ fun IgnoredAlbumThumbnail(
                     .clip(RoundedCornerShape(12.dp))
                     .background(MaterialTheme.colorScheme.surfaceContainerHighest)
             ) {
-                GlideImage(
+                renderer.RenderImage(
                     model = primaryAlbum.uri,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
@@ -234,7 +232,7 @@ fun IgnoredAlbumThumbnail(
             ) {
                 when {
                     primaryAlbum != null -> {
-                        GlideImage(
+                        renderer.RenderImage(
                             model = primaryAlbum.uri,
                             contentDescription = null,
                             contentScale = ContentScale.Crop,

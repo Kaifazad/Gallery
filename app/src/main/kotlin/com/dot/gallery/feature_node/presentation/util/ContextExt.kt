@@ -21,6 +21,7 @@ import android.os.Build
 import android.provider.MediaStore
 import android.provider.Settings
 import android.view.HapticFeedbackConstants
+import com.dot.gallery.core.util.VibratorHelper
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
@@ -298,12 +299,14 @@ class FeedbackManager(private val view: View, scope: CoroutineScope) {
 
     fun vibrate() {
         if (isAvailable) {
+            VibratorHelper.vibrate(view.context)
             view.reallyPerformHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         }
     }
 
     fun vibrateStrong() {
         if (isAvailable) {
+            VibratorHelper.vibrateHeavy(view.context)
             view.reallyPerformHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         }
     }

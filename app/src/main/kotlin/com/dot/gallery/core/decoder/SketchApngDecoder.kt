@@ -109,7 +109,7 @@ class SketchApngDecoder(
                 image = drawable.asImage(),
                 imageInfo = imageInfo,
                 dataFrom = dataSource.dataFrom,
-                resize = requestContext.computeResize(Size(imageInfo!!.width, imageInfo!!.height)),
+                resize = requestContext.computeResize(Size(imageInfo.width, imageInfo.height)),
                 transformeds = null,
                 extras = null,
             )
@@ -130,7 +130,7 @@ class SketchApngDecoder(
             }
         }
 
-        val imageSize = Size(imageInfo!!.width, imageInfo!!.height)
+        val imageSize = Size(imageInfo.width, imageInfo.height)
         val resize = requestContext.computeResize(imageSize)
 
         return ImageData(

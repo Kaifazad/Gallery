@@ -1,13 +1,12 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
 
 package com.dot.gallery.core.presentation.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.rounded.Close
@@ -40,22 +39,18 @@ fun NavigationButton(
         else selector::clearSelection
     val icon = if (isChildRoute && !isSelectionActive) Icons.AutoMirrored.Filled.ArrowBack
     else Icons.Rounded.Close
+
     if (isChildRoute || isSelectionActive || alwaysGoBack) {
         IconButton(
-            modifier = Modifier
-                .padding(horizontal = 8.dp)
-                .background(
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                    shape = CircleShape
-                ),
+            modifier = Modifier.padding(start = 4.dp),
             onClick = onClick
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = stringResource(R.string.back_cd),
-                tint = MaterialTheme.colorScheme.onSurface
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(24.dp)
             )
         }
     }
 }
-

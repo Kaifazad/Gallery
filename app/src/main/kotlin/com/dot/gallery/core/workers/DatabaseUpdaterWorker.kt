@@ -39,19 +39,19 @@ fun WorkManager.updateDatabase() {
         .setConstraints(constraints)
         .build()
 
-    val metadataWork = OneTimeWorkRequestBuilder<MetadataCollectionWorker>()
-        .setConstraints(constraints)
-        .apply {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
-            }
-        }
-        .addTag("MetadataCollection")
-        .build()
-
-
     enqueueUniqueWork("DatabaseUpdaterWorker", workPolicy, databaseUpdaterWork)
-    enqueueUniqueWork("MetadataCollection", workPolicy, metadataWork)
+    if (com.dot.gallery.BuildConfig.ENABLE_INDEXING) {
+        val metadataWork = OneTimeWorkRequestBuilder<MetadataCollectionWorker>()
+            .setConstraints(constraints)
+            .apply {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+                }
+            }
+            .addTag("MetadataCollection")
+            .build()
+        enqueueUniqueWork("MetadataCollection", workPolicy, metadataWork)
+    }
 }
 
 @HiltWorker

@@ -418,6 +418,7 @@ class MediaDistributorImpl @Inject constructor(
             val shouldMerge = values[8] as Boolean
             @Suppress("UNCHECKED_CAST")
             val mergedSubfolders = values[9] as List<MergedSubfolderAlbum>
+            @Suppress("UNCHECKED_CAST")
             val collections = values[10] as List<CollectionWithCount>
             @Suppress("UNCHECKED_CAST")
             val collectionAlbumIds = values[11] as Set<Long>

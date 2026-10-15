@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -23,20 +23,23 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.FilterList
 import androidx.compose.material3.Badge
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -58,9 +61,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dot.gallery.feature_node.presentation.common.components.GridPinchZoomLayout
@@ -74,7 +81,6 @@ import com.dot.gallery.core.LocalMediaSelector
 import com.dot.gallery.BuildConfig
 import com.dot.gallery.R
 import com.dot.gallery.core.Settings
-import com.dot.gallery.core.Settings.Misc.rememberAutoHideSearchBar
 import com.dot.gallery.core.Settings.Misc.rememberGridSize
 import com.dot.gallery.core.Settings.Misc.rememberLastSeenVersion
 import com.dot.gallery.core.Settings.Misc.rememberMosaicGridSize
@@ -106,13 +112,17 @@ import com.dot.gallery.feature_node.presentation.common.components.rememberMosai
 import com.dot.gallery.feature_node.presentation.common.components.rememberStickyHeaderItem
 
 import com.dot.gallery.feature_node.presentation.mediaview.rememberedDerivedState
-import com.dot.gallery.feature_node.presentation.search.MainSearchBar
 import com.dot.gallery.feature_node.presentation.photos.components.PhotosFilterSheet
 import com.dot.gallery.feature_node.presentation.photos.components.PhotosNavActions
 import com.dot.gallery.feature_node.presentation.util.LocalHazeState
 import com.dot.gallery.feature_node.presentation.util.Screen
 import com.dot.gallery.feature_node.presentation.util.rememberAppBottomSheetState
 import com.dot.gallery.feature_node.presentation.util.rememberBottomBarInset
+import com.dot.gallery.ui.core.Icons as GalleryIcons
+import com.dot.gallery.ui.core.icons.SortMinimal
+import com.dot.gallery.ui.theme.isDarkTheme
+import dev.chrisbanes.haze.LocalHazeStyle
+import dev.chrisbanes.haze.hazeEffect
 import com.dot.gallery.feature_node.presentation.util.roundSpToPx
 import com.dot.gallery.feature_node.presentation.util.selectedMedia
 import kotlinx.coroutines.Dispatchers
@@ -131,7 +141,6 @@ fun PhotosScreen(
     sharedTransitionScope: SharedTransitionScope,
     animatedContentScope: AnimatedContentScope,
 ) {
-    var canScroll by rememberSaveable { mutableStateOf(true) }
     var lastCellIndex by rememberGridSize()
     val photosLayoutType by rememberPhotosLayoutType()
     val photosGroupByDate by rememberPhotosGroupByDate()
@@ -213,67 +222,67 @@ fun PhotosScreen(
     val selectionState = selector.isSelectionActive.collectAsStateWithLifecycle()
     val selectedMedia = selector.selectedMedia.collectAsStateWithLifecycle()
 
-    val dpCacheWindow = remember { LazyLayoutCacheWindow(aheadFraction = 2f, behindFraction = 2f) }
     val pinchState = rememberGridPinchZoomState(
         cellsList = cellsList,
         initialCellsIndex = lastCellIndex,
-        gridState = rememberLazyGridState(
-            cacheWindow = dpCacheWindow
-        )
+        gridState = rememberLazyGridState()
     )
 
+    val canScroll by remember {
+        derivedStateOf { !pinchState.isZooming }
+    }
+
     LaunchedEffect(pinchState.isZooming) {
-        withContext(Dispatchers.IO) {
-            canScroll = !pinchState.isZooming
-            lastCellIndex = cellsList.indexOf(pinchState.currentCells)
-        }
+        lastCellIndex = cellsList.indexOf(pinchState.currentCells)
     }
 
     LaunchedEffect(selectionState.value) {
         eventHandler.toggleNavigationBar(!selectionState.value)
     }
 
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(
+        state = rememberTopAppBarState()
+    )
+
     Box(
         modifier = Modifier
+            .fillMaxSize()
             .padding(
                 start = paddingValues.calculateStartPadding(LocalLayoutDirection.current),
                 end = paddingValues.calculateEndPadding(LocalLayoutDirection.current)
             )
     ) {
         Scaffold(
+            modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
             topBar = {
                 val showFilterButton by rememberShowFilterButton()
-                MainSearchBar(
-                    isScrolling = isScrolling,
-                    sharedTransitionScope = sharedTransitionScope,
-                    animatedContentScope = animatedContentScope,
-                    menuItems = { PhotosNavActions() },
-                    searchBarTrailingIcon = if (showFilterButton) {
-                        {
-                            Box {
-                                IconButton(
-                                    onClick = {
-                                        refreshScope.launch { filterSheetState.show() }
-                                    }
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.FilterList,
-                                        contentDescription = stringResource(R.string.filter),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                                if (photosFilter.isActive) {
-                                    Badge(
-                                        modifier = Modifier
-                                            .align(Alignment.TopEnd)
-                                            .padding(4.dp),
-                                        containerColor = MaterialTheme.colorScheme.primary,
-                                        contentColor = MaterialTheme.colorScheme.onPrimary
-                                    )
-                                }
+                TopAppBar(
+                    modifier = Modifier.hazeEffect(
+                        state = LocalHazeState.current,
+                        style = LocalHazeStyle.current
+                    ),
+                    title = {
+                        Text(
+                            text = stringResource(R.string.app_name),
+                            style = MaterialTheme.typography.titleLarge.copy(
+                                fontWeight = FontWeight.Bold
+                            )
+                        )
+                    },
+                    actions = {
+                        PhotosNavActions(
+                            showFilterButton = showFilterButton,
+                            isFilterActive = photosFilter.isActive,
+                            onFilterClick = {
+                                refreshScope.launch { filterSheetState.show() }
                             }
-                        }
-                    } else null,
+                        )
+                    },
+                    scrollBehavior = scrollBehavior,
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color.Transparent,
+                        scrolledContainerColor = MaterialTheme.colorScheme.surface,
+                    ),
                 )
             }
         ) { it ->
@@ -286,9 +295,7 @@ fun PhotosScreen(
                 var lastMosaicCellIndex by rememberMosaicGridSize()
                 val mosaicPinchState = rememberMosaicPinchZoomState(
                     initialColumnsIndex = lastMosaicCellIndex,
-                    gridState = rememberLazyGridState(
-                        cacheWindow = dpCacheWindow
-                    )
+                    gridState = rememberLazyGridState()
                 )
                 val mosaicGridState = mosaicPinchState.gridState
 
@@ -309,7 +316,7 @@ fun PhotosScreen(
                 val mosaicPaddingValues = remember(bottomBarInset, it) {
                     PaddingValues(
                         top = it.calculateTopPadding(),
-                        bottom = bottomBarInset + 128.dp
+                        bottom = bottomBarInset + 88.dp
                     )
                 }
                 val stickyHeaderItem by rememberStickyHeaderItem(
@@ -317,33 +324,11 @@ fun PhotosScreen(
                     mediaState = filteredMediaState
                 )
 
-                val hideSearchBarSetting by rememberAutoHideSearchBar()
-                val searchBarPaddingTop = remember(paddingValues) {
-                    paddingValues.calculateTopPadding()
-                }
-                val searchBarPadding by animateDpAsState(
-                    targetValue = remember(
-                        isScrolling.value,
-                        searchBarPaddingTop,
-                        hideSearchBarSetting
-                    ) {
-                        if (!isScrolling.value || !hideSearchBarSetting) {
-                            SearchBarDefaults.InputFieldHeight + searchBarPaddingTop + 8.dp
-                        } else searchBarPaddingTop
-                    },
-                    label = "mosaicSearchBarPadding"
-                )
-
-                val density = LocalDensity.current
-                val searchBarPaddingPx by remember(density, searchBarPadding) {
-                    derivedStateOf { with(density) { searchBarPadding.roundToPx() } }
-                }
-
                 StickyHeaderGrid(
                     state = mosaicGridState,
                     modifier = Modifier.fillMaxSize(),
                     headerMatcher = { item -> item.key.isHeaderKey || item.key.isIgnoredKey },
-                    searchBarOffset = { 28.roundSpToPx(density) + searchBarPaddingPx },
+                    searchBarOffset = { 0 },
                     toolbarOffset = { 0 },
                     stickyHeader = {
                         val show by remember {
@@ -379,8 +364,7 @@ fun PhotosScreen(
                                             )
                                         )
                                     )
-                                    .padding(horizontal = 16.dp)
-                                    .padding(top = 24.dp + searchBarPadding, bottom = 24.dp)
+                                    .padding(horizontal = 16.dp, vertical = 24.dp)
                                     .fillMaxWidth()
                             )
                         }
@@ -403,9 +387,7 @@ fun PhotosScreen(
                         ),
                         headers = headers,
                         state = mosaicGridState,
-                        snapScrollOffset = remember(density, searchBarPaddingPx) {
-                            with(density) { 80.dp.roundToPx() } - (28.roundSpToPx(density) + searchBarPaddingPx)
-                        },
+                        snapScrollOffset = 0,
                     ) {
                         MosaicMediaGrid(
                             modifier = Modifier,
@@ -443,13 +425,12 @@ fun PhotosScreen(
                         paddingValues = remember(bottomBarInset, it) {
                             PaddingValues(
                                 top = it.calculateTopPadding(),
-                                bottom = bottomBarInset + 128.dp
+                                bottom = bottomBarInset + 88.dp
                             )
                         },
-                        searchBarPaddingTop = remember(paddingValues) {
-                            paddingValues.calculateTopPadding()
-                        },
-                        showSearchBar = true,
+                        searchBarPaddingTop = 0.dp,
+                        showSearchBar = false,
+                        hasToolbarOffset = false,
                         allowSelection = true,
                         canScroll = canScroll,
                         allowHeaders = photosGroupByDate,

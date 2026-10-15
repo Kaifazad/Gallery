@@ -7,6 +7,13 @@ package com.dot.gallery.core.presentation.components
 
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -85,23 +92,14 @@ import com.dot.gallery.feature_node.presentation.albumphotos.AlbumPhotosScreen
 import com.dot.gallery.feature_node.presentation.collection.CollectionViewModel
 import com.dot.gallery.feature_node.presentation.collection.CollectionAlbumSelectorScreen
 import com.dot.gallery.feature_node.presentation.collection.CollectionViewScreen
-import com.dot.gallery.feature_node.presentation.dateformat.DateFormatScreen
 import com.dot.gallery.feature_node.presentation.exif.MetadataViewScreen
 import com.dot.gallery.feature_node.presentation.exif.MetadataViewViewModel
 import com.dot.gallery.feature_node.presentation.favorites.FavoriteScreen
 import com.dot.gallery.feature_node.presentation.ignored.IgnoredScreen
-import com.dot.gallery.feature_node.presentation.location.LocationPhotosScreen
-import com.dot.gallery.feature_node.presentation.location.LocationsViewModel
 import com.dot.gallery.feature_node.presentation.mediaview.MediaViewScreenRoute
 import com.dot.gallery.feature_node.presentation.mediaview.rememberedDerivedState
-import com.dot.gallery.feature_node.presentation.search.SearchScreen
-import com.dot.gallery.feature_node.presentation.search.SearchViewModel
 import com.dot.gallery.feature_node.presentation.settings.SettingsScreen
 import com.dot.gallery.feature_node.presentation.settings.AboutScreen
-import com.dot.gallery.feature_node.presentation.settings.UpdatesScreen
-import com.dot.gallery.feature_node.presentation.settings.BugReportScreen
-import com.dot.gallery.feature_node.presentation.settings.PrivacyPolicyScreen
-import com.dot.gallery.feature_node.presentation.settings.WidgetScreen
 import com.dot.gallery.feature_node.presentation.settings.subsettings.ColorPaletteScreen
 
 import com.dot.gallery.feature_node.presentation.settings.subsettings.SettingsGeneralScreen
@@ -221,8 +219,6 @@ fun NavigationComp(
     LaunchedEffect(groupPhotosByYear) {
         navViewModel.updateGroupByYear(groupPhotosByYear)
     }
-
-    val searchViewModel = hiltViewModel<SearchViewModel>()
     SharedTransitionLayout {
         NavHost(
             navController = navController,
@@ -244,7 +240,35 @@ fun NavigationComp(
                 }
             }
             composable(
-                route = Screen.PhotosScreen()
+                route = Screen.PhotosScreen(),
+                enterTransition = {
+                    if (initialState.destination.route == Screen.AlbumsScreen()) {
+                        slideInHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) { -it / 6 } + fadeIn(tween(200))
+                    } else {
+                        navigateInAnimation
+                    }
+                },
+                exitTransition = {
+                    if (targetState.destination.route == Screen.AlbumsScreen()) {
+                        slideOutHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) { -it / 6 } + fadeOut(tween(180))
+                    } else {
+                        navigateUpAnimation
+                    }
+                },
+                popEnterTransition = {
+                    if (initialState.destination.route == Screen.AlbumsScreen()) {
+                        slideInHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) { -it / 6 } + fadeIn(tween(200))
+                    } else {
+                        navigateInAnimation
+                    }
+                },
+                popExitTransition = {
+                    if (targetState.destination.route == Screen.AlbumsScreen()) {
+                        slideOutHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) { -it / 6 } + fadeOut(tween(180))
+                    } else {
+                        navigateUpAnimation
+                    }
+                }
             ) {
                 PhotosScreen(
                     paddingValues = paddingValues,
@@ -284,7 +308,35 @@ fun NavigationComp(
             }
 
             composable(
-                route = Screen.AlbumsScreen()
+                route = Screen.AlbumsScreen(),
+                enterTransition = {
+                    if (initialState.destination.route == Screen.PhotosScreen()) {
+                        slideInHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) { it / 6 } + fadeIn(tween(200))
+                    } else {
+                        navigateInAnimation
+                    }
+                },
+                exitTransition = {
+                    if (targetState.destination.route == Screen.PhotosScreen()) {
+                        slideOutHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) { it / 6 } + fadeOut(tween(180))
+                    } else {
+                        navigateUpAnimation
+                    }
+                },
+                popEnterTransition = {
+                    if (initialState.destination.route == Screen.PhotosScreen()) {
+                        slideInHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) { it / 6 } + fadeIn(tween(200))
+                    } else {
+                        navigateInAnimation
+                    }
+                },
+                popExitTransition = {
+                    if (targetState.destination.route == Screen.PhotosScreen()) {
+                        slideOutHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) { it / 6 } + fadeOut(tween(180))
+                    } else {
+                        navigateUpAnimation
+                    }
+                }
             ) {
                 val albumsViewModel = hiltViewModel<AlbumsViewModel>()
                 val albumSectionsEnabled by Settings.Album.rememberAlbumSectionsEnabled()
@@ -773,34 +825,6 @@ fun NavigationComp(
                 )
             }
             composable(
-                route = Screen.MediaViewScreen.idAndQuery(),
-                arguments = listOf(
-                    navArgument(name = "mediaId") {
-                        type = NavType.LongType
-                        defaultValue = -1
-                    }
-                )
-            ) { backStackEntry ->
-                val mediaId: Long = remember(backStackEntry) {
-                    backStackEntry.arguments?.getLong("mediaId") ?: -1
-                }
-                val searchResultsState =
-                    searchViewModel.searchResultsState.collectAsStateWithLifecycle()
-                val mediaState =
-                    remember(searchResultsState.value) { mutableStateOf(searchResultsState.value.results) }
-                MediaViewScreenRoute(
-                    toggleRotate = toggleRotate,
-                    paddingValues = paddingValues,
-                    mediaId = mediaId,
-                    mediaState = mediaState,
-                    metadataState = metadataState,
-                    albumsState = albumsState,
-                    vaultState = vaultState,
-                    sharedTransitionScope = this@SharedTransitionLayout,
-                    animatedContentScope = this
-                )
-            }
-            composable(
                 route = Screen.SettingsScreen()
             ) {
                 SettingsScreen()
@@ -809,26 +833,6 @@ fun NavigationComp(
                 route = Screen.AboutScreen()
             ) {
                 AboutScreen(onBackClick = { navController.navigateUp() })
-            }
-            composable(
-                route = Screen.UpdatesScreen()
-            ) {
-                UpdatesScreen()
-            }
-            composable(
-                route = Screen.BugReportScreen()
-            ) {
-                BugReportScreen()
-            }
-            composable(
-                route = Screen.PrivacyPolicyScreen()
-            ) {
-                PrivacyPolicyScreen()
-            }
-            composable(
-                route = Screen.WidgetScreen()
-            ) {
-                WidgetScreen()
             }
             composable(
                 route = Screen.IgnoredScreen()
@@ -949,9 +953,6 @@ fun NavigationComp(
                 )
             }
 
-            composable(Screen.DateFormatScreen()) {
-                DateFormatScreen()
-            }
             composable(Screen.ColorPaletteScreen()) {
                 ColorPaletteScreen()
             }
@@ -980,47 +981,6 @@ fun NavigationComp(
             }
 
 
-            composable(Screen.SearchScreen()) {
-                SearchScreen(
-                    viewModel = searchViewModel,
-                    isScrolling = isScrolling,
-                    sharedTransitionScope = this@SharedTransitionLayout,
-                    animatedContentScope = this
-                )
-            }
-
-
-            composable(Screen.LocationPhotosScreen.location()) { backStackEntry ->
-                val gpsLocationNameCity: String = remember(backStackEntry) {
-                    backStackEntry.arguments?.getString("gpsLocationNameCity", "null").toString()
-                }
-                val gpsLocationNameCountry: String = remember(backStackEntry) {
-                    backStackEntry.arguments?.getString("gpsLocationNameCountry", "null").toString()
-                }
-
-                val locationsViewModel =
-                    hiltViewModel<LocationsViewModel, LocationsViewModel.Factory>(
-                        key = "LocationViewModel",
-                        creationCallback = { factory ->
-                            factory.create(gpsLocationNameCity, gpsLocationNameCountry)
-                        }
-                    )
-                val mediaState = locationsViewModel.mediaState.collectAsStateWithLifecycle()
-                val latestGeoMedia by locationsViewModel.latestGeoMedia.collectAsStateWithLifecycle()
-
-                LocationPhotosScreen(
-                    gpsLocationNameCity = gpsLocationNameCity,
-                    gpsLocationNameCountry = gpsLocationNameCountry,
-                    mediaState = mediaState,
-                    latestGeoMedia = latestGeoMedia,
-                    metadataState = metadataState,
-                    paddingValues = paddingValues,
-                    isScrolling = isScrolling,
-                    sharedTransitionScope = this@SharedTransitionLayout,
-                    animatedContentScope = this
-                )
-            }
-
             composable(
                 route = Screen.MetadataViewScreen.uriAndType(),
                 arguments = listOf(
@@ -1047,44 +1007,6 @@ fun NavigationComp(
                 }
                 MetadataViewScreen(
                     state = metadataViewState
-                )
-            }
-
-            composable(Screen.MediaViewScreen.idAndLocation()) { backStackEntry ->
-                val mediaId: Long = remember(backStackEntry) {
-                    backStackEntry.arguments?.getString("mediaId")?.toLongOrNull() ?: -1
-                }
-                val gpsLocationNameCity: String = remember(backStackEntry) {
-                    backStackEntry.arguments?.getString("gpsLocationNameCity", "null").toString()
-                }
-                val gpsLocationNameCountry: String = remember(backStackEntry) {
-                    backStackEntry.arguments?.getString("gpsLocationNameCountry", "null").toString()
-                }
-                val parentEntry = remember(backStackEntry) {
-                    navController.getBackStackEntry(Screen.LocationPhotosScreen.location())
-                }
-
-                val locationsViewModel =
-                    hiltViewModel<LocationsViewModel, LocationsViewModel.Factory>(
-                        viewModelStoreOwner = parentEntry,
-                        key = "LocationViewModel",
-                        creationCallback = { factory ->
-                            factory.create(gpsLocationNameCity, gpsLocationNameCountry)
-                        }
-                    )
-                val mediaState = locationsViewModel.mediaState.collectAsStateWithLifecycle()
-
-                MediaViewScreenRoute(
-                    toggleRotate = toggleRotate,
-                    paddingValues = paddingValues,
-                    mediaId = mediaId,
-                    mediaState = mediaState,
-                    metadataState = metadataState,
-                    albumsState = albumsState,
-                    vaultState = vaultState,
-                    target = "location_${gpsLocationNameCity}_$gpsLocationNameCountry",
-                    sharedTransitionScope = this@SharedTransitionLayout,
-                    animatedContentScope = this
                 )
             }
 

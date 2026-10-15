@@ -2,9 +2,8 @@ package com.dot.gallery.core.presentation.components
 
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
@@ -23,23 +22,21 @@ import com.dot.gallery.feature_node.presentation.util.printError
 @Composable
 fun NavigationBackButton(
     modifier: Modifier = Modifier,
-    paddingModifier: Modifier = Modifier.padding(horizontal = 8.dp),
+    paddingModifier: Modifier = Modifier.padding(start = 4.dp),
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowBack,
     contentDescription: String = stringResource(R.string.back_cd),
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
+    containerColor: Color? = null,
     containerModifier: Modifier = Modifier,
     forcedAction: (() -> Unit)? = null
 ) {
     val eventHandler = LocalEventHandler.current
     val activity = LocalActivity.current
+
     IconButton(
         modifier = modifier
             .then(paddingModifier)
             .then(containerModifier)
-            .background(
-                color = containerColor,
-                shape = CircleShape
-            ),
+            .size(40.dp),
         onClick = {
             runCatching {
                 (activity as ComponentActivity).onBackPressedDispatcher.onBackPressed()
@@ -53,7 +50,8 @@ fun NavigationBackButton(
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
-            tint = MaterialTheme.colorScheme.onSurface
+            tint = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.size(24.dp)
         )
     }
 }

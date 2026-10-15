@@ -2,19 +2,10 @@ package com.dot.gallery.core.util
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
-import com.dot.gallery.core.Settings
-import android.graphics.drawable.Drawable
-import android.graphics.drawable.ColorDrawable
-import androidx.core.graphics.drawable.toDrawable
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
-import com.bumptech.glide.integration.compose.placeholder
-import com.bumptech.glide.load.engine.DiskCacheStrategy
-import com.bumptech.glide.load.resource.gif.GifDrawable
-import com.bumptech.glide.signature.ObjectKey
 import com.dot.gallery.core.LocalEventHandler
 import com.dot.gallery.core.LocalMediaDistributor
 import com.dot.gallery.core.LocalMediaHandler
@@ -22,28 +13,26 @@ import com.dot.gallery.core.LocalMediaSelector
 import com.dot.gallery.core.MediaDistributor
 import com.dot.gallery.core.MediaHandler
 import com.dot.gallery.core.MediaSelector
+import com.dot.gallery.core.Settings
 import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import com.dot.gallery.core.presentation.components.MediaImageRenderer
+import com.dot.gallery.feature_node.domain.model.Media
 import com.dot.gallery.feature_node.domain.util.EventHandler
+import com.dot.gallery.feature_node.domain.util.isEncrypted
+import com.github.panpf.sketch.AsyncImage
+import com.github.panpf.sketch.request.ComposableImageRequest
+import com.github.panpf.sketch.request.disallowAnimatedImage
+import com.github.panpf.sketch.resize.Precision
+import com.github.panpf.sketch.resize.Scale
+
+val LocalAllowGifAnimation = compositionLocalOf { true }
+val LocalSharedElementsEnabled = compositionLocalOf { true }
 
 /**
- * Software-decoded image formats with no hardware decoder. They are expensive to decode, so the
- * photos renderer avoids the extra 0.4x thumbnail pass for them (which would decode twice).
+ * Default [MediaImageRenderer] using Sketch 4 with high-performance caching,
+ * downsampling, animation control, and encrypted vault support.
  */
-private val HEAVY_CODEC_EXTENSIONS = listOf(
-    ".heic", ".heif", ".avif", ".avis", ".jxl", ".tiff", ".tif", ".psd", ".jp2", ".j2k"
-)
-
-/**
- * Default [MediaImageRenderer] that uses GlideImage with full caching,
- * thumbnail generation, GIF animation, and cache-invalidation signatures.
- *
- * GIF thumbnail animation is controlled by the [Settings.Misc.rememberAllowGifAnimation]
- * preference. The [signature] parameter (typically the Media or Album object) is used both
- * for Glide cache invalidation and for GIF filename detection via `toString()`.
- */
-@OptIn(ExperimentalGlideComposeApi::class)
-val GlideMediaImageRenderer = object : MediaImageRenderer {
+val SketchMediaImageRenderer = object : MediaImageRenderer {
     @Composable
     override fun RenderImage(
         modifier: Modifier,
@@ -52,38 +41,28 @@ val GlideMediaImageRenderer = object : MediaImageRenderer {
         contentDescription: String?,
         signature: Any?
     ) {
-        val allowGifAnimation by Settings.Misc.rememberAllowGifAnimation()
-        val signatureStr = signature?.toString() ?: ""
-        val isGif = allowGifAnimation && signatureStr.contains(".gif", ignoreCase = true)
-        val isAnimatable = allowGifAnimation && (
-            signatureStr.contains(".avif", ignoreCase = true) ||
-            signatureStr.contains(".apng", ignoreCase = true)
-        )
-        // Heavy software codecs (no hardware decode) are expensive to decode. The default 0.4x
-        // thumbnail pass would decode them twice; skip it so they load closer to PNG speed.
-        val isHeavyCodec = HEAVY_CODEC_EXTENSIONS.any { signatureStr.contains(it, ignoreCase = true) }
-        GlideImage(
-            modifier = modifier,
-            model = model,
+        val allowGifAnimation = LocalAllowGifAnimation.current
+        val modelStr = model?.toString() ?: ""
+        val mimeType = (signature as? Media)?.mimeType
+        val isEncrypted = (signature as? Media)?.isEncrypted == true
+        val idLessKey = (signature as? Media)?.idLessKey
+
+        AsyncImage(
+            request = ComposableImageRequest(modelStr) {
+                resize(width = 512, height = 512, precision = Precision.LESS_PIXELS)
+                scale(Scale.CENTER_CROP)
+                crossfade(false)
+                disallowAnimatedImage(!allowGifAnimation)
+                if (mimeType != null) {
+                    setExtra("realMimeType", mimeType)
+                }
+                if (isEncrypted && idLessKey != null) {
+                    setExtra("mediaKeyPreviewEnc", idLessKey)
+                }
+            },
             contentDescription = contentDescription,
             contentScale = contentScale,
-            loading = placeholder(0x4D444444.toDrawable()),
-            failure = placeholder(0x33444444.toDrawable()),
-            requestBuilderTransform = {
-                var request = it.centerCrop().diskCacheStrategy(DiskCacheStrategy.ALL)
-                if (!isHeavyCodec) {
-                    request = request.thumbnail(request.clone().sizeMultiplier(0.4f))
-                }
-                if (signature != null) {
-                    request = request.signature(ObjectKey(signatureStr))
-                }
-                if (isGif) {
-                    request = request.decode(GifDrawable::class.java)
-                } else if (isAnimatable) {
-                    request = request.decode(Drawable::class.java)
-                }
-                request
-            }
+            modifier = modifier
         )
     }
 }
@@ -94,13 +73,20 @@ fun SetupMediaProviders(
     mediaDistributor: MediaDistributor,
     mediaHandler: MediaHandler,
     mediaSelector: MediaSelector,
-    mediaImageRenderer: MediaImageRenderer = GlideMediaImageRenderer,
+    mediaImageRenderer: MediaImageRenderer = SketchMediaImageRenderer,
     content: @Composable () -> Unit
-) = CompositionLocalProvider(
-    LocalEventHandler provides eventHandler,
-    LocalMediaDistributor provides mediaDistributor,
-    LocalMediaHandler provides mediaHandler,
-    LocalMediaSelector provides mediaSelector,
-    LocalMediaImageRenderer provides mediaImageRenderer,
-    content = content
-)
+) {
+    val allowGifAnimation by Settings.Misc.rememberAllowGifAnimation()
+    val sharedElementsEnabled by Settings.Misc.rememberSharedElements()
+
+    CompositionLocalProvider(
+        LocalEventHandler provides eventHandler,
+        LocalMediaDistributor provides mediaDistributor,
+        LocalMediaHandler provides mediaHandler,
+        LocalMediaSelector provides mediaSelector,
+        LocalMediaImageRenderer provides mediaImageRenderer,
+        LocalAllowGifAnimation provides allowGifAnimation,
+        LocalSharedElementsEnabled provides sharedElementsEnabled,
+        content = content
+    )
+}

@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.feature_node.presentation.ignored
+package com.dot.gallery.feature_node.presentation.ignored
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
@@ -18,10 +18,10 @@ import androidx.compose.material.icons.rounded.DisabledVisible
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
@@ -101,11 +101,11 @@ fun IgnoredContent(
     onAlbumClick: (IgnoredAlbum) -> Unit
 ) {
     val scrollBehavior =
-        TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
+        TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     val resources = LocalResources.current
     Scaffold(
         topBar = {
-            LargeTopAppBar(
+            TopAppBar(
                 title = {
                     Text(text = stringResource(R.string.ignored_albums), fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
                 },

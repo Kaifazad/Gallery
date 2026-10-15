@@ -87,12 +87,17 @@ class IsolatedDecoderService : Service() {
         val targetH = input.getInt(KEY_TARGET_HEIGHT, 0)
         val byteCount = input.getInt(KEY_BYTE_COUNT, 0)
 
-        // Read encoded bytes from shared memory
-        val inputBuffer = inputShm.mapReadOnly()
-        val encodedBytes = ByteArray(byteCount)
-        inputBuffer.get(encodedBytes)
-        SharedMemory.unmap(inputBuffer)
-        inputShm.close()
+        // Read encoded bytes from shared memory safely
+        val encodedBytes = try {
+            val inputBuffer = inputShm.mapReadOnly()
+            try {
+                ByteArray(byteCount).also { inputBuffer.get(it) }
+            } finally {
+                SharedMemory.unmap(inputBuffer)
+            }
+        } finally {
+            inputShm.close()
+        }
 
         // Decode based on mime type
         val bitmap = when {

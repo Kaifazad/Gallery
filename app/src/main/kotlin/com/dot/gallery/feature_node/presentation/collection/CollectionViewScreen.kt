@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -12,7 +12,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
 import androidx.compose.material.icons.Icons
@@ -20,11 +24,13 @@ import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
+import androidx.compose.ui.draw.clip
+import com.dot.gallery.ui.theme.isDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -111,10 +117,9 @@ fun CollectionViewScreen(
 
     var albumMediaSort by rememberAlbumMediaSort()
 
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(
         state = rememberTopAppBarState(),
-        canScroll = { canScroll },
-        flingAnimationSpec = null
+        canScroll = { canScroll }
     )
 
     val dpCacheWindow = LazyLayoutCacheWindow(ahead = 200.dp, behind = 100.dp)
@@ -143,7 +148,11 @@ fun CollectionViewScreen(
         Scaffold(
             modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
             topBar = {
-                LargeTopAppBar(
+                val isDark = isDarkTheme()
+                val surfaceContainer = if (isDark) androidx.compose.ui.graphics.Color(0xFF1C1C1C) else androidx.compose.ui.graphics.Color(0xFFF2F2F2)
+                val borderColor = if (isDark) androidx.compose.ui.graphics.Color(0xFF282828) else androidx.compose.ui.graphics.Color(0xFFE8E8E8)
+
+                TopAppBar(
                     modifier = Modifier.hazeEffect(
                         state = LocalHazeState.current,
                         style = LocalHazeStyle.current
@@ -159,10 +168,19 @@ fun CollectionViewScreen(
                     },
                     actions = {
                         if (onEditAlbums != null) {
-                            IconButton(onClick = onEditAlbums) {
+                            IconButton(
+                                modifier = Modifier
+                                    .size(42.dp)
+                                    .clip(CircleShape)
+                                    .background(surfaceContainer)
+                                    .border(1.dp, borderColor, CircleShape),
+                                onClick = onEditAlbums
+                            ) {
                                 Icon(
                                     imageVector = Icons.Rounded.Edit,
-                                    contentDescription = stringResource(R.string.edit)
+                                    contentDescription = stringResource(R.string.edit),
+                                    tint = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
                         }
@@ -175,6 +193,7 @@ fun CollectionViewScreen(
                     },
                     scrollBehavior = scrollBehavior,
                     colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = androidx.compose.ui.graphics.Color.Transparent,
                         scrolledContainerColor = MaterialTheme.colorScheme.surface,
                     ),
                 )

@@ -22,9 +22,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.rememberTopAppBarState
@@ -75,7 +75,6 @@ import com.dot.gallery.feature_node.presentation.common.components.PhotosScrolle
 import com.dot.gallery.feature_node.presentation.common.components.rememberMosaicMonthSegments
 import com.dot.gallery.feature_node.presentation.common.components.rememberMosaicPinchZoomState
 import com.dot.gallery.feature_node.presentation.common.components.TwoLinedDateToolbarTitle
-import com.dot.gallery.feature_node.presentation.search.MainSearchBar
 import com.dot.gallery.feature_node.presentation.util.LocalHazeState
 import com.dot.gallery.feature_node.presentation.util.Screen
 import com.dot.gallery.feature_node.presentation.util.selectedMedia
@@ -98,7 +97,7 @@ fun <T: Media> MediaScreen(
     metadataState: State<MediaMetadataState>,
     allowHeaders: Boolean = true,
     groupMethod: String = Settings.Misc.GROUP_NORMAL,
-    enableStickyHeaders: Boolean = true,
+    enableStickyHeaders: Boolean = false,
     allowNavBar: Boolean = false,
     customDateHeader: String? = null,
     customViewingNavigation: ((media: T) -> Unit)? = null,
@@ -113,10 +112,9 @@ fun <T: Media> MediaScreen(
 ) {
     val showSearchBar = remember(albumId, target) { albumId == -1L && target == null }
     var canScroll by rememberSaveable { mutableStateOf(true) }
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(
         state = rememberTopAppBarState(),
-        canScroll = { canScroll },
-        flingAnimationSpec = null
+        canScroll = { canScroll }
     )
     var lastCellIndex by rememberGridSize()
 
@@ -168,7 +166,7 @@ fun <T: Media> MediaScreen(
                     enter = enterAnimation,
                     exit = exitAnimation
                 ) {
-                    LargeTopAppBar(
+                    TopAppBar(
                         modifier = Modifier.hazeEffect(
                             state = LocalHazeState.current,
                             style = LocalHazeStyle.current
@@ -194,25 +192,9 @@ fun <T: Media> MediaScreen(
                         },
                         scrollBehavior = scrollBehavior,
                         colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = androidx.compose.ui.graphics.Color.Transparent,
                             scrolledContainerColor = MaterialTheme.colorScheme.surface,
                         ),
-                    )
-                }
-                AnimatedVisibility(
-                    visible = showSearchBar,
-                    enter = enterAnimation,
-                    exit = exitAnimation
-                ) {
-                    MainSearchBar(
-                        isScrolling = isScrolling,
-                        sharedTransitionScope = sharedTransitionScope,
-                        animatedContentScope = animatedContentScope,
-                        menuItems = {
-                            NavigationActions(
-                                actions = navActionsContent,
-                                onActivityResult = onActivityResult
-                            )
-                        },
                     )
                 }
             }

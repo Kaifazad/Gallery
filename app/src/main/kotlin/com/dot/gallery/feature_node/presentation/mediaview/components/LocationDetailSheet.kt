@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -6,6 +6,9 @@
 package com.dot.gallery.feature_node.presentation.mediaview.components
 
 import android.net.Uri
+import kotlin.math.cos
+import kotlin.math.ln
+import kotlin.math.tan
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,43 +40,27 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
-import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.dot.gallery.R
 import com.dot.gallery.core.presentation.components.DragHandle
+import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import com.dot.gallery.core.presentation.components.SetupButton
 import com.dot.gallery.feature_node.domain.model.LocationData
+import com.dot.gallery.feature_node.presentation.common.components.OfflineTopographicGrid
 import com.dot.gallery.feature_node.presentation.util.AppBottomSheetState
-import com.dot.gallery.feature_node.presentation.util.StaticMapURL
 import com.dot.gallery.feature_node.presentation.util.launchMap
 import kotlinx.coroutines.launch
-import kotlin.math.cos
-import kotlin.math.ln
-import kotlin.math.tan
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalGlideComposeApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LocationDetailSheet(
     state: AppBottomSheetState,
     locationData: LocationData,
     mediaUri: Uri? = null,
-    onShowInApp: () -> Unit,
+    onShowInApp: (() -> Unit)? = null,
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val isDark = isSystemInDarkTheme()
-
-    val mapTileUrl = remember(locationData.latitude, locationData.longitude, isDark) {
-        val zoom = 14
-        val tileX = lonToTileX(locationData.longitude, zoom)
-        val tileY = latToTileY(locationData.latitude, zoom)
-        if (isDark) {
-            "https://a.basemaps.cartocdn.com/dark_all/$zoom/$tileX/$tileY@2x.png"
-        } else {
-            "https://a.basemaps.cartocdn.com/rastertiles/voyager/$zoom/$tileX/$tileY@2x.png"
-        }
-    }
 
     if (state.isVisible) {
         ModalBottomSheet(
@@ -101,29 +88,27 @@ fun LocationDetailSheet(
                         .height(200.dp)
                         .clip(RoundedCornerShape(16.dp))
                 ) {
-                    GlideImage(
-                        model = mapTileUrl,
-                        contentDescription = stringResource(R.string.location_map_cd),
+                    OfflineTopographicGrid(
                         modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop,
-                        requestBuilderTransform = {
-                            it.diskCacheStrategy(DiskCacheStrategy.ALL)
-                        }
+                        latitude = locationData.latitude,
+                        longitude = locationData.longitude,
+                        isDark = isDark
                     )
 
                     if (mediaUri != null) {
-                        GlideImage(
-                            model = mediaUri,
-                            contentDescription = null,
+                        Box(
                             modifier = Modifier
-                                .size(72.dp)
+                                .size(76.dp)
                                 .clip(CircleShape)
-                                .align(Alignment.Center),
-                            contentScale = ContentScale.Crop,
-                            requestBuilderTransform = {
-                                it.diskCacheStrategy(DiskCacheStrategy.ALL)
-                            }
-                        )
+                                .align(Alignment.Center)
+                        ) {
+                            LocalMediaImageRenderer.current.RenderImage(
+                                model = mediaUri,
+                                contentDescription = null,
+                                modifier = Modifier.fillMaxSize(),
+                                contentScale = ContentScale.Crop
+                            )
+                        }
                     }
                 }
 
@@ -162,50 +147,42 @@ fun LocationDetailSheet(
                     }
                 }
 
-                // Action buttons
+                // Action button
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    SetupButton(
-                        onClick = {
-                            scope.launch { state.hide() }
-                            onShowInApp()
-                        },
-                        applyHorizontalPadding = false,
-                        applyBottomPadding = false,
-                        applyInsets = false,
-                        modifier = Modifier.weight(1f),
-                        text = stringResource(R.string.show_in_app)
-                    )
+                    if (onShowInApp != null) {
+                        SetupButton(
+                            onClick = {
+                                scope.launch { state.hide() }
+                                onShowInApp()
+                            },
+                            applyHorizontalPadding = false,
+                            applyBottomPadding = false,
+                            applyInsets = false,
+                            modifier = Modifier.weight(1f),
+                            text = stringResource(R.string.show_in_app)
+                        )
+                    }
                     SetupButton(
                         onClick = {
                             scope.launch { state.hide() }
                             context.launchMap(locationData.latitude, locationData.longitude)
                         },
-                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary,
                         applyHorizontalPadding = false,
                         applyBottomPadding = false,
                         applyInsets = false,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.fillMaxWidth(),
                         text = stringResource(R.string.open_externally)
                     )
                 }
             }
         }
     }
-}
-
-// Slippy-map tile math
-private fun lonToTileX(lon: Double, zoom: Int): Int {
-    return ((lon + 180.0) / 360.0 * (1 shl zoom)).toInt()
-}
-
-private fun latToTileY(lat: Double, zoom: Int): Int {
-    val latRad = Math.toRadians(lat)
-    return ((1.0 - ln(tan(latRad) + 1.0 / cos(latRad)) / Math.PI) / 2.0 * (1 shl zoom)).toInt()
 }
 
 

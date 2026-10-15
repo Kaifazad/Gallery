@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.feature_node.presentation.mediaview.components
+package com.dot.gallery.feature_node.presentation.mediaview.components
 
 import android.content.Intent
 import android.provider.MediaStore
@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,14 +19,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.rounded.Collections
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.CopyAll
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.MovieCreation
 import androidx.compose.material.icons.rounded.Restore
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -49,45 +44,28 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.dot.gallery.R
-import com.dot.gallery.core.LocalMediaHandler
 import com.dot.gallery.core.Settings
-import com.dot.gallery.core.Settings.Misc.rememberAllowBlur
 import com.dot.gallery.core.util.SdkCompat
-import com.dot.gallery.feature_node.data.data_source.KeychainHolder
 import com.dot.gallery.feature_node.domain.model.AlbumState
 import com.dot.gallery.feature_node.domain.model.Media
 import com.dot.gallery.feature_node.domain.model.Vault
 import com.dot.gallery.feature_node.domain.model.VaultState
 import com.dot.gallery.feature_node.domain.util.canMakeActions
 import com.dot.gallery.feature_node.domain.util.getUri
-import com.dot.gallery.feature_node.domain.util.isCloud
 import com.dot.gallery.feature_node.domain.util.isEncrypted
-import com.dot.gallery.feature_node.domain.util.isImage
 import com.dot.gallery.feature_node.domain.util.isLocalContent
 import com.dot.gallery.feature_node.domain.util.isVideo
-import com.dot.gallery.feature_node.domain.util.MotionPhotoHelper
 import com.dot.gallery.feature_node.presentation.collection.CollectionViewModel
 import com.dot.gallery.feature_node.presentation.collection.components.AddToCollectionSheet
-import com.dot.gallery.feature_node.presentation.exif.CopyMediaSheet
 import com.dot.gallery.feature_node.presentation.exif.MoveMediaSheet
-import com.dot.gallery.feature_node.presentation.util.LocalHazeState
-import com.dot.gallery.feature_node.presentation.util.hazeEffectScaled
-import com.dot.gallery.feature_node.presentation.util.copyEncryptedMediaToClipboard
-import com.dot.gallery.feature_node.presentation.util.copyMediaToClipboard
-import com.dot.gallery.feature_node.presentation.util.launchEditImageIntent
-import com.dot.gallery.feature_node.presentation.util.launchEditIntent
 import com.dot.gallery.feature_node.presentation.util.launchOpenWithIntent
 import com.dot.gallery.feature_node.presentation.util.launchUseAsIntent
 import com.dot.gallery.feature_node.presentation.util.rememberActivityResult
 import com.dot.gallery.feature_node.presentation.util.rememberAppBottomSheetState
-import com.dot.gallery.feature_node.presentation.util.shareEncryptedMedia
-import com.dot.gallery.feature_node.presentation.util.shareMedia
 import com.dot.gallery.feature_node.presentation.vault.VaultViewModel
 import com.dot.gallery.feature_node.presentation.vault.components.AddToVaultSheet
 import com.dot.gallery.feature_node.presentation.vault.components.ConfirmationSheet
 import com.dot.gallery.feature_node.presentation.vault.components.SelectVaultSheet
-import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
-import dev.chrisbanes.haze.materials.HazeMaterials
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -106,79 +84,21 @@ fun <T : Media> MediaViewSheetActions(
     // Sheet states for complex actions
     val hideSheetState = rememberAppBottomSheetState()
     val restoreConfirmState = rememberAppBottomSheetState()
-    val copySheetState = rememberAppBottomSheetState()
     val moveSheetState = rememberAppBottomSheetState()
     var showCollectionSheet by rememberSaveable { mutableStateOf(false) }
 
-    val defaultEditor by Settings.Misc.rememberDefaultImageEditor()
-
     // Resolve strings
-    val shareText = stringResource(R.string.share)
-    val copyToClipboardText = stringResource(R.string.copy_to_clipboard)
     val hideText = stringResource(R.string.hide)
     val restoreText = stringResource(R.string.restore)
     val openWithText = stringResource(R.string.open_with)
     val useAsText = stringResource(R.string.use_as)
-    val copyText = stringResource(R.string.copy)
     val moveText = stringResource(R.string.move)
-    val editText = stringResource(R.string.edit)
     val addToCollectionText = stringResource(R.string.add_to_collection)
-    val downloadText = stringResource(R.string.download)
-    val downloadingText = stringResource(R.string.downloading)
-    val downloadCompleteText = stringResource(R.string.download_complete)
-    val downloadFailedText = stringResource(R.string.download_failed)
-    val exportVideoText = stringResource(R.string.motion_photo_export_video)
-    val exportingText = stringResource(R.string.motion_photo_exporting)
-    val exportSuccessText = stringResource(R.string.motion_photo_export_success)
-    val exportFailedText = stringResource(R.string.motion_photo_export_failed)
-    val handler = LocalMediaHandler.current
-    // Lazily create a single KeychainHolder for encrypted operations
-    val keychainHolder = remember(currentVault) {
-        if (currentVault != null) lazy { KeychainHolder(context) } else null
-    }
 
-    // Detect Motion Photo (embedded video) to offer a "Save as video" export
-    var isMotionPhoto by remember(media) { mutableStateOf(false) }
-    LaunchedEffect(media) {
-        isMotionPhoto = if (!media.isEncrypted && !media.isCloud && media.isImage) {
-            withContext(Dispatchers.IO) {
-                MotionPhotoHelper.parseInfo(context, media.getUri()) != null
-            }
-        } else false
-    }
-
-    // Build action list
-    val actions = remember(media, albumsState.value, vaults.value, currentVault, isMotionPhoto) {
+    // Build action list: only Hide, Use as, Move, Add to collection
+    val actions = remember(media, albumsState.value, vaults.value, currentVault) {
         buildList<ActionGridItem> {
-            // Share
-            add(ActionGridItem(
-                icon = Icons.Rounded.Share,
-                text = shareText,
-                onClick = {
-                    scope.launch {
-                        if (media.isEncrypted && currentVault != null && keychainHolder != null) {
-                            context.shareEncryptedMedia(media, currentVault, keychainHolder.value)
-                        } else {
-                            context.shareMedia(media)
-                        }
-                    }
-                }
-            ))
-            // Copy to Clipboard
-            add(ActionGridItem(
-                icon = Icons.Rounded.ContentCopy,
-                text = copyToClipboardText,
-                onClick = {
-                    scope.launch {
-                        if (media.isEncrypted && currentVault != null && keychainHolder != null) {
-                            context.copyEncryptedMediaToClipboard(media, keychainHolder.value)
-                        } else {
-                            context.copyMediaToClipboard(media)
-                        }
-                    }
-                }
-            ))
-            // Hide
+            // Hide (or Restore if in vault)
             if (media.isLocalContent) {
                 val noVaults = vaults.value.vaults.isEmpty()
                 val createFirstText = context.getString(R.string.vault_create_first)
@@ -193,16 +113,15 @@ fun <T : Media> MediaViewSheetActions(
                         }
                     }
                 ))
-            }
-            // Restore
-            if (media.isEncrypted && restoreMedia != null && currentVault != null) {
+            } else if (media.isEncrypted && restoreMedia != null && currentVault != null) {
                 add(ActionGridItem(
                     icon = Icons.Rounded.Restore,
                     text = restoreText,
                     onClick = { scope.launch { restoreConfirmState.show() } }
                 ))
             }
-            // Open As / Use As
+
+            // Use As / Open With
             add(ActionGridItem(
                 icon = Icons.AutoMirrored.Outlined.OpenInNew,
                 text = if (media.isVideo) openWithText else useAsText,
@@ -213,59 +132,16 @@ fun <T : Media> MediaViewSheetActions(
                     }
                 }
             ))
-            // Save Motion Photo embedded video as a standalone file
-            if (isMotionPhoto) {
-                add(ActionGridItem(
-                    icon = Icons.Rounded.MovieCreation,
-                    text = exportVideoText,
-                    onClick = {
-                        scope.launch {
-                            Toast.makeText(context, exportingText, Toast.LENGTH_SHORT).show()
-                            val saved = MotionPhotoHelper.saveVideoToGallery(
-                                context = context,
-                                uri = media.getUri(),
-                                sourceLabel = media.label
-                            )
-                            Toast.makeText(
-                                context,
-                                if (saved != null) exportSuccessText else exportFailedText,
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
-                    }
-                ))
-            }
-            // Copy & Move
-            if (albumsState.value.albums.isNotEmpty() && media.canMakeActions) {
-                add(ActionGridItem(
-                    icon = Icons.Rounded.CopyAll,
-                    text = copyText,
-                    onClick = { scope.launch { copySheetState.show() } }
-                ))
+
+            // Move
+            if (media.canMakeActions) {
                 add(ActionGridItem(
                     icon = Icons.AutoMirrored.Outlined.DriveFileMove,
                     text = moveText,
                     onClick = { scope.launch { moveSheetState.show() } }
                 ))
             }
-            // Edit
-            if (!media.isEncrypted) {
-                add(ActionGridItem(
-                    icon = Icons.Rounded.Edit,
-                    text = editText,
-                    onClick = {
-                        if (media.isImage && defaultEditor != Settings.Misc.EDITOR_BUILTIN) {
-                            try {
-                                context.launchEditImageIntent(defaultEditor, media.getUri())
-                            } catch (_: Exception) {
-                                scope.launch { context.launchEditIntent(media) }
-                            }
-                        } else {
-                            scope.launch { context.launchEditIntent(media) }
-                        }
-                    }
-                ))
-            }
+
             // Add to Collection
             if (media.isLocalContent && media.canMakeActions) {
                 add(ActionGridItem(
@@ -274,7 +150,6 @@ fun <T : Media> MediaViewSheetActions(
                     onClick = { showCollectionSheet = true }
                 ))
             }
-
         }
     }
 
@@ -395,14 +270,8 @@ fun <T : Media> MediaViewSheetActions(
         }
     }
 
-    // Copy & Move sheets
+    // Move sheet
     if (albumsState.value.albums.isNotEmpty() && media.canMakeActions) {
-        CopyMediaSheet(
-            sheetState = copySheetState,
-            mediaList = listOf(media),
-            albumsState = albumsState,
-            onFinish = { }
-        )
         MoveMediaSheet(
             sheetState = moveSheetState,
             mediaList = listOf(media),
@@ -435,7 +304,6 @@ private data class ActionGridItem(
     val onClick: () -> Unit
 )
 
-@OptIn(ExperimentalHazeMaterialsApi::class)
 @Composable
 private fun ActionGridCell(
     modifier: Modifier = Modifier,
@@ -444,42 +312,29 @@ private fun ActionGridCell(
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
-    val isBlurEnabled by rememberAllowBlur()
-    val surfaceColor = MaterialTheme.colorScheme.surfaceContainerHigh
-    val backgroundModifier = remember(isBlurEnabled) {
-        if (!isBlurEnabled) {
-            Modifier.background(
-                color = surfaceColor,
-                shape = RoundedCornerShape(16.dp)
-            )
-        } else Modifier
-    }
-    val hazeStyle = HazeMaterials.regular(
-        containerColor = MaterialTheme.colorScheme.surface
-    )
     Row(
         modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
-            .then(backgroundModifier)
-            .hazeEffectScaled(
-                state = LocalHazeState.current,
-                style = hazeStyle
-            )
+            .height(48.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .clickable(enabled = enabled, onClick = onClick)
             .alpha(if (enabled) 1f else 0.4f)
-            .padding(horizontal = 12.dp, vertical = 16.dp),
+            .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.Center
     ) {
         Icon(
             imageVector = icon,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(18.dp)
         )
+        Spacer(modifier = Modifier.size(8.dp))
         Text(
             text = text,
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.labelLarge.copy(
+                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold
+            ),
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis

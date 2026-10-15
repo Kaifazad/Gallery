@@ -2,6 +2,7 @@ package com.dot.gallery.feature_node.presentation.edit
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Environment
 import androidx.compose.runtime.mutableStateListOf
@@ -13,10 +14,12 @@ import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.scale
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bumptech.glide.Glide
-import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.dot.gallery.core.EditBackupManager
 import com.dot.gallery.core.MediaHandler
+import com.github.panpf.sketch.BitmapImage
+import com.github.panpf.sketch.request.ImageRequest
+import com.github.panpf.sketch.resize.Precision
+import com.github.panpf.sketch.sketch
 import com.dot.gallery.feature_node.domain.model.Media
 import com.dot.gallery.feature_node.domain.model.Media.UriMedia
 import com.dot.gallery.feature_node.domain.model.editor.Adjustment
@@ -58,6 +61,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+
+private const val MAX_REAL_BITMAPS = 4
 
 @HiltViewModel
 class EditViewModel @Inject constructor(
@@ -221,6 +226,7 @@ class EditViewModel @Inject constructor(
         // Remove all trailing null-bitmap entries and replace with one real bitmap
         repeat(trailing.size) { bitmaps.removeAt(bitmaps.lastIndex) }
         bitmaps.add(flattened to null) // null adjustment = flatten checkpoint
+        trimBitmapStack()
         _currentBitmap.value = flattened
         _targetBitmap.value = flattened
         // Clear preview on Main so the UI renders the flattened bitmap first
@@ -378,22 +384,43 @@ class EditViewModel @Inject constructor(
         }
     }
 
+    private fun trimBitmapStack() {
+        val realIndices = bitmaps.indices.filter { bitmaps[it].first != null }
+        if (realIndices.size > MAX_REAL_BITMAPS) {
+            val toDrop = realIndices.drop(1).take(realIndices.size - MAX_REAL_BITMAPS)
+            for (idx in toDrop) {
+                bitmaps[idx] = null to bitmaps[idx].second
+            }
+        }
+    }
+
     private fun setOriginalBitmap(context: Context) {
         viewModelScope.launch(Dispatchers.IO) {
-            val result = Glide.with(context)
-                .load(activeMedia.value?.uri)
-                .skipMemoryCache(true)
-                .diskCacheStrategy(DiskCacheStrategy.NONE)
-                .submit()
-                .get()
-            val bitmap = result.toBitmap()
-            _originalBitmap.value = bitmap
-            _targetBitmap.value = bitmap
-            if (_currentBitmap.value == null) {
-                _currentBitmap.value = bitmap
+            val mediaUri = activeMedia.value?.uri ?: return@launch
+            val bitmap = try {
+                val request = ImageRequest(context, mediaUri.toString()) {
+                    resize(4096, 4096, Precision.LESS_PIXELS)
+                }
+                val result = context.sketch.execute(request)
+                (result.image as? BitmapImage)?.bitmap
+            } catch (_: Exception) {
+                null
+            } ?: runCatching<Bitmap?> {
+                context.contentResolver.openInputStream(mediaUri)?.use { input ->
+                    BitmapFactory.decodeStream(input)
+                }
+            }.getOrNull()
+
+            if (bitmap != null) {
+                _originalBitmap.value = bitmap
+                _targetBitmap.value = bitmap
+                if (_currentBitmap.value == null) {
+                    _currentBitmap.value = bitmap
+                }
+                bitmaps.clear()
+                bitmaps.add(0, bitmap to null)
+                _isSaving.value = false
             }
-            bitmaps.add(0, bitmap to null)
-            _isSaving.value = false
         }
     }
 
@@ -442,6 +469,7 @@ class EditViewModel @Inject constructor(
 
                 _appliedAdjustments.value = _appliedAdjustments.value + restoredAdj
                 bitmaps.add(restoredEntry)
+                trimBitmapStack()
                 _currentBitmap.value = lastRealBitmap()
                 _targetBitmap.value = _currentBitmap.value
                 _previewMatrix.value = null
@@ -561,6 +589,7 @@ class EditViewModel @Inject constructor(
                     _targetBitmap.value = newBitmap
                 }
                 bitmaps.add(newBitmap to adjustment)
+                trimBitmapStack()
                 // Clear previews on Main after bitmap is set, so the UI
                 // renders the new bitmap before the preview overlay disappears
                 withContext(Dispatchers.Main) {
@@ -682,6 +711,7 @@ class EditViewModel @Inject constructor(
                 }
                 _currentBitmap.value = newBitmap
                 bitmaps.add(newBitmap to filter)
+                trimBitmapStack()
                 _appliedAdjustments.value = _appliedAdjustments.value + filter
             } else if (_previewMatrix.value != null) {
                 // Had a preview but switched to None — nothing to bake

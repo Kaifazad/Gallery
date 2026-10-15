@@ -11,6 +11,8 @@ import androidx.core.content.edit
 import android.security.keystore.KeyProperties
 import android.util.Base64
 import androidx.room.Room
+import androidx.room.RoomDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.dot.gallery.core.metrics.StartupTracer
 import com.dot.gallery.feature_node.data.data_source.InternalDatabase
 import com.dot.gallery.feature_node.data.data_source.migration.MIGRATION_12_13
@@ -92,32 +94,14 @@ object EncryptedDatabaseFactory {
                 .addMigrations(MIGRATION_12_13, MIGRATION_34_35)
                 .fallbackToDestructiveMigrationOnDowngrade(true)
                 .fallbackToDestructiveMigration(false)
+                .addCallback(object : RoomDatabase.Callback() {
+                    override fun onOpen(db: SupportSQLiteDatabase) {
+                        super.onOpen(db)
+                        runCatching { db.query("PRAGMA cipher_memory_security = OFF").close() }
+                    }
+                })
                 .build()
         }
-
-        // Eagerly open the database connection in the background to start
-        // SQLCipher key derivation early, rather than lazily on first query.
-        // This overlaps the expensive PBKDF2 work with other startup tasks.
-        Thread({
-            val rawDb = StartupTracer.trace("EncryptedDB.warmup") {
-                db.openHelper.writableDatabase
-            }
-            // Disable secure memory wiping — reduces per-page alloc/free overhead.
-            // Safe for a gallery app where the DB key is already in process memory.
-            try { rawDb.query("PRAGMA cipher_memory_security = OFF").close() } catch (_: Exception) {}
-            // Warm SQLCipher's page cache by reading catalog + data tables.
-            // Without this, the first Room query pays ~1.3s of cold-cache
-            // overhead decrypting system pages from disk.
-            StartupTracer.trace("EncryptedDB.cacheWarmup") {
-                rawDb.query("SELECT * FROM room_master_table").close()
-                rawDb.query("SELECT * FROM blacklist").close()
-                try {
-                    val c = rawDb.query("SELECT * FROM cloud_media WHERE trashed = 0 AND archived = 0 ORDER BY timestamp DESC")
-                    while (c.moveToNext()) { /* iterate to decrypt SQLCipher pages into cache */ }
-                    c.close()
-                } catch (_: Exception) { }
-            }
-        }, "db-warmup").start()
 
         StartupTracer.end(createSpan)
         return db

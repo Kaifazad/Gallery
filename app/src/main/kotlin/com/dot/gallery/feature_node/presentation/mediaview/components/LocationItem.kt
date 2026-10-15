@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.feature_node.presentation.mediaview.components
+package com.dot.gallery.feature_node.presentation.mediaview.components
 
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
@@ -29,24 +29,19 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
 import com.dot.gallery.BuildConfig
 import com.dot.gallery.R
 import com.dot.gallery.core.Constants.Animation.enterAnimation
 import com.dot.gallery.core.Constants.Animation.exitAnimation
 import com.dot.gallery.feature_node.domain.model.LocationData
-import com.dot.gallery.feature_node.presentation.util.StaticMapURL
-import com.dot.gallery.feature_node.presentation.util.connectivityState
+import com.dot.gallery.feature_node.presentation.common.components.OfflineTopographicGrid
 import com.dot.gallery.feature_node.presentation.util.launchMap
 import com.dot.gallery.feature_node.presentation.util.rememberAppBottomSheetState
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 
 @Suppress("KotlinConstantConditions")
-@OptIn(ExperimentalCoroutinesApi::class,
-    ExperimentalGlideComposeApi::class
-)
+@OptIn(ExperimentalCoroutinesApi::class)
 @Composable
 fun LocationItem(
     modifier: Modifier = Modifier,
@@ -115,21 +110,11 @@ fun LocationItem(
                     )
                 }
 
-                val connection by connectivityState()
-
-                AnimatedVisibility(
-                    visible = remember(connection) {
-                        BuildConfig.MAPS_ENABLED && connection.isConnected()
-                    }
-                ) {
-                    GlideImage(
-                        model = StaticMapURL(
-                            latitude = locationData.latitude,
-                            longitude = locationData.longitude,
-                            darkTheme = isSystemInDarkTheme()
-                        ),
-                        contentScale = ContentScale.Crop,
-                        contentDescription = stringResource(R.string.location_map_cd),
+                if (mapsEnabled) {
+                    OfflineTopographicGrid(
+                        latitude = locationData.latitude,
+                        longitude = locationData.longitude,
+                        isDark = isSystemInDarkTheme(),
                         modifier = Modifier
                             .size(48.dp)
                             .clip(RoundedCornerShape(10.dp))

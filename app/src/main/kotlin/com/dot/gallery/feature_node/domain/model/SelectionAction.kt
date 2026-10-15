@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -152,7 +152,7 @@ data class SelectionSheetConfig(
             top.add(0, SelectionAction.CLOSE)
         }
         val middle = middleActions.distinct().filter { it.zone == ActionZone.MIDDLE }
-        val bottom = bottomActions.distinct().filter { it.zone == ActionZone.BOTTOM }
+        val bottom = bottomActions.distinct().filter { it.zone == ActionZone.BOTTOM && it != SelectionAction.COPY }
         return SelectionSheetConfig(
             topActions = top,
             middleActions = middle,
@@ -170,7 +170,6 @@ data class SelectionSheetConfig(
         val DEFAULT_BOTTOM_ACTIONS = listOf(
             SelectionAction.SHARE,
             SelectionAction.FAVORITE,
-            SelectionAction.COPY,
             SelectionAction.MOVE,
             SelectionAction.TRASH,
         )

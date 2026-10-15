@@ -5,17 +5,23 @@
 
 package com.dot.gallery.feature_node.presentation.albums.components
 
-import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
+import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,39 +31,29 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.view.updateLayoutParams
-import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.ListAdapter
-import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
 import com.dot.gallery.R
+import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import com.dot.gallery.feature_node.domain.model.Album
 import com.dot.gallery.feature_node.presentation.common.components.OptionItem
 import com.dot.gallery.feature_node.presentation.common.components.OptionSheet
-import com.dot.gallery.feature_node.presentation.util.GlideInvalidation
 import com.dot.gallery.feature_node.presentation.util.rememberAppBottomSheetState
 import com.dot.gallery.ui.theme.Shapes
-import com.google.android.material.carousel.CarouselLayoutManager
-import com.google.android.material.carousel.MaskableFrameLayout
 import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun CarouselPinnedAlbums(
     modifier: Modifier = Modifier,
@@ -65,49 +61,96 @@ fun CarouselPinnedAlbums(
     onAlbumClick: (Album) -> Unit,
     onAlbumLongClick: (Album) -> Unit
 ) {
+    if (albumList.isEmpty()) return
+
     val scope = rememberCoroutineScope()
     val appBottomSheetState = rememberAppBottomSheetState()
     var currentAlbum: Album? by remember { mutableStateOf(null) }
-    val primaryTextColor = MaterialTheme.colorScheme.onSurface.toArgb()
-    val secondaryTextColor = MaterialTheme.colorScheme.onSurfaceVariant.toArgb()
-    val containerColor = MaterialTheme.colorScheme.surface.toArgb()
-    val density = LocalDensity.current
-    val windowInfo = LocalWindowInfo.current
-    val maxCarouselWidth = remember(density, windowInfo) {
-        with(density) { windowInfo.containerSize.width.dp.toPx() / 2.75f }
-    }
-    AndroidView(
+    val imageRenderer = LocalMediaImageRenderer.current
+
+    LazyRow(
         modifier = modifier
             .fillMaxWidth()
-            .height(196.dp),
-        factory = {
-            RecyclerView(it).apply {
-                layoutParams = ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT
-                )
-                clipChildren = false
-                clipToPadding = false
-                adapter = PinnedAlbumsAdapter(
-                    onAlbumClick = onAlbumClick,
-                    onAlbumLongClick = { album ->
-                        currentAlbum = album
-                        scope.launch {
-                            appBottomSheetState.show()
+            .height(180.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        items(
+            items = albumList,
+            key = { it.id }
+        ) { album ->
+            Card(
+                modifier = Modifier
+                    .width(136.dp)
+                    .height(168.dp)
+                    .clip(RoundedCornerShape(20.dp))
+                    .combinedClickable(
+                        onClick = { onAlbumClick(album) },
+                        onLongClick = {
+                            currentAlbum = album
+                            scope.launch {
+                                appBottomSheetState.show()
+                            }
                         }
-                    },
-                    maxWidth = maxCarouselWidth,
-                    primaryTextColor = primaryTextColor,
-                    secondaryTextColor = secondaryTextColor,
-                    containerColor = containerColor
-                )
-                layoutManager = CarouselLayoutManager()
+                    ),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+                ),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    imageRenderer.RenderImage(
+                        modifier = Modifier.fillMaxSize(),
+                        model = album.uri,
+                        contentScale = ContentScale.Crop,
+                        contentDescription = album.label,
+                        signature = album
+                    )
+
+                    // Scrim gradient at the bottom for legibility
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(84.dp)
+                            .align(Alignment.BottomCenter)
+                            .background(
+                                Brush.verticalGradient(
+                                    colors = listOf(
+                                        Color.Transparent,
+                                        Color.Black.copy(alpha = 0.82f)
+                                    )
+                                )
+                            )
+                    )
+
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(horizontal = 10.dp, vertical = 10.dp)
+                    ) {
+                        Text(
+                            text = album.label,
+                            style = MaterialTheme.typography.labelLarge.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = stringResource(R.string.s_items, album.count),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = Color.White.copy(alpha = 0.82f)
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
             }
-        },
-        update = {
-            (it.adapter as PinnedAlbumsAdapter).submitList(albumList)
         }
-    )
+    }
 
     val unpinTitle = stringResource(R.string.unpin)
     val tertiaryContainer = MaterialTheme.colorScheme.tertiaryContainer
@@ -136,16 +179,14 @@ fun CarouselPinnedAlbums(
         optionList = arrayOf(optionList),
         headerContent = {
             if (currentAlbum != null) {
-                GlideImage(
+                imageRenderer.RenderImage(
                     modifier = Modifier
                         .size(98.dp)
                         .clip(Shapes.large),
                     contentScale = ContentScale.Crop,
                     model = currentAlbum!!.uri,
                     contentDescription = currentAlbum!!.label,
-                    requestBuilderTransform = {
-                        it.signature(GlideInvalidation.signature(currentAlbum!!))
-                    }
+                    signature = currentAlbum
                 )
                 Text(
                     text = buildAnnotatedString {
@@ -179,97 +220,4 @@ fun CarouselPinnedAlbums(
             }
         }
     )
-}
-
-private class PinnedAlbumsAdapter(
-    private val onAlbumClick: (Album) -> Unit,
-    private val onAlbumLongClick: (Album) -> Unit,
-    private val maxWidth: Float,
-    private val primaryTextColor: Int,
-    private val secondaryTextColor: Int,
-    private val containerColor: Int
-) :
-    ListAdapter<Album, PinnedAlbumsAdapter.ViewHolder>(PinnedAlbumsDiffCallback) {
-    inner class ViewHolder(
-        view: View
-    ) : RecyclerView.ViewHolder(view) {
-        private val albumContainer: View = view.findViewById(R.id.album_container)
-        private val albumImage: ImageView = view.findViewById(R.id.carousel_image_view)
-        private val albumTitle: TextView = view.findViewById(R.id.album_title)
-        private val albumSummary: TextView = view.findViewById(R.id.album_summary)
-
-        fun bind(album: Album) {
-            albumContainer.background = GradientDrawable(
-                GradientDrawable.Orientation.BOTTOM_TOP,
-                intArrayOf(containerColor, Color.TRANSPARENT)
-            )
-            Glide.with(albumImage)
-                .load(album.uri)
-                .centerCrop()
-                .into(albumImage)
-            albumImage.isClickable = true
-            albumImage.setOnClickListener {
-                onAlbumClick.invoke(album)
-            }
-            albumImage.setOnLongClickListener {
-                onAlbumLongClick.invoke(album)
-                true
-            }
-            albumTitle.text = album.label
-            albumTitle.setTextColor(primaryTextColor)
-            albumSummary.text = albumSummary.resources.getQuantityString(
-                R.plurals.item_count,
-                album.count.toInt(),
-                album.count
-            )
-            albumSummary.setTextColor(secondaryTextColor)
-            val maskFrame = itemView as MaskableFrameLayout
-            maskFrame.updateLayoutParams {
-                width = maxWidth.roundToInt()
-            }
-            maskFrame.setOnMaskChangedListener { maskRect ->
-                // Any custom motion to run when mask size changes
-                albumTitle.translationX = maskRect.left
-                albumTitle.alpha = lerp(1F, 0F, 0F, 80F, maskRect.left)
-                albumSummary.translationX = maskRect.left
-                albumSummary.alpha = lerp(1F, 0F, 0F, 80F, maskRect.left)
-            }
-        }
-
-        private fun lerp(
-            outputMin: Float, outputMax: Float, inputMin: Float, inputMax: Float, value: Float
-        ): Float {
-            if (value <= inputMin) {
-                return outputMin
-            }
-            return if (value >= inputMax) {
-                outputMax
-            } else lerp(outputMin, outputMax, (value - inputMin) / (inputMax - inputMin))
-        }
-
-        private fun lerp(startValue: Float, endValue: Float, fraction: Float): Float {
-            return startValue + fraction * (endValue - startValue)
-        }
-    }
-
-    override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): ViewHolder {
-        val view = LayoutInflater.from(viewGroup.context)
-            .inflate(R.layout.album_pin_frame, viewGroup, false)
-        return ViewHolder(view)
-    }
-
-    override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
-        viewHolder.bind(getItem(position))
-    }
-
-}
-
-private object PinnedAlbumsDiffCallback : DiffUtil.ItemCallback<Album>() {
-    override fun areItemsTheSame(oldItem: Album, newItem: Album): Boolean {
-        return oldItem == newItem
-    }
-
-    override fun areContentsTheSame(oldItem: Album, newItem: Album): Boolean {
-        return oldItem.id == newItem.id
-    }
 }

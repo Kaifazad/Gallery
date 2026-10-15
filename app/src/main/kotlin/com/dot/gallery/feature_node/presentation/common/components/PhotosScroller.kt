@@ -1,19 +1,35 @@
 package com.dot.gallery.feature_node.presentation.common.components
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.FlingBehavior
+import androidx.compose.foundation.gestures.ScrollScope
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import com.dot.gallery.ui.theme.isDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
@@ -223,6 +239,11 @@ fun <T : Media> PhotosScroller(
     else Box {
         content()
         val feedbackManager = rememberFeedbackManager()
+        val isDark = isDarkTheme()
+        val borderColor = if (isDark) Color(0xFF2C2C2E) else Color(0xFFD6D6DC)
+        val thumbBg = if (isDark) Color(0xFF1A1A1A) else Color(0xFFF2F2F6)
+        val bubbleBg = if (isDark) Color(0xFF121212) else Color(0xFFFFFFFF)
+
         InternalLazyVerticalGridScrollbar(
             state = state,
             settings = settings,
@@ -231,15 +252,13 @@ fun <T : Media> PhotosScroller(
             snapScrollOffset = snapScrollOffset,
             onSnap = { feedbackManager.vibrate() },
             indicatorContent = { index, isSelected ->
-                // Immich-style label: month name, with the year appended for past years.
-                // Resolved via a precomputed binary-searchable segment table, so there is no
-                // per-frame list walk or date formatting during fast scroll.
                 val currentLabel = remember(index, segments) { segments.labelAt(index) }
                 val isScrolling by rememberedDerivedState(state) { state.isScrollInProgress }
                 val offset by animateDpAsState(
                     targetValue = if (isScrolling || isSelected) 24.dp else 72.dp,
                     label = "thumbOffset"
                 )
+
                 Row(
                     modifier = Modifier
                         .offset {
@@ -247,31 +266,45 @@ fun <T : Media> PhotosScroller(
                         }
                         .zIndex(5f),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     AnimatedVisibility(
                         visible = !currentLabel.isNullOrEmpty() && isSelected,
                         enter = enterAnimation(250),
-                        exit = exitAnimation(1000)
+                        exit = exitAnimation(800)
                     ) {
-                        Text(
-                            text = currentLabel.orEmpty(),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier
-                                .background(
-                                    color = MaterialTheme.colorScheme.primary,
-                                    shape = RoundedCornerShape(100)
-                                )
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                        )
+                        Surface(
+                            shape = RoundedCornerShape(100),
+                            color = bubbleBg,
+                            shadowElevation = 6.dp,
+                            modifier = Modifier.border(1.dp, borderColor, RoundedCornerShape(100))
+                        ) {
+                            Text(
+                                text = currentLabel.orEmpty(),
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontWeight = FontWeight.Bold
+                                ),
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
+                            )
+                        }
                     }
+
+                    // Modern Nordic Scrubber Thumb
                     Box(
                         modifier = Modifier
                             .size(48.dp)
-                            .background(
-                                color = MaterialTheme.colorScheme.tertiary,
-                                shape = RoundedCornerShape(
+                            .clip(
+                                RoundedCornerShape(
+                                    topStartPercent = 100,
+                                    bottomStartPercent = 100
+                                )
+                            )
+                            .background(thumbBg)
+                            .border(
+                                1.dp,
+                                borderColor,
+                                RoundedCornerShape(
                                     topStartPercent = 100,
                                     bottomStartPercent = 100
                                 )
@@ -282,7 +315,7 @@ fun <T : Media> PhotosScroller(
                         Icon(
                             painter = painterResource(id = R.drawable.ic_scroll_arrow),
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onTertiary
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -290,3 +323,4 @@ fun <T : Media> PhotosScroller(
         )
     }
 }
+

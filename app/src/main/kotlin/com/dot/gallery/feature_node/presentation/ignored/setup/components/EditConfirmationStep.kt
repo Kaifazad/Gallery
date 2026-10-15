@@ -2,7 +2,9 @@ package com.dot.gallery.feature_node.presentation.ignored.setup.components
 
 import android.net.Uri
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -37,18 +39,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
 import com.dot.gallery.R
 import com.dot.gallery.core.Constants.albumCellsList
 import com.dot.gallery.core.Settings.Album.rememberAlbumGridSize
+import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import com.dot.gallery.core.presentation.components.NavigationBackButton
 import com.dot.gallery.feature_node.domain.model.Album
 import com.dot.gallery.feature_node.domain.model.IgnoredAlbum
 import com.dot.gallery.feature_node.presentation.util.PreviewHost
 
-@OptIn(ExperimentalGlideComposeApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Stable
 @Composable
 fun EditConfirmationStep(
@@ -230,23 +230,27 @@ fun ConfirmationSummaryCard(
     }
 }
 
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun ConfirmationAlbumItem(
     album: Album,
     modifier: Modifier = Modifier
 ) {
     Column {
-        GlideImage(
-            model = album.uri,
-            contentDescription = album.label,
-            contentScale = ContentScale.Crop,
+        Box(
             modifier = modifier
                 .fillMaxSize()
                 .clip(RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                 .aspectRatio(1f)
-        )
+        ) {
+            LocalMediaImageRenderer.current.RenderImage(
+                model = album.uri,
+                contentDescription = album.label,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+                signature = album
+            )
+        }
         Text(
             modifier = Modifier
                 .fillMaxWidth()

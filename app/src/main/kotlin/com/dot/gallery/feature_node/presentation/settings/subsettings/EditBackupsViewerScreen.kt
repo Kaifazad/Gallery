@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -97,17 +97,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import androidx.compose.ui.layout.ContentScale
-import java.io.File
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
-import com.github.panpf.zoomimage.compose.glide.ExperimentalGlideComposeApi as ZoomExperimentalGlideComposeApi
 import com.dot.gallery.core.Settings
 import com.dot.gallery.core.presentation.components.util.LocalBatteryStatus
 import com.dot.gallery.core.presentation.components.util.ProvideBatteryStatus
 import com.dot.gallery.core.presentation.components.util.swipe
 import com.dot.gallery.feature_node.presentation.mediaview.components.media.BlurredMediaBackground
-import com.github.panpf.zoomimage.GlideZoomAsyncImage
-import com.github.panpf.zoomimage.rememberGlideZoomState
+import com.github.panpf.sketch.AsyncImage
+import com.github.panpf.sketch.rememberAsyncImagePainter
+import com.github.panpf.sketch.request.ComposableImageRequest
+import com.github.panpf.sketch.resize.Precision
+import com.github.panpf.zoomimage.ZoomImage
+import com.github.panpf.zoomimage.rememberSketchZoomState
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
@@ -343,7 +343,6 @@ fun EditBackupsViewerScreen(
                                 .fillMaxSize()
                             ) {
                                 // Blurred background for original (file-based)
-                                @OptIn(ExperimentalGlideComposeApi::class)
                                 ProvideBatteryStatus {
                                     val allowBlur by Settings.Misc.rememberAllowBlur()
                                     val isPowerSavingMode = LocalBatteryStatus.current.isPowerSavingMode
@@ -353,22 +352,29 @@ fun EditBackupsViewerScreen(
                                             targetValue = if (showUI) 0.7f else 0f,
                                             label = "blurAlpha"
                                         )
-                                        GlideImage(
+                                        AsyncImage(
+                                            request = ComposableImageRequest(backupInfo.backupPath) {
+                                                resize(width = 600, height = 600, precision = Precision.LESS_PIXELS)
+                                                crossfade(false)
+                                            },
                                             modifier = Modifier
                                                 .fillMaxSize()
                                                 .alpha(blurAlpha)
                                                 .blur(100.dp),
-                                            model = File(backupInfo.backupPath),
                                             contentDescription = null,
                                             contentScale = ContentScale.Crop
                                         )
                                     }
                                 }
                                 // Zoomable original image
-                                @OptIn(ExperimentalGlideComposeApi::class, ZoomExperimentalGlideComposeApi::class)
-                                GlideZoomAsyncImage(
-                                    zoomState = rememberGlideZoomState(),
-                                    model = File(backupInfo.backupPath),
+                                val backupZoomState = rememberSketchZoomState()
+                                val backupPainter = rememberAsyncImagePainter(
+                                    request = ComposableImageRequest(backupInfo.backupPath),
+                                    contentScale = ContentScale.Fit
+                                )
+                                ZoomImage(
+                                    zoomState = backupZoomState,
+                                    painter = backupPainter,
                                     modifier = Modifier
                                         .fillMaxSize()
                                         .swipe(

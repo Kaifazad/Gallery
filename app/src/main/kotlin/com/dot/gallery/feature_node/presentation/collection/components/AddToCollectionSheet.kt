@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Collections
@@ -45,18 +46,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
-import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.dot.gallery.R
+import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import com.dot.gallery.feature_node.domain.model.CollectionWithCount
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalGlideComposeApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddToCollectionSheet(
     visible: Boolean,
@@ -192,18 +190,14 @@ fun AddToCollectionSheet(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         if (thumbnailUri != null) {
-                            GlideImage(
+                            LocalMediaImageRenderer.current.RenderImage(
                                 modifier = Modifier
                                     .size(48.dp)
                                     .clip(RoundedCornerShape(8.dp)),
                                 model = thumbnailUri,
                                 contentDescription = cwc.collection.label,
                                 contentScale = ContentScale.Crop,
-                                requestBuilderTransform = {
-                                    it.centerCrop()
-                                        .diskCacheStrategy(DiskCacheStrategy.ALL)
-                                        .thumbnail(it.clone().sizeMultiplier(0.4f))
-                                }
+                                signature = cwc.collection
                             )
                         } else {
                             Icon(

@@ -1,7 +1,9 @@
-﻿package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
+package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
+import com.dot.gallery.ui.core.Icons as GalleryIcons
+import com.dot.gallery.ui.core.icons.TrashMinimal
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue

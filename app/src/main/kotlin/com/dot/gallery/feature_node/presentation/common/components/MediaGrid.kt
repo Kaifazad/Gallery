@@ -232,16 +232,7 @@ private fun <T : Media> GridPinchZoomScope.MediaGridContentWithHeaders(
         val allKeys by rememberedDerivedState {
             mappedData.fastFilter { it is MediaItem.MediaViewItem<T> }.fastMap { it.key }
         }
-        val isScrolling by rememberedDerivedState {
-            gridState.isScrollInProgress
-        }
-        var canAnimate by rememberSaveable {
-            mutableStateOf(!isScrolling)
-        }
-        LaunchedEffect(isScrolling) {
-            if (!canAnimate) delay(500)
-            canAnimate = !isScrolling
-        }
+        val canAnimate = true
         val selector = LocalMediaSelector.current
         val isSelectionActive by selector.isSelectionActive.collectAsStateWithLifecycle()
         val selectedMedia = selector.selectedMedia.collectAsStateWithLifecycle()
@@ -285,6 +276,7 @@ private fun <T : Media> GridPinchZoomScope.MediaGridContentWithHeaders(
             MediaCellState(isSelectionActive, selectedMedia.value, favoriteIconPosition)
         }
         CompositionLocalProvider(LocalMediaCellState provides cellState) {
+        androidx.compose.runtime.key(gridCells) {
         LazyVerticalGrid(
             state = gridState,
             modifier = modifier
@@ -322,21 +314,22 @@ private fun <T : Media> GridPinchZoomScope.MediaGridContentWithHeaders(
                 if (it is MediaItem.Header) {
                     val isChecked = rememberSaveable { mutableStateOf(false) }
                     if (allowSelection) {
-                        LaunchedEffect(isSelectionActive) {
-                            // Uncheck if selectionState is set to false
-                            isChecked.value = isChecked.value && isSelectionActive
-                        }
-                        LaunchedEffect(selectedMedia.value.size) {
-                            withContext(Dispatchers.IO) {
-                                // Partial check of media items should not check the header
-                                isChecked.value = selectedMedia.value.containsAll(it.data)
+                        LaunchedEffect(isSelectionActive, if (isSelectionActive) selectedMedia.value.size else 0) {
+                            if (!isSelectionActive) {
+                                isChecked.value = false
+                            } else {
+                                withContext(Dispatchers.Default) {
+                                    isChecked.value = selectedMedia.value.containsAll(it.data)
+                                }
                             }
                         }
                     }
                     MediaItemHeader(
                         modifier = Modifier
                             .animateItem(
-                                fadeInSpec = null
+                                fadeInSpec = null,
+                                placementSpec = null,
+                                fadeOutSpec = null
                             )
                             .pinchItem(key = it.key),
                         date = remember(it) {
@@ -371,7 +364,8 @@ private fun <T : Media> GridPinchZoomScope.MediaGridContentWithHeaders(
                                 )
                                 .animateItem(
                                     fadeInSpec = null,
-                                    fadeOutSpec = if (isScrolling) null else spring()
+                                    placementSpec = null,
+                                    fadeOutSpec = null
                                 )
                                 .pinchItem(key = it.key),
                             media = it.media,
@@ -397,6 +391,7 @@ private fun <T : Media> GridPinchZoomScope.MediaGridContentWithHeaders(
 
         }
         }
+    }
     }
 }
 
@@ -431,16 +426,7 @@ private fun <T : Media> GridPinchZoomScope.MediaGridContent(
     val allKeys by rememberedDerivedState {
         mediaState.value.media.map { it.key }
     }
-    val isScrolling by rememberedDerivedState {
-        gridState.isScrollInProgress
-    }
-    var canAnimate by rememberSaveable {
-        mutableStateOf(!isScrolling)
-    }
-    LaunchedEffect(isScrolling) {
-        if (!canAnimate) delay(500)
-        canAnimate = !isScrolling
-    }
+    val canAnimate = true
     val selector = LocalMediaSelector.current
     val selectionActive by selector.isSelectionActive.collectAsStateWithLifecycle()
     val selectedMedia = selector.selectedMedia.collectAsStateWithLifecycle()
@@ -450,6 +436,7 @@ private fun <T : Media> GridPinchZoomScope.MediaGridContent(
     }
 
     CompositionLocalProvider(LocalMediaCellState provides cellState) {
+    androidx.compose.runtime.key(gridCells) {
     LazyVerticalGrid(
         state = gridState,
         modifier = modifier
@@ -489,7 +476,8 @@ private fun <T : Media> GridPinchZoomScope.MediaGridContent(
                         )
                         .animateItem(
                             fadeInSpec = null,
-                            fadeOutSpec = if (isScrolling) null else spring()
+                            placementSpec = null,
+                            fadeOutSpec = null
                         )
                         .pinchItem(key = media.key),
                     media = media,
@@ -508,6 +496,7 @@ private fun <T : Media> GridPinchZoomScope.MediaGridContent(
                 )
             }
         }
+    }
     }
     }
 }

@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -8,46 +8,43 @@ package com.dot.gallery.core.presentation.components
 import android.app.Activity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.InsertPhoto
-import androidx.compose.material.icons.rounded.PhotoAlbum
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
@@ -57,11 +54,11 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -74,31 +71,33 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import com.dot.gallery.R
 import com.dot.gallery.core.Settings.Misc.rememberAllowBlur
 import com.dot.gallery.core.Settings.Misc.rememberAutoHideNavBar
-import com.dot.gallery.core.Settings.Misc.rememberOldNavbar
 import com.dot.gallery.feature_node.presentation.util.LocalHazeState
 import com.dot.gallery.feature_node.presentation.util.NavigationItem
 import com.dot.gallery.feature_node.presentation.util.Screen
 import com.dot.gallery.feature_node.presentation.util.rememberBottomBarInset
-import com.dot.gallery.ui.core.icons.Albums
+import com.dot.gallery.ui.core.Icons as GalleryIcons
+import com.dot.gallery.ui.core.icons.AlbumsNordic
+import com.dot.gallery.ui.core.icons.Photos
+import com.dot.gallery.ui.theme.isDarkTheme
 import dev.chrisbanes.haze.LocalHazeStyle
 import dev.chrisbanes.haze.hazeEffect
+import kotlinx.coroutines.launch
 
 @Composable
 fun rememberNavigationItems(): List<NavigationItem> {
     val photosTitle = stringResource(R.string.nav_photos)
     val albumsTitle = stringResource(R.string.nav_albums)
-    val libraryTitle = stringResource(R.string.library)
     return remember {
         mutableListOf(
             NavigationItem(
                 name = photosTitle,
                 route = Screen.PhotosScreen.route,
-                icon = Icons.Rounded.InsertPhoto,
+                icon = GalleryIcons.Photos,
             ),
             NavigationItem(
                 name = albumsTitle,
                 route = Screen.AlbumsScreen.route,
-                icon = Icons.Rounded.PhotoAlbum,
+                icon = GalleryIcons.AlbumsNordic,
             )
         )
     }
@@ -121,24 +120,17 @@ fun AppBarContainer(
     val useNavRail by remember(windowSizeClass) {
         mutableStateOf(windowSizeClass.widthSizeClass > WindowWidthSizeClass.Compact)
     }
-    val useOldNavbar by rememberOldNavbar()
     val hideNavBarSetting by rememberAutoHideNavBar()
     val anySelectedRoute = remember(backStackEntry) {
         bottomNavItems.any { it.route == navController.currentDestination?.route }
     }
 
-    // The classic nav rail only applies in the old-navbar layout on wide screens.
-    val showNavRail by remember(useOldNavbar, useNavRail, bottomBarState, anySelectedRoute) {
-        derivedStateOf { useOldNavbar && useNavRail && bottomBarState && anySelectedRoute }
+    val showNavRail by remember(useNavRail, bottomBarState, anySelectedRoute) {
+        derivedStateOf { useNavRail && bottomBarState && anySelectedRoute }
     }
-    val showClassicNavbar by remember(useOldNavbar, useNavRail, bottomBarState, isScrolling, hideNavBarSetting, anySelectedRoute) {
+    val showFloatingNavbar by remember(useNavRail, bottomBarState, isScrolling, hideNavBarSetting, anySelectedRoute) {
         derivedStateOf {
-            useOldNavbar && !useNavRail && bottomBarState && (!isScrolling || !hideNavBarSetting) && anySelectedRoute
-        }
-    }
-    val showMaterialNavbar by remember(useOldNavbar, bottomBarState, isScrolling, hideNavBarSetting, anySelectedRoute) {
-        derivedStateOf {
-            !useOldNavbar && bottomBarState && (!isScrolling || !hideNavBarSetting) && anySelectedRoute
+            !useNavRail && bottomBarState && (!isScrolling || !hideNavBarSetting) && anySelectedRoute
         }
     }
     val animatedPadding by animateDpAsState(
@@ -146,54 +138,32 @@ fun AppBarContainer(
         label = "animatedPadding"
     )
 
-    // Render the content exactly once. Toggling "use material navigation" must only swap the
-    // navigation bars below, not the whole app content. Previously content() was nested inside
-    // both the useOldNavbar and !useOldNavbar AnimatedVisibility blocks, so flipping the setting
-    // cross-faded (and recomposed) the entire screen, making it blink (#973).
     Box(modifier = Modifier.fillMaxSize()) {
         Box(modifier = Modifier.padding(start = animatedPadding)) {
             content()
         }
-        // Old-navbar layout: classic rail (wide) or classic bottom bar (compact)
+        // Wide screen: Classic rail with modern minimal monochrome styling
         AnimatedVisibility(
             visible = showNavRail,
             enter = slideInHorizontally { it * -2 },
             exit = slideOutHorizontally { it * -2 }
         ) {
-            ClassicNavigationRail(
+            NordicNavigationRail(
                 backStackEntry = backStackEntry,
                 navigationItems = bottomNavItems,
                 onClick = { navigate(navController, it) }
             )
         }
-        AnimatedVisibility(
-            modifier = Modifier.align(Alignment.BottomCenter),
-            visible = showClassicNavbar,
-            enter = slideInVertically { it * 2 },
-            exit = slideOutVertically { it * 2 },
-            content = {
-                ClassicNavBar(
-                    backStackEntry = backStackEntry,
-                    navigationItems = bottomNavItems,
-                    onClick = { navigate(navController, it) },
-                )
-            }
-        )
-        // Material (new) navbar: floating bar
+        // Phone / Compact: Nordic Floating Capsule Bar
         AnimatedVisibility(
             modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(bottom = rememberBottomBarInset(paddingValues)),
-            visible = showMaterialNavbar,
+                .align(Alignment.BottomCenter)
+                .padding(bottom = rememberBottomBarInset(paddingValues) + 16.dp),
+            visible = showFloatingNavbar,
             enter = slideInVertically { it * 2 },
             exit = slideOutVertically { it * 2 },
             content = {
-                val modifier = remember(useNavRail) {
-                    if (useNavRail) Modifier.requiredWidth((110 * bottomNavItems.size).dp)
-                    else Modifier.fillMaxWidth()
-                }
-                GalleryNavBar(
-                    modifier = modifier,
+                NordicCapsuleNavBar(
                     backStackEntry = backStackEntry,
                     navigationItems = bottomNavItems,
                     onClick = { navigate(navController, it) }
@@ -205,134 +175,133 @@ fun AppBarContainer(
 
 private fun navigate(navController: NavController, route: String) {
     navController.navigate(route) {
-        // Pop up to the start destination of the graph to
-        // avoid building up a large stack of destinations
-        // on the back stack as users select items
         popUpTo(navController.graph.findStartDestination().id) {
             saveState = true
         }
-        // Avoid multiple copies of the same destination when
-        // reselecting the same item
         launchSingleTop = true
-        // Restore state when reselecting a previously selected item
         restoreState = true
     }
 }
 
+/**
+ * Modern Nordic Studio Floating Capsule Navigation Bar
+ * Lightweight, monochrome, floating pill with smooth spring expansion.
+ */
 @Composable
-fun GalleryNavBar(
-    modifier: Modifier,
+fun NordicCapsuleNavBar(
+    modifier: Modifier = Modifier,
     backStackEntry: NavBackStackEntry?,
     navigationItems: List<NavigationItem>,
-    onClick: (route: String) -> Unit,
+    onClick: (route: String) -> Unit
 ) {
     val allowBlur by rememberAllowBlur()
-    val surfaceColor = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp)
-    val backgroundModifier = remember (allowBlur) {
-        if (!allowBlur) {
-            Modifier.background(
-                color = surfaceColor,
+    val isDark = isDarkTheme()
+    val surfaceColor = if (isDark) Color(0xFF141414) else Color(0xFFFFFFFF)
+    val borderColor = if (isDark) Color(0xFF282828) else Color(0xFFE8E8E8)
+
+    val backgroundModifier = if (!allowBlur) {
+        Modifier.background(
+            color = surfaceColor,
+            shape = RoundedCornerShape(100)
+        )
+    } else {
+        Modifier
+    }
+
+    Surface(
+        modifier = modifier
+            .height(56.dp)
+            .clip(RoundedCornerShape(100))
+            .border(
+                width = 1.dp,
+                color = borderColor,
                 shape = RoundedCornerShape(100)
             )
-        } else {
-            Modifier
-        }
-    }
-    Row(
-        modifier = Modifier
-            .padding(horizontal = 32.dp, vertical = 32.dp)
-            .then(modifier)
-            .height(64.dp)
-            .clip(RoundedCornerShape(100))
             .then(backgroundModifier)
             .hazeEffect(
                 state = LocalHazeState.current,
                 style = LocalHazeStyle.current
             ),
-        verticalAlignment = Alignment.CenterVertically
+        color = if (allowBlur) Color.Transparent else surfaceColor,
+        shadowElevation = 8.dp,
+        shape = RoundedCornerShape(100)
     ) {
-        navigationItems.forEach { item ->
-            val selected = remember(item, backStackEntry) {
-                item.route == backStackEntry?.destination?.route
-            }
-            GalleryNavBarItem(
-                navItem = item,
-                isSelected = selected,
-                onClick = onClick
-            )
-        }
-    }
-}
+        Row(
+            modifier = Modifier
+                .padding(4.dp)
+                .wrapContentWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            navigationItems.forEach { item ->
+                val selected = item.route == backStackEntry?.destination?.route
 
-@Stable
-@Composable
-private fun Label(item: NavigationItem) = Text(
-    text = item.name,
-    fontWeight = FontWeight.Medium,
-    style = MaterialTheme.typography.bodyMedium,
-)
+                val itemBgColor by animateColorAsState(
+                    targetValue = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                    label = "itemBgColor"
+                )
+                val itemContentColor by animateColorAsState(
+                    targetValue = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                    label = "itemContentColor"
+                )
+                val itemPaddingHorizontal by animateDpAsState(
+                    targetValue = if (selected) 20.dp else 16.dp,
+                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                    label = "itemPaddingHorizontal"
+                )
 
-@Stable
-@Composable
-private fun Icon(item: NavigationItem) = Icon(
-    imageVector = item.icon,
-    contentDescription = item.name,
-)
-
-@Composable
-fun ClassicNavBar(
-    backStackEntry: NavBackStackEntry?,
-    navigationItems: List<NavigationItem>,
-    onClick: (route: String) -> Unit
-) {
-    NavigationBar(
-        modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp)
-    ) {
-        val coroutineScope = rememberCoroutineScope()
-        navigationItems.forEach { item ->
-            val selected = item.route == backStackEntry?.destination?.route
-            val scale = remember { Animatable(1f) }
-            NavigationBarItem(
-                selected = selected,
-                colors = NavigationBarItemDefaults.colors(
-                    indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
-                    selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
-                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-                onClick = {
-                    coroutineScope.launch {
-                        scale.animateTo(
-                            targetValue = 0.8f,
-                            animationSpec = tween(durationMillis = 50)
-                        )
-                        scale.animateTo(
-                            targetValue = 1f,
-                            animationSpec = spring(
-                                dampingRatio = Spring.DampingRatioMediumBouncy,
-                                stiffness = Spring.StiffnessLow
+                Row(
+                    modifier = Modifier
+                        .height(48.dp)
+                        .clip(RoundedCornerShape(100))
+                        .background(itemBgColor)
+                        .animateContentSize(spring(stiffness = Spring.StiffnessMediumLow))
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null
+                        ) {
+                            if (!selected) {
+                                onClick(item.route)
+                            }
+                        }
+                        .padding(horizontal = itemPaddingHorizontal),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Icon(
+                        imageVector = item.icon,
+                        contentDescription = item.name,
+                        tint = itemContentColor,
+                        modifier = Modifier.size(22.dp)
+                    )
+                    AnimatedVisibility(
+                        visible = selected,
+                        enter = fadeIn(tween(180)) + expandHorizontally(spring(stiffness = Spring.StiffnessMediumLow)),
+                        exit = fadeOut(tween(120)) + shrinkHorizontally(spring(stiffness = Spring.StiffnessMediumLow))
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = item.name,
+                                color = itemContentColor,
+                                style = MaterialTheme.typography.labelLarge.copy(
+                                    fontWeight = FontWeight.SemiBold
+                                ),
+                                maxLines = 1,
+                                softWrap = false
                             )
-                        )
-                    }
-                    if (!selected) {
-                        onClick(item.route)
-                    }
-                },
-                label = { Label(item) },
-                icon = { 
-                    Box(modifier = Modifier.scale(scale.value)) {
-                        Icon(item) 
+                        }
                     }
                 }
-            )
+            }
         }
     }
 }
 
 @Composable
-private fun ClassicNavigationRail(
+private fun NordicNavigationRail(
     backStackEntry: NavBackStackEntry?,
     navigationItems: List<NavigationItem>,
     onClick: (route: String) -> Unit
@@ -346,68 +315,62 @@ private fun ClassicNavigationRail(
             NavigationRailItem(
                 selected = selected,
                 colors = NavigationRailItemDefaults.colors(
-                    indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
-                    selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    indicatorColor = MaterialTheme.colorScheme.primary,
+                    selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                 ),
                 onClick = {
                     if (!selected) {
                         onClick(item.route)
                     }
                 },
-                label = { Label(item) },
-                icon = { Icon(item) }
+                label = {
+                    Text(
+                        text = item.name,
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                },
+                icon = {
+                    Icon(
+                        imageVector = item.icon,
+                        contentDescription = item.name,
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
             )
         }
         Spacer(Modifier.weight(1f))
     }
+}
 
+// Keep classic signatures for compatibility
+@Composable
+fun GalleryNavBar(
+    modifier: Modifier,
+    backStackEntry: NavBackStackEntry?,
+    navigationItems: List<NavigationItem>,
+    onClick: (route: String) -> Unit,
+) {
+    NordicCapsuleNavBar(
+        modifier = modifier,
+        backStackEntry = backStackEntry,
+        navigationItems = navigationItems,
+        onClick = onClick
+    )
 }
 
 @Composable
-fun RowScope.GalleryNavBarItem(
-    navItem: NavigationItem,
-    isSelected: Boolean,
-    onClick: (route: String) -> Unit,
+fun ClassicNavBar(
+    backStackEntry: NavBackStackEntry?,
+    navigationItems: List<NavigationItem>,
+    onClick: (route: String) -> Unit
 ) {
-    val mutableInteraction = remember { MutableInteractionSource() }
-    val selectedColor by animateColorAsState(
-        targetValue = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
-        label = "selectedColor"
+    NordicCapsuleNavBar(
+        backStackEntry = backStackEntry,
+        navigationItems = navigationItems,
+        onClick = onClick
     )
-    val selectedIconColor by animateColorAsState(
-        targetValue = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-        label = "selectedIconColor"
-    )
-    Box(
-        modifier = Modifier
-            .height(64.dp)
-            .weight(1f)
-            // Dummy clickable to intercept clicks from passing under the container
-            .clickable(
-                indication = null,
-                interactionSource = mutableInteraction,
-                onClick = {}
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        Box(
-            modifier = Modifier
-                .height(32.dp)
-                .width(64.dp)
-                .background(
-                    color = selectedColor,
-                    shape = RoundedCornerShape(percent = 100)
-                )
-                .clip(RoundedCornerShape(100))
-                .clickable { if (!isSelected) onClick(navItem.route) },
-        )
-        Icon(
-            modifier = Modifier
-                .size(22.dp),
-            imageVector = navItem.icon,
-            contentDescription = navItem.name,
-            tint = selectedIconColor
-        )
-    }
 }
-

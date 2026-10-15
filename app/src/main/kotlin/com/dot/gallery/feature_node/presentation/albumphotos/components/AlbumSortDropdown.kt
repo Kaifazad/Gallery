@@ -1,13 +1,16 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
 
 package com.dot.gallery.feature_node.presentation.albumphotos.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
@@ -16,6 +19,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,11 +27,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.dot.gallery.R
 import com.dot.gallery.core.Settings.Album.LastSort
 import com.dot.gallery.core.presentation.components.FilterKind
 import com.dot.gallery.feature_node.domain.util.OrderType
+import com.dot.gallery.ui.core.Icons as GalleryIcons
+import com.dot.gallery.ui.core.icons.SortMinimal
+import com.dot.gallery.ui.theme.isDarkTheme
+
+import androidx.compose.material.icons.rounded.FilterList
 
 @Composable
 fun AlbumSortDropdown(
@@ -38,10 +50,15 @@ fun AlbumSortDropdown(
     var expanded by rememberSaveable { mutableStateOf(false) }
 
     Box(modifier = modifier) {
-        IconButton(onClick = { expanded = true }) {
+        IconButton(
+            modifier = Modifier.size(40.dp),
+            onClick = { expanded = true }
+        ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Outlined.Sort,
-                contentDescription = stringResource(R.string.sort)
+                imageVector = Icons.Rounded.FilterList,
+                contentDescription = stringResource(R.string.sort),
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(24.dp)
             )
         }
 

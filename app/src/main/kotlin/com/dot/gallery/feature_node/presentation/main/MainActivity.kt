@@ -12,7 +12,6 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -34,7 +33,6 @@ import com.dot.gallery.core.MediaSelector
 import com.dot.gallery.core.Settings.Misc.getSecureMode
 import com.dot.gallery.core.presentation.components.util.permissionGranted
 import com.dot.gallery.core.Settings.Misc.rememberAllowBlur
-import com.dot.gallery.core.Settings.Misc.rememberForceTheme
 import com.dot.gallery.core.Settings.Misc.rememberIsDarkMode
 import com.dot.gallery.core.presentation.components.AppBarContainer
 import com.dot.gallery.core.presentation.components.NavigationComp
@@ -105,12 +103,7 @@ class MainActivity : AppCompatActivity() {
                 val isScrolling = remember { mutableStateOf(false) }
                 val bottomBarState = rememberSaveable { mutableStateOf(true) }
                 val systemBarFollowThemeState = rememberSaveable { mutableStateOf(true) }
-                val forcedTheme by rememberForceTheme()
-                val localDarkTheme by rememberIsDarkMode()
-                val systemDarkTheme = isSystemInDarkTheme()
-                val darkTheme by remember(forcedTheme, localDarkTheme, systemDarkTheme) {
-                    mutableStateOf(if (forcedTheme) localDarkTheme else systemDarkTheme)
-                }
+                val darkTheme by rememberIsDarkMode()
                 LaunchedEffect(eventHandler, navController) {
                     eventHandler.navigateAction = {
                         navController.navigate(it) {

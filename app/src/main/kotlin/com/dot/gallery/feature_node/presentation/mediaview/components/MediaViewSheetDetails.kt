@@ -1,8 +1,3 @@
-﻿/*
- * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
- * SPDX-License-Identifier: Apache-2.0
- */
-
 package com.dot.gallery.feature_node.presentation.mediaview.components
 
 import android.widget.Toast
@@ -15,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -24,7 +20,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.GpsOff
 import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -49,14 +44,11 @@ import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
 import com.dot.gallery.R
 import com.dot.gallery.core.Constants.Animation.enterAnimation
 import com.dot.gallery.core.Constants.Animation.exitAnimation
 import com.dot.gallery.core.LocalEventHandler
 import com.dot.gallery.core.LocalMediaHandler
-import com.dot.gallery.core.Settings.Misc.rememberAllowBlur
 import com.dot.gallery.core.navigate
 import com.dot.gallery.core.presentation.components.DragHandle
 import com.dot.gallery.core.presentation.components.NavigationBarSpacer
@@ -69,7 +61,6 @@ import com.dot.gallery.feature_node.domain.model.rememberLocationData
 import com.dot.gallery.feature_node.domain.model.rememberMediaDateCaption
 import com.dot.gallery.feature_node.domain.util.canMakeActions
 import com.dot.gallery.feature_node.domain.util.fileExtension
-
 import com.dot.gallery.feature_node.domain.util.getUri
 import com.dot.gallery.feature_node.domain.util.isCloud
 import com.dot.gallery.feature_node.domain.util.isEncrypted
@@ -81,9 +72,6 @@ import com.dot.gallery.feature_node.presentation.exif.MetadataEditSheet
 import com.dot.gallery.feature_node.presentation.mediaview.components.media.MotionPhotoShotsSection
 import com.dot.gallery.feature_node.presentation.mediaview.components.media.MotionPhotoState
 import com.dot.gallery.feature_node.presentation.mediaview.rememberedDerivedState
-import com.dot.gallery.feature_node.presentation.util.GlideInvalidation
-import com.dot.gallery.feature_node.presentation.util.LocalHazeState
-import com.dot.gallery.feature_node.presentation.util.hazeEffectScaled
 import com.dot.gallery.feature_node.presentation.util.Screen
 import com.dot.gallery.feature_node.presentation.util.launchWriteRequest
 import com.dot.gallery.feature_node.presentation.util.printDebug
@@ -91,11 +79,8 @@ import com.dot.gallery.feature_node.presentation.util.rememberActivityResult
 import com.dot.gallery.feature_node.presentation.util.rememberAppBottomSheetState
 import com.dot.gallery.feature_node.presentation.util.rememberMediaInfo
 import com.dot.gallery.feature_node.presentation.util.writeRequest
-import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
-import dev.chrisbanes.haze.materials.HazeMaterials
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalHazeMaterialsApi::class, ExperimentalGlideComposeApi::class)
 @Composable
 fun <T : Media> MediaViewSheetDetails(
     albumsState: State<AlbumState>,
@@ -113,81 +98,31 @@ fun <T : Media> MediaViewSheetDetails(
         printDebug("Available metadata for ${currentMedia?.id}:\n${metadata.toString()}")
     }
     val handler = LocalMediaHandler.current
-    val isBlurEnabled by rememberAllowBlur()
-    val surfaceColor = MaterialTheme.colorScheme.surface
     val surfaceColorVariant = MaterialTheme.colorScheme.surfaceContainer
     val surfaceContainerHigh = MaterialTheme.colorScheme.surfaceContainerHigh
-    val sheetCardBackgroundModifier = remember(isBlurEnabled) {
-        if (!isBlurEnabled) {
-            Modifier.background(
-                color = surfaceColorVariant,
-                shape = RoundedCornerShape(16.dp)
-            )
-        } else {
-            Modifier
-        }
-    }
-    val sheetHazeStyle = HazeMaterials.thin(
-        containerColor = surfaceColor
+    val sheetCardBackgroundModifier = Modifier.background(
+        color = surfaceColorVariant,
+        shape = RoundedCornerShape(20.dp)
     )
-    val sheetCardHazeStyle = HazeMaterials.regular(
-        containerColor = surfaceColor
+    val iconBackgroundModifier = Modifier.background(
+        color = surfaceContainerHigh,
+        shape = RoundedCornerShape(10.dp)
     )
-
-    val sheetCardButtonHazeStyle = HazeMaterials.thick(
-        containerColor = surfaceColorVariant
+    val buttonBackgroundModifier = Modifier.background(
+        color = surfaceContainerHigh,
+        shape = RoundedCornerShape(24.dp)
     )
-    val iconBackgroundHazeStyle = HazeMaterials.thick(
-        containerColor = surfaceContainerHigh
-    )
-    val iconBackgroundModifier = remember(isBlurEnabled) {
-        if (!isBlurEnabled) {
-            Modifier.background(
-                color = surfaceContainerHigh,
-                shape = RoundedCornerShape(10.dp)
-            )
-        } else {
-            Modifier
-        }
-    }
-    val buttonBackgroundModifier = remember(isBlurEnabled) {
-        if (!isBlurEnabled) {
-            Modifier.background(
-                color = surfaceContainerHigh,
-                shape = RoundedCornerShape(12.dp)
-            )
-        } else {
-            Modifier
-        }
-    }
-    val sheetBackgroundModifier = remember(isBlurEnabled) {
-        if (!isBlurEnabled) {
-            Modifier.background(
-                color = surfaceColor,
-                shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
-            )
-        } else {
-            Modifier
-        }
-    }
     Column(
         modifier = Modifier
             .widthIn(max = 600.dp)
             .fillMaxWidth()
             .clip(
                 RoundedCornerShape(
-                    topStart = 24.dp,
-                    topEnd = 24.dp
+                    topStart = 28.dp,
+                    topEnd = 28.dp
                 )
             )
-            .then(sheetBackgroundModifier)
-            .hazeEffectScaled(
-                state = LocalHazeState.current,
-                style = sheetHazeStyle
-            )
-            .graphicsLayer {
-                translationY = -1f
-            }
+            .background(MaterialTheme.colorScheme.surface)
     ) {
 
         Column(
@@ -286,12 +221,8 @@ fun <T : Media> MediaViewSheetDetails(
                             modifier = Modifier
                                 .widthIn(max = 600.dp)
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(16.dp))
+                                .clip(RoundedCornerShape(20.dp))
                                 .then(sheetCardBackgroundModifier)
-                                .hazeEffectScaled(
-                                    state = LocalHazeState.current,
-                                    style = sheetCardHazeStyle
-                                )
                                 .padding(16.dp)
                         ) {
                             DateHeader(
@@ -320,40 +251,32 @@ fun <T : Media> MediaViewSheetDetails(
                                 if (currentMedia.isRaw) {
                                     MediaInfoChip(
                                         text = currentMedia.fileExtension.toUpperCase(Locale.current),
-                                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+                                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        contentColor = MaterialTheme.colorScheme.onSurface
                                     )
                                 }
                                 if (currentMedia.isEncrypted) {
                                     MediaInfoChip(
                                         text = stringResource(R.string.encrypted),
-                                        containerColor = MaterialTheme.colorScheme.error,
-                                        contentColor = MaterialTheme.colorScheme.onError
+                                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        contentColor = MaterialTheme.colorScheme.onSurface
                                     )
                                 }
                                 if (currentMedia.isCloud) {
                                     MediaInfoChip(
                                         text = stringResource(R.string.cloud_media),
-                                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        contentColor = MaterialTheme.colorScheme.onSurface
                                     )
                                 }
                             }
                             LocationItem(
-                                iconBackgroundModifier = Modifier
-                                    .then(iconBackgroundModifier)
-                                    .hazeEffectScaled(
-                                        state = LocalHazeState.current,
-                                        style = iconBackgroundHazeStyle
-                                    ),
+                                iconBackgroundModifier = iconBackgroundModifier,
                                 locationData = locationData,
-                                mediaUri = currentMedia.getUri(),
-                                onShowInApp = {
-                                    allMetadataEventHandler.navigate(Screen.LocationsScreen())
-                                }
+                                mediaUri = currentMedia.getUri()
                             )
                             AnimatedVisibility(
-                                visible = currentMedia.canMakeActions
+                                visible = currentMedia.canMakeActions && locationData != null
                             ) {
                                 Row(
                                     modifier = Modifier
@@ -361,88 +284,42 @@ fun <T : Media> MediaViewSheetDetails(
                                         .padding(top = 4.dp),
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
-                                    AnimatedVisibility(
-                                        modifier = Modifier.weight(1f),
-                                        visible = locationData != null
-                                    ) {
-                                        Row(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .clip(RoundedCornerShape(12.dp))
-                                                .background(
-                                                    color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.1f),
-                                                    shape = RoundedCornerShape(12.dp)
-                                                )
-                                                .clickable {
-                                                    scope.launch {
-                                                        exifDeleteMode = 1
-                                                        exifAttributesEditResult.launchWriteRequest(
-                                                            currentMedia.writeRequest(
-                                                                context.contentResolver
-                                                            ),
-                                                            doExifEdit
-                                                        )
-                                                    }
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(42.dp)
+                                            .clip(RoundedCornerShape(21.dp))
+                                            .background(
+                                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                                shape = RoundedCornerShape(21.dp)
+                                            )
+                                            .clickable {
+                                                scope.launch {
+                                                    exifDeleteMode = 1
+                                                    exifAttributesEditResult.launchWriteRequest(
+                                                        currentMedia.writeRequest(
+                                                            context.contentResolver
+                                                        ),
+                                                        doExifEdit
+                                                    )
                                                 }
-                                                .padding(12.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.Center
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Rounded.GpsOff,
-                                                contentDescription = stringResource(R.string.delete_location),
-                                                modifier = Modifier.size(16.dp),
-                                                tint = MaterialTheme.colorScheme.tertiary
-                                            )
-                                            Text(
-                                                text = stringResource(R.string.delete_location),
-                                                style = MaterialTheme.typography.labelMedium,
-                                                color = MaterialTheme.colorScheme.tertiary,
-                                                modifier = Modifier.padding(start = 8.dp)
-                                            )
-                                        }
-                                    }
-                                    AnimatedVisibility(
-                                        modifier = Modifier.weight(1f),
-                                        visible = metadata?.lensDescription != null
+                                            }
+                                            .padding(horizontal = 14.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.Center
                                     ) {
-                                        Row(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .clip(RoundedCornerShape(12.dp))
-                                                .then(buttonBackgroundModifier)
-                                                .hazeEffectScaled(
-                                                    state = LocalHazeState.current,
-                                                    style = sheetCardButtonHazeStyle
-                                                )
-                                                .clickable {
-                                                    scope.launch {
-                                                        exifDeleteMode = 0
-                                                        exifAttributesEditResult.launchWriteRequest(
-                                                            currentMedia.writeRequest(
-                                                                context.contentResolver
-                                                            ),
-                                                            doExifEdit
-                                                        )
-                                                    }
-                                                }
-                                                .padding(12.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.Center
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Rounded.LocalFireDepartment,
-                                                contentDescription = stringResource(R.string.delete_metadata),
-                                                modifier = Modifier.size(16.dp),
-                                                tint = MaterialTheme.colorScheme.onSurface
-                                            )
-                                            Text(
-                                                text = stringResource(R.string.delete_metadata),
-                                                style = MaterialTheme.typography.labelMedium,
-                                                color = MaterialTheme.colorScheme.onSurface,
-                                                modifier = Modifier.padding(start = 8.dp)
-                                            )
-                                        }
+                                        Icon(
+                                            imageVector = Icons.Rounded.GpsOff,
+                                            contentDescription = stringResource(R.string.delete_location),
+                                            modifier = Modifier.size(16.dp),
+                                            tint = MaterialTheme.colorScheme.onSurface
+                                        )
+                                        Text(
+                                            text = stringResource(R.string.delete_location),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            modifier = Modifier.padding(start = 8.dp)
+                                        )
                                     }
                                 }
                             }
@@ -455,12 +332,8 @@ fun <T : Media> MediaViewSheetDetails(
                                 modifier = Modifier
                                     .widthIn(max = 600.dp)
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(16.dp))
+                                    .clip(RoundedCornerShape(20.dp))
                                     .then(sheetCardBackgroundModifier)
-                                    .hazeEffectScaled(
-                                        state = LocalHazeState.current,
-                                        style = sheetCardHazeStyle
-                                    )
                                     .padding(16.dp)
                             )
                         }
@@ -470,12 +343,8 @@ fun <T : Media> MediaViewSheetDetails(
                             modifier = Modifier
                                 .widthIn(max = 600.dp)
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(16.dp))
+                                .clip(RoundedCornerShape(20.dp))
                                 .then(sheetCardBackgroundModifier)
-                                .hazeEffectScaled(
-                                    state = LocalHazeState.current,
-                                    style = sheetCardHazeStyle
-                                )
                                 .padding(vertical = 16.dp)
                         ) {
                             mediaInfoList.forEach {
@@ -486,20 +355,13 @@ fun <T : Media> MediaViewSheetDetails(
                                     label = it.label,
                                     content = it.content,
                                     icon = it.icon,
-                                    iconBackgroundModifier = Modifier
-                                        .then(iconBackgroundModifier)
-                                        .hazeEffectScaled(
-                                            state = LocalHazeState.current,
-                                            style = iconBackgroundHazeStyle
-                                        ),
+                                    iconBackgroundModifier = iconBackgroundModifier,
                                     trailingContent = {
                                         if (it.trailingIcon != null && currentMedia.canMakeActions) {
                                             MediaInfoChip(
                                                 text = stringResource(R.string.edit),
-                                                contentColor = MaterialTheme.colorScheme.secondary,
-                                                containerColor = MaterialTheme.colorScheme.secondary.copy(
-                                                    alpha = 0.1f
-                                                ),
+                                                contentColor = MaterialTheme.colorScheme.onSurface,
+                                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                                                 onClick = {
                                                     scope.launch {
                                                         metadataSheetState.show()
@@ -522,12 +384,7 @@ fun <T : Media> MediaViewSheetDetails(
                                     label = stringResource(R.string.view_all_metadata),
                                     content = stringResource(R.string.metadata),
                                     icon = Icons.Rounded.Info,
-                                    iconBackgroundModifier = Modifier
-                                        .then(iconBackgroundModifier)
-                                        .hazeEffectScaled(
-                                            state = LocalHazeState.current,
-                                            style = iconBackgroundHazeStyle
-                                        ),
+                                    iconBackgroundModifier = iconBackgroundModifier,
                                     onClick = {
                                         allMetadataEventHandler.navigate(
                                             Screen.MetadataViewScreen.uriAndType(

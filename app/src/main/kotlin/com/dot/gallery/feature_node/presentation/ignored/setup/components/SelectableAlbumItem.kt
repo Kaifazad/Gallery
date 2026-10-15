@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.feature_node.presentation.ignored.setup.components
+package com.dot.gallery.feature_node.presentation.ignored.setup.components
 
 import android.net.Uri
 import androidx.compose.animation.core.animateFloatAsState
@@ -24,22 +24,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
+import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import com.dot.gallery.feature_node.domain.model.Album
-import com.dot.gallery.feature_node.presentation.util.GlideInvalidation
 import com.dot.gallery.feature_node.presentation.util.PreviewHost
 
 /**
  * A selectable album grid item with thumbnail, selection indicator,
  * and label. Supports disabled state for already-ignored albums.
  */
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun SelectableAlbumItem(
     album: Album,
@@ -76,17 +74,15 @@ fun SelectableAlbumItem(
                         shape = RoundedCornerShape(12.dp)
                     )
             ) {
-                GlideImage(
+                LocalMediaImageRenderer.current.RenderImage(
                     model = album.uri,
                     contentDescription = album.label,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxSize()
-                        .clip(RoundedCornerShape(12.dp)),
-                    alpha = alpha,
-                    requestBuilderTransform = {
-                        it.signature(GlideInvalidation.signature(album))
-                    }
+                        .clip(RoundedCornerShape(12.dp))
+                        .alpha(alpha),
+                    signature = album
                 )
 
                 // Selection indicator

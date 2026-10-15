@@ -30,6 +30,7 @@ import com.dot.gallery.feature_node.presentation.exif.MetadataDirectory
 import com.dot.gallery.feature_node.presentation.exif.MetadataTag
 import com.dot.gallery.feature_node.presentation.util.printDebug
 import com.dot.gallery.feature_node.presentation.util.printWarning
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
@@ -54,18 +55,24 @@ class IsolatedMetadataParser(private val context: Context) {
     @Volatile
     private var bound = false
 
+    @Volatile
+    private var connectDeferred: CompletableDeferred<Messenger?>? = null
+
     private val bindMutex = Mutex()
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
-            serviceMessenger = Messenger(binder)
+            val messenger = Messenger(binder)
+            serviceMessenger = messenger
             bound = true
+            connectDeferred?.complete(messenger)
             printDebug("IsolatedMetadataParser: service connected")
         }
 
         override fun onServiceDisconnected(name: ComponentName?) {
             serviceMessenger = null
             bound = false
+            connectDeferred?.complete(null)
             printWarning("IsolatedMetadataParser: service disconnected")
         }
     }
@@ -76,18 +83,17 @@ class IsolatedMetadataParser(private val context: Context) {
         if (bound && serviceMessenger != null) return
         bindMutex.withLock {
             if (bound && serviceMessenger != null) return
+            val deferred = CompletableDeferred<Messenger?>()
+            connectDeferred = deferred
             withContext(Dispatchers.Main) {
                 val intent = Intent(context, IsolatedMetadataService::class.java)
                 context.bindService(intent, connection, Context.BIND_AUTO_CREATE)
             }
-            // Wait for connection (up to 5s)
-            var attempts = 0
-            while (serviceMessenger == null && attempts < 50) {
-                kotlinx.coroutines.delay(100)
-                attempts++
+            withTimeoutOrNull(3_000L) {
+                deferred.await()
             }
             if (serviceMessenger == null) {
-                printWarning("IsolatedMetadataParser: bind timed out after 5s")
+                printWarning("IsolatedMetadataParser: bind timed out")
             }
         }
     }
@@ -409,6 +415,6 @@ class IsolatedMetadataParser(private val context: Context) {
     }
 
     companion object {
-        private const val SERVICE_TIMEOUT_MS = 30_000L
+        private const val SERVICE_TIMEOUT_MS = 8_000L
     }
 }

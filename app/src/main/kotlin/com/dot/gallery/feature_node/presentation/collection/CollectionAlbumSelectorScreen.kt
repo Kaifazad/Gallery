@@ -19,10 +19,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import com.dot.gallery.core.presentation.components.SetupButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
@@ -71,7 +71,7 @@ fun CollectionAlbumSelectorScreen(
     }
 
     val scrollBehavior =
-        TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
+        TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
 
     val titleRes = if (isEditMode) R.string.select_albums_for_collection
         else R.string.select_albums_for_collection
@@ -79,8 +79,8 @@ fun CollectionAlbumSelectorScreen(
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
-                title = { Text(stringResource(titleRes)) },
+            TopAppBar(
+                title = { Text(stringResource(titleRes), fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
                 navigationIcon = { NavigationBackButton() },
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(

@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.feature_node.presentation.ignored.setup
+package com.dot.gallery.feature_node.presentation.ignored.setup
 
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -64,7 +64,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
 import com.dot.gallery.R
 import com.dot.gallery.core.Constants
 import com.dot.gallery.core.Settings.Album.rememberAlbumGridSize
@@ -374,7 +373,7 @@ private fun AlbumSelectionStepContent(
     }
 }
 
-@OptIn(ExperimentalGlideComposeApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SingleAlbumSelectionContent(
     uiState: IgnoredSetupUiState,
@@ -479,7 +478,7 @@ private fun SingleAlbumSelectionContent(
     }
 }
 
-@OptIn(ExperimentalGlideComposeApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MultipleAlbumSelectionContent(
     uiState: IgnoredSetupUiState,

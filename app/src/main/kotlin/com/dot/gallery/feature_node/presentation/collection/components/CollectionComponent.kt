@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -6,6 +6,7 @@ package com.dot.gallery.feature_node.presentation.collection.components
 
 import android.content.ContentUris
 import android.provider.MediaStore
+import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import com.dot.gallery.feature_node.presentation.util.formatSize
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -48,9 +49,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
-import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.dot.gallery.R
 import com.dot.gallery.feature_node.domain.model.CollectionWithCount
 import com.dot.gallery.feature_node.presentation.common.components.OptionItem
@@ -59,7 +57,7 @@ import com.dot.gallery.feature_node.presentation.util.rememberAppBottomSheetStat
 import com.dot.gallery.feature_node.presentation.util.rememberFeedbackManager
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalGlideComposeApi::class, ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CollectionComponent(
     modifier: Modifier = Modifier,
@@ -180,7 +178,7 @@ fun CollectionComponent(
             }
 
             if (thumbnailUri != null) {
-                GlideImage(
+                LocalMediaImageRenderer.current.RenderImage(
                     modifier = Modifier
                         .fillMaxSize()
                         .border(
@@ -200,12 +198,7 @@ fun CollectionComponent(
                         ),
                     model = thumbnailUri,
                     contentDescription = collection.label,
-                    contentScale = ContentScale.Crop,
-                    requestBuilderTransform = {
-                        it.centerCrop()
-                            .diskCacheStrategy(DiskCacheStrategy.ALL)
-                            .thumbnail(it.clone().sizeMultiplier(0.4f))
-                    }
+                    contentScale = ContentScale.Crop
                 )
             } else {
                 Icon(
@@ -279,7 +272,7 @@ fun CollectionComponent(
     }
 }
 
-@OptIn(ExperimentalGlideComposeApi::class, ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CollectionRowComponent(
     modifier: Modifier = Modifier,
@@ -407,18 +400,13 @@ fun CollectionRowComponent(
             modifier = Modifier.aspectRatio(1f)
         ) {
             if (thumbnailUri != null) {
-                GlideImage(
+                LocalMediaImageRenderer.current.RenderImage(
                     modifier = Modifier
                         .fillMaxSize()
                         .clip(RoundedCornerShape(12.dp)),
                     model = thumbnailUri,
                     contentDescription = collection.label,
-                    contentScale = ContentScale.Crop,
-                    requestBuilderTransform = {
-                        it.centerCrop()
-                            .diskCacheStrategy(DiskCacheStrategy.ALL)
-                            .thumbnail(it.clone().sizeMultiplier(0.4f))
-                    }
+                    contentScale = ContentScale.Crop
                 )
             } else {
                 Icon(

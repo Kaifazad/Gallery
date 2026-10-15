@@ -22,9 +22,7 @@ sealed class Screen(val route: String) {
 
         fun idAndAlbum(id: Long, albumId: Long) = "$route?mediaId=$id&albumId=$albumId"
 
-        fun idAndQuery() = "${route}_search?mediaId={mediaId}"
 
-        fun idAndQuery(id: Long) = "${route}_search?mediaId=$id"
 
         fun idAndCategory() = "$route?mediaId={mediaId}&category={category}"
 
@@ -42,17 +40,6 @@ sealed class Screen(val route: String) {
         fun idAndPerson() = "$route?mediaId={mediaId}&personId={personId}"
 
         fun idAndPerson(id: Long, personId: String) = "$route?mediaId=$id&personId=$personId"
-
-        fun idAndLocation() = "$route?mediaId={mediaId}&gpsLocationNameCity={gpsLocationNameCity}&gpsLocationNameCountry={gpsLocationNameCountry}"
-
-        fun idAndLocation(id: Long, gpsLocationNameCity: String, gpsLocationNameCountry: String) = "$route?mediaId=$id&gpsLocationNameCity=$gpsLocationNameCity&gpsLocationNameCountry=$gpsLocationNameCountry"
-    }
-
-    data object LocationPhotosScreen : Screen("location_photos_screen") {
-
-        fun location() = "$route?gpsLocationNameCity={gpsLocationNameCity}&gpsLocationNameCountry={gpsLocationNameCountry}"
-
-        fun location(gpsLocationNameCity: String, gpsLocationNameCountry: String) = "$route?gpsLocationNameCity=$gpsLocationNameCity&gpsLocationNameCountry=$gpsLocationNameCountry"
 
     }
 
@@ -78,25 +65,12 @@ sealed class Screen(val route: String) {
 
     data object SetupScreen: Screen("setup_screen")
     data object AboutScreen : Screen("about_screen")
-    data object UpdatesScreen : Screen("updates_screen")
-    data object BugReportScreen : Screen("bug_report_screen")
-    data object PrivacyPolicyScreen : Screen("privacy_policy_screen")
-    data object WidgetScreen : Screen("widget_screen")
 
     data object VaultScreen : Screen("vault_screen")
     data object PrivateFolderScreen : Screen("private_folder_screen")
     data object PrivateFolderSecurityScreen : Screen("private_folder_security_screen")
 
-    data object LibraryScreen : Screen("library_screen")
 
-
-    data object LocationsScreen : Screen("locations_screen") {
-
-        fun withMediaId() = "$route?mediaId={mediaId}"
-
-        fun withMediaId(mediaId: Long) = "$route?mediaId=$mediaId"
-
-    }
 
 
     data object AlbumGroupViewScreen : Screen("album_group_view_screen") {
@@ -135,10 +109,6 @@ sealed class Screen(val route: String) {
 
     }
 
-    data object DateFormatScreen : Screen("date_format_screen")
-
-    data object SearchScreen : Screen("search_screen")
-
     data object MetadataViewScreen : Screen("metadata_view_screen") {
 
         fun uriAndType() = "$route?mediaUri={mediaUri}&isVideo={isVideo}"
@@ -149,12 +119,6 @@ sealed class Screen(val route: String) {
 
 
 
-    data object StoryViewerScreen : Screen("story_viewer_screen") {
-        fun cardId() = "$route?cardId={cardId}"
-        fun cardId(id: Long) = "$route?cardId=$id"
-    }
-
-    data object StoryCardsSettingsScreen : Screen("story_cards_settings_screen")
 
 
 

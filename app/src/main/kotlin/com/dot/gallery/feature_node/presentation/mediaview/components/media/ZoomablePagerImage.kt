@@ -159,9 +159,7 @@ fun <T : Media> ZoomablePagerImage(
     val fullImageState = rememberAsyncImageState()
     val fullPainter = rememberAsyncImagePainter(
         request = ComposableImageRequest(mediaUri) {
-            if (isEncrypted || isAnimated) {
-                crossfade(durationMillis = 200)
-            }
+            crossfade(durationMillis = 150)
             setExtra("realMimeType", media.mimeType)
             if (isEncrypted) {
                 setExtra(key = "mediaKeyPreviewEnc", value = media.idLessKey)

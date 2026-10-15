@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -51,14 +51,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
-import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.dot.gallery.R
 import com.dot.gallery.core.LocalMediaDistributor
+import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import com.dot.gallery.core.presentation.components.NavigationBackButton
 import com.dot.gallery.feature_node.domain.model.Album
-import com.dot.gallery.feature_node.presentation.util.GlideInvalidation
 import com.dot.gallery.feature_node.presentation.util.formatSize
 import com.dot.gallery.feature_node.presentation.util.rememberFeedbackManager
 
@@ -177,7 +174,7 @@ fun EditGroupScreen(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalGlideComposeApi::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun EditGroupAlbumItem(
     modifier: Modifier = Modifier,
@@ -239,7 +236,7 @@ private fun EditGroupAlbumItem(
                         .padding(48.dp)
                 )
             } else {
-                GlideImage(
+                Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .border(
@@ -255,17 +252,16 @@ private fun EditGroupAlbumItem(
                                 feedbackManager.vibrate()
                                 onClick()
                             }
-                        ),
-                    model = album.uri,
-                    contentDescription = album.label,
-                    contentScale = ContentScale.Crop,
-                    requestBuilderTransform = {
-                        val newRequest = it.centerCrop()
-                            .diskCacheStrategy(DiskCacheStrategy.ALL)
-                        newRequest.thumbnail(newRequest.clone().sizeMultiplier(0.4f))
-                            .signature(GlideInvalidation.signature(album))
-                    }
-                )
+                        )
+                ) {
+                    LocalMediaImageRenderer.current.RenderImage(
+                        modifier = Modifier.fillMaxSize(),
+                        model = album.uri,
+                        contentDescription = album.label,
+                        contentScale = ContentScale.Crop,
+                        signature = album
+                    )
+                }
             }
         }
         Text(

@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -36,7 +36,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
@@ -45,8 +46,11 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.SelectAll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
@@ -216,329 +220,268 @@ fun <T : Media> BoxScope.SelectionSheet(
     val trashEnabled = rememberTrashEnabled()
 
     AnimatedVisibility(
-        modifier = modifier,
+        modifier = modifier.align(Alignment.BottomCenter),
         visible = isSelectionActive,
-        enter = slideInVertically { it * 2 },
-        exit = slideOutVertically { it * 2 }
+        enter = slideInVertically { it },
+        exit = slideOutVertically { it }
     ) {
-        val allowBlur by rememberAllowBlur()
-        val surfaceColor = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp)
-        val backgroundModifier = remember(allowBlur) {
-            if (!allowBlur) {
-                Modifier.background(
-                    color = surfaceColor,
-                    shape = Shapes.extraLarge
-                )
-            } else {
-                Modifier
-            }
-        }
-        val shape = Shapes.extraLarge
-        Column(
-            modifier = Modifier
-                .padding(horizontal = 32.dp)
-                .navigationBarsPadding()
-                .then(sizeModifier)
-                .wrapContentHeight()
-                .clip(shape)
-                .padding(vertical = 16.dp)
-                .align(Alignment.BottomEnd),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            shadowElevation = 16.dp,
+            border = BorderStroke(
+                width = 0.5.dp,
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+            )
         ) {
-            // Top row â€” driven by config, horizontally scrollable with fade
-            val topScrollState = rememberScrollState()
-            val rightAligned = sanitizedConfig.topActionsRightAligned
-            Box(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                    .drawWithContent {
-                        drawContent()
-                        val fadeWidth = 32.dp.toPx()
-                        if (topScrollState.canScrollForward) {
-                            drawRect(
-                                brush = Brush.horizontalGradient(
-                                    colors = listOf(Color.Black, Color.Transparent),
-                                    startX = size.width - fadeWidth,
-                                    endX = size.width
-                                ),
-                                blendMode = BlendMode.DstIn
-                            )
-                        }
-                    }
+                    .navigationBarsPadding()
+                    .padding(top = 16.dp, bottom = 10.dp, start = 16.dp, end = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                if (rightAligned) {
+                // Top row — Clean Redesigned Cancel & Select All Bar
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    // Left: Cancel Button showing selected count
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(100))
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .clickable {
+                                scope.launch { selector.clearSelection() }
+                            }
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        // CLOSE stays on the left
-                        if (SelectionAction.CLOSE in sanitizedConfig.topActions) {
-                            SelectionAddon(
-                                onClick = {
-                                    scope.launch {
-                                        selector.clearSelection()
-                                    }
-                                },
-                                imageVector = Icons.Rounded.Close,
-                                contentDescription = stringResource(R.string.selection_dialog_close_cd),
-                                text = selectedMedia.size.toString()
-                            )
-                        }
-                        // Remaining actions pushed to the right, scrollable
-                        Row(
-                            modifier = Modifier
-                                .weight(1f)
-                                .horizontalScroll(topScrollState),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.End)
-                        ) {
-                            sanitizedConfig.topActions.forEach { action ->
-                                if (action != SelectionAction.CLOSE) {
-                                    when (action) {
-                                        SelectionAction.SELECT_ALL -> {
-                                            SelectAllAddon(allMedia = allMedia)
-                                        }
-                                        SelectionAction.INFO -> {
-                                            AnimatedVisibility(visible = selectedMedia.size == 1) {
-                                                SelectionAddon(
-                                                    onClick = { showInfoSheet = true },
-                                                    imageVector = Icons.Rounded.Info,
-                                                    contentDescription = stringResource(R.string.media_details),
-                                                    text = stringResource(R.string.media_details)
-                                                )
-                                            }
-                                        }
-                                        else -> {}
-                                    }
-                                }
+                        Icon(
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = stringResource(R.string.selection_dialog_close_cd),
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = "${selectedMedia.size} selected",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+
+                    // Right: Actions (Info if 1, and Select All Pill)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        if (selectedMedia.size == 1) {
+                            Box(
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                                    .clickable { showInfoSheet = true },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Info,
+                                    contentDescription = stringResource(R.string.media_details),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(18.dp)
+                                )
                             }
                         }
+
+                        // Select All / Deselect Pill
+                        val isAllSelected = selectedMedia.size == allMedia.media.size && allMedia.media.isNotEmpty()
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(100))
+                                .background(
+                                    if (isAllSelected) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.surfaceContainerHigh
+                                )
+                                .clickable {
+                                    scope.launch {
+                                        if (isAllSelected) selector.clearSelection()
+                                        else selector.addToSelection(allMedia.media.map { it.id })
+                                    }
+                                }
+                                .padding(horizontal = 14.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (isAllSelected) Icons.Rounded.Deselect else Icons.Rounded.SelectAll,
+                                contentDescription = null,
+                                tint = if (isAllSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Text(
+                                text = if (isAllSelected) stringResource(R.string.clear_selection) else stringResource(R.string.select_all),
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                color = if (isAllSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+                            )
+                        }
                     }
-                } else {
-                    Row(
-                        modifier = Modifier.horizontalScroll(topScrollState),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        sanitizedConfig.topActions.forEach { action ->
-                            when (action) {
-                                SelectionAction.CLOSE -> {
-                                    SelectionAddon(
-                                        onClick = {
+                }
+
+                // Middle actions if any (e.g. Collection)
+                sanitizedConfig.middleActions.forEach { action ->
+                    val isVisible = isActionVisible(action, collectionId, showFavoriteButton, isInVault)
+                    if (isVisible) {
+                        when (action) {
+                            SelectionAction.COLLECTION -> {
+                                val inCollection = collectionId != null
+                                MiddleActionButton(
+                                    icon = action.icon,
+                                    text = stringResource(
+                                        if (inCollection) R.string.remove_from_collection
+                                        else R.string.add_to_collection
+                                    ),
+                                    surfaceColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                    onClick = {
+                                        if (inCollection) {
                                             scope.launch {
+                                                selectedMedia.forEach { media ->
+                                                    collectionViewModel.removeMediaFromCollection(collectionId, media.id)
+                                                }
                                                 selector.clearSelection()
                                             }
-                                        },
-                                        imageVector = Icons.Rounded.Close,
-                                        contentDescription = stringResource(R.string.selection_dialog_close_cd),
-                                        text = selectedMedia.size.toString()
-                                    )
+                                        } else {
+                                            showCollectionSheet = true
+                                        }
+                                    }
+                                )
+                            }
+                            else -> {}
+                        }
+                    }
+                }
+
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
+                    thickness = 0.5.dp,
+                    modifier = Modifier.padding(horizontal = 4.dp)
+                )
+
+                // Bottom actions row: Share, Favorite, Move, Trash
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    sanitizedConfig.bottomActions.forEach { action ->
+                        val isVisible = isActionVisible(action, collectionId, showFavoriteButton, isInVault)
+                        if (isVisible && action != SelectionAction.COPY) {
+                            when (action) {
+                                SelectionAction.SHARE -> {
+                                    SelectionBarColumn(
+                                        imageVector = action.icon,
+                                        title = stringResource(action.labelRes)
+                                    ) {
+                                        scope.launch {
+                                            context.shareMediaWithVaultSupport(selectedMedia, currentVault = currentVault)
+                                        }
+                                    }
                                 }
-                                SelectionAction.SELECT_ALL -> {
-                                    SelectAllAddon(
-                                        allMedia = allMedia
-                                    )
+                                SelectionAction.FAVORITE -> {
+                                    SelectionBarColumn(
+                                        imageVector = action.icon,
+                                        title = stringResource(action.labelRes)
+                                    ) {
+                                        scope.launch {
+                                            handler.toggleFavorite(result = result, selectedMedia)
+                                        }
+                                    }
                                 }
-                                SelectionAction.INFO -> {
-                                    AnimatedVisibility(visible = selectedMedia.size == 1) {
-                                        SelectionAddon(
-                                            onClick = { showInfoSheet = true },
-                                            imageVector = Icons.Rounded.Info,
-                                            contentDescription = stringResource(R.string.media_details),
-                                            text = stringResource(R.string.media_details)
+                                SelectionAction.MOVE -> {
+                                    SelectionBarColumn(
+                                        imageVector = action.icon,
+                                        title = stringResource(action.labelRes)
+                                    ) {
+                                        if (isInVault) {
+                                            vaultSheetAction = "move"
+                                            scope.launch { vaultSheetState.show() }
+                                        } else {
+                                            scope.launch { moveSheetState.show() }
+                                        }
+                                    }
+                                }
+                                SelectionAction.TRASH -> {
+                                    if (isInVault) {
+                                        SelectionBarColumn(
+                                            imageVector = action.icon,
+                                            title = stringResource(R.string.trash_delete)
+                                        ) {
+                                            scope.launch { vaultDeleteConfirmState.show() }
+                                        }
+                                    } else {
+                                        val trashEnabledRes = remember(trashEnabled) {
+                                            if (trashEnabled.value) R.string.trash else R.string.trash_delete
+                                        }
+                                        SelectionBarColumn(
+                                            imageVector = action.icon,
+                                            title = stringResource(id = trashEnabledRes),
+                                            onItemLongClick = {
+                                                scope.launch {
+                                                    shouldMoveToTrash = false
+                                                    trashSheetState.show()
+                                                }
+                                            },
+                                            onItemClick = {
+                                                scope.launch {
+                                                    shouldMoveToTrash = true
+                                                    trashSheetState.show()
+                                                }
+                                            }
                                         )
+                                    }
+                                }
+                                SelectionAction.ADD_TO_VAULT -> {
+                                    SelectionBarColumn(
+                                        imageVector = if (isInVault) Icons.Rounded.Restore else action.icon,
+                                        title = stringResource(
+                                            if (isInVault) R.string.restore else action.labelRes
+                                        )
+                                    ) {
+                                        if (isInVault) {
+                                            scope.launch { vaultRestoreConfirmState.show() }
+                                        } else {
+                                            vaultSheetAction = "hide"
+                                            scope.launch { vaultSheetState.show() }
+                                        }
+                                    }
+                                }
+                                SelectionAction.EDIT -> {
+                                    SelectionBarColumn(
+                                        imageVector = action.icon,
+                                        title = stringResource(action.labelRes)
+                                    ) {
+                                        selectedMedia.firstOrNull()?.let { media ->
+                                            scope.launch { context.launchEditIntent(media) }
+                                        }
+                                    }
+                                }
+                                SelectionAction.ROTATE -> {
+                                    SelectionBarColumn(
+                                        imageVector = action.icon,
+                                        title = stringResource(action.labelRes)
+                                    ) {
+                                        selectedMedia.forEach { media ->
+                                            handler.rotateImage(media, 90)
+                                        }
+                                        selector.clearSelection()
                                     }
                                 }
                                 else -> {}
                             }
-                        }
-                    }
-                }
-            }
-            // Middle actions â€” full-width pill buttons
-            sanitizedConfig.middleActions.forEach { action ->
-                val isVisible = isActionVisible(action, collectionId, showFavoriteButton, isInVault)
-                if (isVisible) {
-                    when (action) {
-                        SelectionAction.COLLECTION -> {
-                            val inCollection = collectionId != null
-                            MiddleActionButton(
-                                icon = action.icon,
-                                text = stringResource(
-                                    if (inCollection) R.string.remove_from_collection
-                                    else R.string.add_to_collection
-                                ),
-                                surfaceColor = surfaceColor,
-                                onClick = {
-                                    if (inCollection) {
-                                        scope.launch {
-                                            selectedMedia.forEach { media ->
-                                                collectionViewModel.removeMediaFromCollection(collectionId, media.id)
-                                            }
-                                            selector.clearSelection()
-                                        }
-                                    } else {
-                                        showCollectionSheet = true
-                                    }
-                                }
-                            )
-                        }
-                        else -> {
-                            MiddleActionButton(
-                                icon = action.icon,
-                                text = stringResource(action.labelRes),
-                                surfaceColor = surfaceColor,
-                                onClick = {}
-                            )
-                        }
-                    }
-                }
-            }
-            Row(
-                modifier = Modifier
-                    .then(sizeModifier)
-                    .shadow(elevation = 4.dp, shape = shape).clip(shape).then(backgroundModifier)
-                    .hazeEffect(
-                        state = LocalHazeState.current,
-                        style = HazeMaterials.regular(
-                            containerColor = surfaceColor
-                        )
-                    )
-                    .horizontalScroll(rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                sanitizedConfig.bottomActions.forEach { action ->
-                    val isVisible = isActionVisible(action, collectionId, showFavoriteButton, isInVault)
-                    if (isVisible) {
-                        when (action) {
-                            SelectionAction.SHARE -> {
-                                SelectionBarColumn(
-                                    imageVector = action.icon,
-                                    tabletMode = tabletMode,
-                                    title = stringResource(action.labelRes)
-                                ) {
-                                    scope.launch {
-                                        context.shareMediaWithVaultSupport(selectedMedia, currentVault = currentVault)
-                                    }
-                                }
-                            }
-                            SelectionAction.FAVORITE -> {
-                                SelectionBarColumn(
-                                    imageVector = action.icon,
-                                    tabletMode = tabletMode,
-                                    title = stringResource(action.labelRes)
-                                ) {
-                                    scope.launch {
-                                        handler.toggleFavorite(result = result, selectedMedia)
-                                    }
-                                }
-                            }
-                            
-                            SelectionAction.COPY -> {
-                                SelectionBarColumn(
-                                    imageVector = action.icon,
-                                    tabletMode = tabletMode,
-                                    title = stringResource(action.labelRes)
-                                ) {
-                                    if (isInVault) {
-                                        vaultSheetAction = "copy"
-                                        scope.launch { vaultSheetState.show() }
-                                    } else {
-                                        scope.launch { copySheetState.show() }
-                                    }
-                                }
-                            }
-                            SelectionAction.MOVE -> {
-                                SelectionBarColumn(
-                                    imageVector = action.icon,
-                                    tabletMode = tabletMode,
-                                    title = stringResource(action.labelRes)
-                                ) {
-                                    if (isInVault) {
-                                        vaultSheetAction = "move"
-                                        scope.launch { vaultSheetState.show() }
-                                    } else {
-                                        scope.launch { moveSheetState.show() }
-                                    }
-                                }
-                            }
-                            
-                            SelectionAction.TRASH -> {
-                                if (isInVault) {
-                                    SelectionBarColumn(
-                                        imageVector = action.icon,
-                                        tabletMode = tabletMode,
-                                        title = stringResource(R.string.trash_delete)
-                                    ) {
-                                        scope.launch { vaultDeleteConfirmState.show() }
-                                    }
-                                } else {
-                                    val trashEnabledRes = remember(trashEnabled) {
-                                        if (trashEnabled.value) R.string.trash else R.string.trash_delete
-                                    }
-                                    SelectionBarColumn(
-                                        imageVector = action.icon,
-                                        tabletMode = tabletMode,
-                                        title = stringResource(id = trashEnabledRes),
-                                        onItemLongClick = {
-                                            scope.launch {
-                                                shouldMoveToTrash = false
-                                                trashSheetState.show()
-                                            }
-                                        },
-                                        onItemClick = {
-                                            scope.launch {
-                                                shouldMoveToTrash = true
-                                                trashSheetState.show()
-                                            }
-                                        }
-                                    )
-                                }
-                            }
-                            SelectionAction.ADD_TO_VAULT -> {
-                                SelectionBarColumn(
-                                    imageVector = if (isInVault) Icons.Rounded.Restore else action.icon,
-                                    tabletMode = tabletMode,
-                                    title = stringResource(
-                                        if (isInVault) R.string.restore else action.labelRes
-                                    )
-                                ) {
-                                    if (isInVault) {
-                                        scope.launch { vaultRestoreConfirmState.show() }
-                                    } else {
-                                        vaultSheetAction = "hide"
-                                        scope.launch { vaultSheetState.show() }
-                                    }
-                                }
-                            }
-                            SelectionAction.EDIT -> {
-                                SelectionBarColumn(
-                                    imageVector = action.icon,
-                                    tabletMode = tabletMode,
-                                    title = stringResource(action.labelRes)
-                                ) {
-                                    selectedMedia.firstOrNull()?.let { media ->
-                                        scope.launch { context.launchEditIntent(media) }
-                                    }
-                                }
-                            }
-                            SelectionAction.ROTATE -> {
-                                SelectionBarColumn(
-                                    imageVector = action.icon,
-                                    tabletMode = tabletMode,
-                                    title = stringResource(action.labelRes)
-                                ) {
-                                    selectedMedia.forEach { media ->
-                                        handler.rotateImage(media, 90)
-                                    }
-                                    selector.clearSelection()
-                                }
-                            }
-
-                            else -> {} // Top-zone actions don't appear in bottom bar
                         }
                     }
                 }
@@ -959,54 +902,38 @@ private fun MiddleActionButton(
 private fun RowScope.SelectionBarColumn(
     imageVector: ImageVector,
     title: String,
-    tabletMode: Boolean,
     onItemLongClick: (() -> Unit)? = null,
     onItemClick: () -> Unit,
 ) {
     val showTitles by rememberShowSelectionTitles()
     val tintColor = MaterialTheme.colorScheme.onSurface
-    val minHeightSizeModifier = remember(showTitles) {
-        if (showTitles) Modifier.defaultMinSize(minHeight = 80.dp)
-        else Modifier.defaultMinSize(minHeight = 64.dp)
-    }
-    val minWidthSizeModifier = remember(tabletMode) {
-        if (showTitles) {
-            if (tabletMode) Modifier.defaultMinSize(minWidth = 80.dp)
-            else Modifier.weight(1f)
-        } else {
-            if (tabletMode) Modifier.defaultMinSize(minWidth = 64.dp)
-            else Modifier.weight(1f)
-        }
-    }
     Column(
         modifier = Modifier
-            .clip(RoundedCornerShape(12.dp))
-            .then(minHeightSizeModifier)
-            .then(minWidthSizeModifier)
+            .weight(1f)
+            .clip(RoundedCornerShape(16.dp))
             .combinedClickable(
                 onClick = onItemClick,
                 onLongClick = onItemLongClick
             )
-            .padding(top = 12.dp, bottom = 16.dp),
+            .padding(vertical = 8.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Image(
+        Icon(
             imageVector = imageVector,
-            colorFilter = ColorFilter.tint(tintColor),
+            tint = tintColor,
             contentDescription = title,
-            modifier = Modifier
-                .height(32.dp)
+            modifier = Modifier.size(24.dp)
         )
         if (showTitles) {
-            Spacer(modifier = Modifier.size(4.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = title,
-                modifier = Modifier,
                 fontWeight = FontWeight.Medium,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.labelSmall,
                 color = tintColor,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
+                maxLines = 1
             )
         }
     }

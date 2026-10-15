@@ -6,47 +6,56 @@
 package com.dot.gallery.feature_node.presentation.settings.subsettings
 
 import android.net.Uri
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import com.dot.gallery.R
-import com.dot.gallery.core.Position
 import com.dot.gallery.core.Settings
-import com.dot.gallery.core.SettingsEntity
+import com.dot.gallery.core.presentation.components.NavigationBackButton
 import com.dot.gallery.core.sandbox.PrivateFolderManager
 import com.dot.gallery.core.security.AdvancedProtectionMonitor
-import com.dot.gallery.feature_node.presentation.settings.components.BaseSettingsScreen
-import com.dot.gallery.feature_node.presentation.settings.components.ChooserPreferenceDetailScreen
-import com.dot.gallery.feature_node.presentation.settings.components.PreferenceOption
-import com.dot.gallery.feature_node.presentation.settings.components.SwitchPreferenceDetailScreen
-import com.dot.gallery.feature_node.presentation.settings.components.rememberPreference
-import com.dot.gallery.feature_node.presentation.settings.components.rememberSwitchPreference
 import kotlinx.coroutines.launch
 
-private const val DETAIL_METADATA_ISOLATION = "metadata_isolation"
-private const val DETAIL_SANDBOXED_DECODE = "sandboxed_decode"
-private const val DETAIL_PRIVATE_FOLDER = "private_folder"
-
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsSecurityScreen() {
-    var detailKey by rememberSaveable { mutableStateOf<String?>(null) }
-    val listState = rememberLazyListState()
-
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -54,9 +63,6 @@ fun SettingsSecurityScreen() {
     var sandboxedDecode by Settings.Security.rememberSandboxedDecode()
     var privateFolderUri by Settings.Security.rememberPrivateFolderUri()
 
-    // When Android Advanced Protection Mode (AAPM) is enabled, sandboxed decoding
-    // is forced on and metadata isolation is raised to at least Hybrid. The stored
-    // user preferences are left untouched; we only override what is shown/applied.
     val advancedProtection by AdvancedProtectionMonitor.enabled.collectAsState()
     val effectiveSandboxedDecode = sandboxedDecode || advancedProtection
     val effectiveMetadataIsolationMode =
@@ -75,185 +81,196 @@ fun SettingsSecurityScreen() {
         }
     }
 
-    when (detailKey) {
-        DETAIL_METADATA_ISOLATION -> {
-            BackHandler { detailKey = null }
-            val isolationDescription = if (advancedProtection) {
-                stringResource(R.string.security_metadata_isolation_summary) + "\n\n" +
-                    stringResource(R.string.security_enforced_by_advanced_protection)
-            } else {
-                stringResource(R.string.security_metadata_isolation_summary)
+    Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = stringResource(R.string.settings_security),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                },
+                navigationIcon = { NavigationBackButton() },
+                scrollBehavior = scrollBehavior,
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    scrolledContainerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface
+                )
+            )
+        }
+    ) { padding ->
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                top = 16.dp + padding.calculateTopPadding(),
+                bottom = 24.dp + padding.calculateBottomPadding()
+            ),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            // Sandboxed Decodes Card
+            item(key = "decode_card") {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                ) {
+                    SecuritySwitchRow(
+                        title = stringResource(R.string.security_sandboxed_decode),
+                        isChecked = effectiveSandboxedDecode,
+                        enabled = !advancedProtection,
+                        onCheckedChange = { sandboxedDecode = it }
+                    )
+                }
             }
-            ChooserPreferenceDetailScreen(
-                title = stringResource(R.string.security_metadata_isolation),
-                description = isolationDescription,
-                options = listOf(
-                    PreferenceOption(
-                        Settings.Security.METADATA_ISOLATION_SHARED,
-                        stringResource(R.string.security_metadata_isolation_shared),
-                        effectiveMetadataIsolationMode == Settings.Security.METADATA_ISOLATION_SHARED,
-                        stringResource(R.string.security_metadata_isolation_shared_summary)
-                    ),
-                    PreferenceOption(
-                        Settings.Security.METADATA_ISOLATION_HYBRID,
-                        stringResource(R.string.security_metadata_isolation_hybrid),
-                        effectiveMetadataIsolationMode == Settings.Security.METADATA_ISOLATION_HYBRID,
-                        stringResource(R.string.security_metadata_isolation_hybrid_summary)
-                    ),
-                    PreferenceOption(
-                        Settings.Security.METADATA_ISOLATION_PER_FILE,
-                        stringResource(R.string.security_metadata_isolation_per_file),
-                        effectiveMetadataIsolationMode == Settings.Security.METADATA_ISOLATION_PER_FILE,
-                        stringResource(R.string.security_metadata_isolation_per_file_summary)
-                    ),
-                ),
-                onOptionSelected = {
-                    // Under AAPM the "shared" mode is not allowed; ignore that selection.
-                    if (!(advancedProtection && it == Settings.Security.METADATA_ISOLATION_SHARED)) {
-                        metadataIsolationMode = it
-                    }
-                },
-            )
-        }
-        DETAIL_SANDBOXED_DECODE -> {
-            BackHandler { detailKey = null }
-            val sandboxDescription = if (advancedProtection) {
-                stringResource(R.string.security_sandboxed_decode_description) + "\n\n" +
-                    stringResource(R.string.security_enforced_by_advanced_protection)
-            } else {
-                stringResource(R.string.security_sandboxed_decode_description)
+
+            // Metadata Isolation Mode Card
+            item(key = "isolation_card") {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                ) {
+                    Text(
+                        text = "Metadata Isolation",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 4.dp)
+                    )
+
+                    IsolationRadioRow(
+                        title = "Shared",
+                        selected = effectiveMetadataIsolationMode == Settings.Security.METADATA_ISOLATION_SHARED,
+                        enabled = !advancedProtection,
+                        onClick = { metadataIsolationMode = Settings.Security.METADATA_ISOLATION_SHARED }
+                    )
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                        thickness = 0.5.dp,
+                        modifier = Modifier.padding(horizontal = 20.dp)
+                    )
+                    IsolationRadioRow(
+                        title = "Hybrid",
+                        selected = effectiveMetadataIsolationMode == Settings.Security.METADATA_ISOLATION_HYBRID,
+                        enabled = true,
+                        onClick = { metadataIsolationMode = Settings.Security.METADATA_ISOLATION_HYBRID }
+                    )
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                        thickness = 0.5.dp,
+                        modifier = Modifier.padding(horizontal = 20.dp)
+                    )
+                    IsolationRadioRow(
+                        title = "Per-file",
+                        selected = effectiveMetadataIsolationMode == Settings.Security.METADATA_ISOLATION_PER_FILE,
+                        enabled = true,
+                        onClick = { metadataIsolationMode = Settings.Security.METADATA_ISOLATION_PER_FILE }
+                    )
+                }
             }
-            SwitchPreferenceDetailScreen(
-                title = stringResource(R.string.security_sandboxed_decode),
-                isChecked = effectiveSandboxedDecode,
-                onCheckedChange = { if (!advancedProtection) sandboxedDecode = it },
-                description = sandboxDescription,
-                enabled = !advancedProtection,
-            )
-        }
-        DETAIL_PRIVATE_FOLDER -> {
-            BackHandler { detailKey = null }
-            PrivateFolderDetailScreen(
-                currentUri = privateFolderUri,
-                onPickFolder = {
-                    folderPickerLauncher.launch(null)
-                },
-                onClearFolder = {
-                    scope.launch {
-                        PrivateFolderManager.clearFolder(context)
-                        privateFolderUri = ""
+
+            // Private Folder Card
+            item(key = "private_folder_card") {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 54.dp)
+                            .clickable { folderPickerLauncher.launch(null) }
+                            .padding(horizontal = 20.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Private Folder",
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = if (privateFolderUri.isNotEmpty()) "Folder configured" else "Tap to choose folder",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
-                },
-                onClearFolderAndReveal = {
-                    scope.launch {
-                        PrivateFolderManager.clearFolderAndReveal(context)
-                        privateFolderUri = ""
-                    }
-                },
-            )
-        }
-        else -> {
-            SecurityListScreen(
-                metadataIsolationMode = effectiveMetadataIsolationMode,
-                sandboxedDecode = effectiveSandboxedDecode,
-                onSandboxedDecodeChange = { if (!advancedProtection) sandboxedDecode = it },
-                advancedProtection = advancedProtection,
-                privateFolderUri = privateFolderUri,
-                onDetailClick = { detailKey = it },
-                listState = listState,
-            )
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun SecurityListScreen(
-    metadataIsolationMode: String,
-    sandboxedDecode: Boolean,
-    onSandboxedDecodeChange: (Boolean) -> Unit,
-    advancedProtection: Boolean,
-    privateFolderUri: String,
-    onDetailClick: (String) -> Unit,
-    listState: LazyListState,
+private fun SecuritySwitchRow(
+    title: String,
+    isChecked: Boolean,
+    enabled: Boolean = true,
+    onCheckedChange: (Boolean) -> Unit
 ) {
-    @Composable
-    fun settings(): SnapshotStateList<SettingsEntity> {
-        val res = LocalResources.current
-
-        val sandboxHeaderPref = remember(res) {
-            SettingsEntity.Header(title = res.getString(R.string.security_sandbox_header))
-        }
-
-        val enforcedSuffix = if (advancedProtection)
-            " • " + stringResource(R.string.security_enforced_by_advanced_protection_short) else ""
-        val metadataIsolationSummary = when (metadataIsolationMode) {
-            Settings.Security.METADATA_ISOLATION_HYBRID -> stringResource(R.string.security_metadata_isolation_hybrid)
-            Settings.Security.METADATA_ISOLATION_PER_FILE -> stringResource(R.string.security_metadata_isolation_per_file)
-            else -> stringResource(R.string.security_metadata_isolation_shared)
-        } + enforcedSuffix
-        val metadataIsolationPref = rememberPreference(
-            metadataIsolationMode,
-            title = stringResource(R.string.security_metadata_isolation),
-            summary = metadataIsolationSummary,
-            onClick = { onDetailClick(DETAIL_METADATA_ISOLATION) },
-            screenPosition = Position.Top
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 54.dp)
+            .clickable(enabled = enabled) { onCheckedChange(!isChecked) }
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f)
         )
 
-        val sandboxedDecodePref = rememberSwitchPreference(
-            sandboxedDecode,
-            title = stringResource(R.string.security_sandboxed_decode),
-            summary = stringResource(R.string.security_sandboxed_decode_summary) + enforcedSuffix,
-            isChecked = sandboxedDecode,
-            onCheck = onSandboxedDecodeChange,
-            screenPosition = Position.Bottom
+        Spacer(modifier = Modifier.width(16.dp))
+
+        Switch(
+            checked = isChecked,
+            enabled = enabled,
+            colors = com.dot.gallery.ui.theme.hardwareSwitchColors(),
+            onCheckedChange = onCheckedChange
         )
-
-        val dataProtectionHeaderPref = remember(res) {
-            SettingsEntity.Header(title = res.getString(R.string.security_data_protection_header))
-        }
-
-        val encryptionStatusPref = rememberPreference(
-            title = stringResource(R.string.security_encryption_status),
-            summary = stringResource(R.string.security_encryption_active),
-            enabled = false,
-            onClick = {},
-            screenPosition = Position.Top
-        )
-
-        val privateFolderSummary = if (privateFolderUri.isEmpty()) {
-            stringResource(R.string.security_private_folder_summary_none)
-        } else {
-            stringResource(R.string.security_private_folder_summary, privateFolderUri)
-        }
-        val privateFolderPref = rememberPreference(
-            privateFolderUri,
-            title = stringResource(R.string.security_private_folder),
-            summary = privateFolderSummary,
-            onClick = { onDetailClick(DETAIL_PRIVATE_FOLDER) },
-            screenPosition = Position.Bottom
-        )
-
-        return remember(
-            metadataIsolationPref, sandboxedDecodePref,
-            encryptionStatusPref, privateFolderPref
-        ) {
-            mutableStateListOf(
-                sandboxHeaderPref,
-                metadataIsolationPref,
-                sandboxedDecodePref,
-                dataProtectionHeaderPref,
-                encryptionStatusPref,
-                privateFolderPref,
-            )
-        }
     }
-
-    BaseSettingsScreen(
-        title = stringResource(R.string.settings_security),
-        settingsList = settings(),
-        listState = listState,
-    )
 }
 
-
-
+@Composable
+private fun IsolationRadioRow(
+    title: String,
+    selected: Boolean,
+    enabled: Boolean = true,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 52.dp)
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+            modifier = Modifier.weight(1f)
+        )
+        RadioButton(selected = selected, enabled = enabled, onClick = onClick)
+    }
+}

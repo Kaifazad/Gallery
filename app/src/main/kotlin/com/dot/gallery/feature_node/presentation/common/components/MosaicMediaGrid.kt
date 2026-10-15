@@ -278,12 +278,7 @@ fun <T : Media> MosaicMediaGrid(
     val stringToday = stringResource(id = R.string.header_today)
     val stringYesterday = stringResource(id = R.string.header_yesterday)
     val feedbackManager = rememberFeedbackManager()
-    val scrolling by rememberedDerivedState { gridState.isScrollInProgress }
-    var canAnimate by rememberSaveable { mutableStateOf(!scrolling) }
-    LaunchedEffect(scrolling) {
-        if (!canAnimate) delay(500)
-        canAnimate = !scrolling
-    }
+    val canAnimate = true
     val selector = LocalMediaSelector.current
     val isSelectionActive by selector.isSelectionActive.collectAsStateWithLifecycle()
     val selectedMedia = selector.selectedMedia.collectAsStateWithLifecycle()
@@ -436,7 +431,7 @@ fun <T : Media> MosaicMediaGrid(
                             }
                         }
                         MediaItemHeader(
-                            modifier = Modifier.animateItem(fadeInSpec = null),
+                            modifier = Modifier.animateItem(fadeInSpec = null, placementSpec = null, fadeOutSpec = null),
                             date = remember(header) {
                                 header.text
                                     .replace("Today", stringToday)
@@ -468,7 +463,7 @@ fun <T : Media> MosaicMediaGrid(
                                         media = mi.media,
                                         animatedVisibilityScope = animatedContentScope
                                     )
-                                    .animateItem(fadeInSpec = null, fadeOutSpec = if (scrolling) null else spring()),
+                                    .animateItem(fadeInSpec = null, placementSpec = null, fadeOutSpec = null),
                                 media = mi.media,
                                 stackCount = mi.stackCount,
                                 isCloudGroup = mi.isCloudGroup,
@@ -616,7 +611,7 @@ fun <T : Media> MosaicMediaGrid(
                                         media = mi.media,
                                         animatedVisibilityScope = animatedContentScope
                                     )
-                                    .animateItem(fadeInSpec = null, fadeOutSpec = if (scrolling) null else spring()),
+                                    .animateItem(fadeInSpec = null, placementSpec = null, fadeOutSpec = null),
                                 media = mi.media,
                                 stackCount = mi.stackCount,
                                 isCloudGroup = mi.isCloudGroup,

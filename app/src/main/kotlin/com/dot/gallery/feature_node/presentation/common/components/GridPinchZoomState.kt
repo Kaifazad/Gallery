@@ -83,7 +83,13 @@ class GridPinchZoomState(
 ) {
     /** Precomputed column counts for each entry in [cellsList]. */
     internal val columnCounts: List<Int> = cellsList.map { cells ->
-        if (cells is GridCells.Fixed) -cells.hashCode() else 4
+        if (cells is GridCells.Fixed) {
+            runCatching {
+                val field = GridCells.Fixed::class.java.getDeclaredField("count")
+                field.isAccessible = true
+                field.getInt(cells)
+            }.getOrDefault(-cells.hashCode())
+        } else 4
     }
 
     var currentCellsIndex by mutableIntStateOf(initialCellsIndex.coerceIn(0, cellsList.lastIndex))
@@ -242,7 +248,9 @@ fun GridPinchZoomLayout(
                     scaleY = scale
                 }
         ) {
-            pinchScope.content()
+            androidx.compose.runtime.key(state.currentCellsIndex) {
+                pinchScope.content()
+            }
         }
 
         GridZoomIndicator(

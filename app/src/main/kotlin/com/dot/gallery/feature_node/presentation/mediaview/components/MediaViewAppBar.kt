@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -23,6 +23,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.rounded.Info
+import com.dot.gallery.ui.core.Icons as GalleryIcons
+import com.dot.gallery.ui.core.icons.InfoMinimal
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MotionPhotosOn
 import androidx.compose.material.icons.rounded.MotionPhotosPaused
@@ -155,22 +157,14 @@ fun MediaViewAppBar(
                 IconButton(
                     modifier = modifier
                         .align(Alignment.CenterStart)
-                        .padding(horizontal = 8.dp)
-                        .clip(CircleShape)
-                        .then(backgroundModifier)
-                        .hazeEffectScaled(
-                            state = LocalHazeState.current,
-                            style = HazeMaterials.ultraThin(
-                                containerColor = surfaceContainer
-                            )
-                        ),
+                        .padding(horizontal = 8.dp),
                     onClick = onGoBack
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
                         contentDescription = "Go back",
                         tint = contentColor,
-                        modifier = Modifier.height(48.dp)
+                        modifier = Modifier.size(24.dp)
                     )
                 }
 
@@ -195,35 +189,22 @@ fun MediaViewAppBar(
                     )
                 }
 
-                Row(
-                    modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .padding(horizontal = 8.dp)
-                        .clip(CircleShape)
-                        .then(backgroundModifier)
-                        .hazeEffectScaled(
-                            state = LocalHazeState.current,
-                            style = HazeMaterials.ultraThin(
-                                containerColor = surfaceContainer
-                            )
-                        ),
-                    verticalAlignment = Alignment.CenterVertically
+                this@Column.AnimatedVisibility(
+                    modifier = Modifier.align(Alignment.CenterEnd),
+                    visible = showInfo,
+                    enter = enterAnimation,
+                    exit = exitAnimation
                 ) {
-
-
-                    this@Column.AnimatedVisibility(
-                        visible = showInfo,
-                        enter = enterAnimation,
-                        exit = exitAnimation
+                    IconButton(
+                        modifier = Modifier.padding(horizontal = 8.dp),
+                        onClick = onShowInfo
                     ) {
-                        IconButton(onClick = onShowInfo) {
-                            Icon(
-                                imageVector = Icons.Rounded.Info,
-                                contentDescription = "info",
-                                tint = contentColor,
-                                modifier = Modifier.height(48.dp)
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.Rounded.Info,
+                            contentDescription = "info",
+                            tint = contentColor,
+                            modifier = Modifier.size(24.dp)
+                        )
                     }
                 }
                 }

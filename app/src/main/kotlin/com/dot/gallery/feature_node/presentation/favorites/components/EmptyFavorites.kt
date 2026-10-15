@@ -1,14 +1,12 @@
-﻿/*
- * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
- * SPDX-License-Identifier: Apache-2.0
- */
-
 package com.dot.gallery.feature_node.presentation.favorites.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material3.Icon
@@ -17,33 +15,47 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.dot.gallery.R
+import com.dot.gallery.ui.theme.isDarkTheme
 
 @Composable
 fun EmptyFavorites(
     modifier: Modifier = Modifier,
     title: String = stringResource(R.string.empty_favorites_title),
 ) {
+    val isDark = isDarkTheme()
+    val containerBg = if (isDark) Color(0xFF1E1E1E) else Color(0xFFF2F2F2)
+    val iconColor = MaterialTheme.colorScheme.onSurfaceVariant
+
     Column(
-        modifier = modifier.padding(top = 64.dp),
+        modifier = modifier.padding(top = 96.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)
     ) {
-        Icon(
+        Box(
             modifier = Modifier
-                .size(128.dp),
-            imageVector = Icons.Rounded.Favorite,
-            contentDescription = stringResource(R.string.empty_favorites_title),
-            tint = MaterialTheme.colorScheme.primary
-        )
+                .size(80.dp)
+                .clip(CircleShape)
+                .background(containerBg),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                modifier = Modifier.size(36.dp),
+                imageVector = Icons.Rounded.Favorite,
+                contentDescription = title,
+                tint = iconColor
+            )
+        }
         Text(
             text = title,
-            style = MaterialTheme.typography.titleLarge
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface
         )
     }
 }
-
-
-

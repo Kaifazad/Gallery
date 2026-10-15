@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.feature_node.presentation.vault
+package com.dot.gallery.feature_node.presentation.vault
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -27,6 +27,13 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.ArrowDropDown
@@ -36,10 +43,17 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import com.dot.gallery.core.presentation.components.DragHandle
+import com.dot.gallery.ui.theme.isDarkTheme
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
@@ -352,7 +366,10 @@ fun VaultDisplay(
                     FloatingActionButton(
                         onClick = {
                             pickerLauncher.launch(Unit)
-                        }
+                        },
+                        shape = RoundedCornerShape(20.dp),
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Add,
@@ -383,7 +400,11 @@ fun VaultDisplay(
                             ) {
                                 Text(
                                     text = currentVaultValue?.name
-                                        ?: stringResource(R.string.unknown_vault)
+                                        ?: stringResource(R.string.unknown_vault),
+                                    style = MaterialTheme.typography.titleLarge.copy(
+                                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                                    ),
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                                 AnimatedVisibility(
                                     visible = vaultState.value.vaults.size > 1,
@@ -418,12 +439,17 @@ fun VaultDisplay(
                         )
                     },
                     actions = {
-                        IconButton(onClick = {
-                            scope.launch { actionsSheetState.show() }
-                        }) {
+                        IconButton(
+                            modifier = Modifier.size(40.dp),
+                            onClick = {
+                                scope.launch { actionsSheetState.show() }
+                            }
+                        ) {
                             Icon(
                                 imageVector = Icons.Rounded.MoreVert,
-                                contentDescription = stringResource(R.string.more_options)
+                                contentDescription = stringResource(R.string.more_options),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(24.dp)
                             )
                         }
                     },
@@ -520,6 +546,7 @@ fun VaultDisplay(
 
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun VaultActionsSheet(
     state: AppBottomSheetState,
@@ -530,6 +557,10 @@ private fun VaultActionsSheet(
     onDeleteVault: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val isDark = isDarkTheme()
+    val borderColor = if (isDark) Color(0xFF282828) else Color(0xFFE4E4E4)
+    val cardBg = if (isDark) Color(0xFF18181A) else Color(0xFFF7F7FA)
+
     val decryptLabel = stringResource(R.string.decrypt_vault)
     val customPasswordLabel = stringResource(
         if (hasCustomPassword) R.string.vault_remove_custom_password
@@ -538,62 +569,172 @@ private fun VaultActionsSheet(
     val changePasswordLabel = stringResource(R.string.vault_change_custom_password)
     val deleteVaultLabel = stringResource(R.string.delete_vault)
 
-    val options = remember(
-        hasCustomPassword,
-        decryptLabel,
-        customPasswordLabel,
-        changePasswordLabel,
-        deleteVaultLabel
-    ) {
-        buildList {
-            add(OptionItem(
-                icon = Icons.Rounded.Restore,
-                text = decryptLabel,
-                onClick = {
-                    scope.launch { state.hide() }
-                    onDecryptVault()
+    if (state.isVisible) {
+        ModalBottomSheet(
+            sheetState = state.sheetState,
+            onDismissRequest = { scope.launch { state.hide() } },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            tonalElevation = 0.dp,
+            dragHandle = { DragHandle() },
+            contentWindowInsets = { WindowInsets(0, 0, 0, 0) }
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp, vertical = 12.dp)
+                    .navigationBarsPadding(),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                // Header
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = stringResource(R.string.vault_actions),
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            fontWeight = FontWeight.Bold
+                        ),
+                        color = MaterialTheme.colorScheme.onSurface,
+                        textAlign = TextAlign.Center
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "Security & Storage Management",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
                 }
-            ))
-            if (hasCustomPassword) {
-                add(OptionItem(
-                    icon = Icons.Rounded.Lock,
-                    text = changePasswordLabel,
+
+                // 1. Decrypt/Restore
+                VaultActionCard(
+                    icon = Icons.Rounded.Restore,
+                    title = decryptLabel,
+                    subtitle = "Decrypt and restore all items to gallery",
+                    borderColor = borderColor,
+                    cardBg = cardBg,
+                    isDark = isDark,
                     onClick = {
                         scope.launch { state.hide() }
-                        onChangePassword()
+                        onDecryptVault()
                     }
-                ))
-            }
-            add(OptionItem(
-                icon = if (hasCustomPassword) Icons.Rounded.LockOpen else Icons.Rounded.Lock,
-                text = customPasswordLabel,
-                onClick = {
-                    scope.launch { state.hide() }
-                    onCustomPassword()
-                }
-            ))
-            add(OptionItem(
-                icon = Icons.Rounded.Delete,
-                text = deleteVaultLabel,
-                onClick = {
-                    scope.launch { state.hide() }
-                    onDeleteVault()
-                }
-            ))
-        }.toMutableStateList()
-    }
+                )
 
-    OptionSheet(
-        state = state,
-        headerContent = {
-            Text(
-                text = stringResource(R.string.vault_actions),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp)
+                // 2. Change Password (if hasCustomPassword)
+                if (hasCustomPassword) {
+                    VaultActionCard(
+                        icon = Icons.Rounded.Lock,
+                        title = changePasswordLabel,
+                        subtitle = "Update custom PIN or pattern",
+                        borderColor = borderColor,
+                        cardBg = cardBg,
+                        isDark = isDark,
+                        onClick = {
+                            scope.launch { state.hide() }
+                            onChangePassword()
+                        }
+                    )
+                }
+
+                // 3. Set or Remove Custom Password
+                VaultActionCard(
+                    icon = if (hasCustomPassword) Icons.Rounded.LockOpen else Icons.Rounded.Lock,
+                    title = customPasswordLabel,
+                    subtitle = if (hasCustomPassword) "Revert back to device biometric security" else "Set private PIN or pattern for this vault",
+                    borderColor = borderColor,
+                    cardBg = cardBg,
+                    isDark = isDark,
+                    onClick = {
+                        scope.launch { state.hide() }
+                        onCustomPassword()
+                    }
+                )
+
+                // 4. Delete Vault
+                VaultActionCard(
+                    icon = Icons.Rounded.Delete,
+                    title = deleteVaultLabel,
+                    subtitle = "Permanently remove vault and all items",
+                    borderColor = borderColor,
+                    cardBg = cardBg,
+                    isDark = isDark,
+                    isDanger = true,
+                    onClick = {
+                        scope.launch { state.hide() }
+                        onDeleteVault()
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun VaultActionCard(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    borderColor: Color,
+    cardBg: Color,
+    isDark: Boolean,
+    isDanger: Boolean = false,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(cardBg)
+            .border(1.dp, borderColor, RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(42.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(
+                    if (isDanger) {
+                        if (isDark) Color(0xFF3B1818) else Color(0xFFFFECEC)
+                    } else {
+                        if (isDark) Color(0xFF222224) else Color(0xFFEAEAEE)
+                    }
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = if (isDanger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(20.dp)
             )
-        },
-        optionList = arrayOf(options)
-    )
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontWeight = FontWeight.Bold
+                ),
+                color = if (isDanger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Icon(
+            imageVector = Icons.Rounded.ChevronRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+            modifier = Modifier.size(20.dp)
+        )
+    }
 }
 
 

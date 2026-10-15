@@ -83,11 +83,11 @@ class GalleryApp : Application(), SingletonSketch.Factory, Configuration.Provide
         }
         val diskCache = DiskCache.Builder(context, FileSystem.SYSTEM)
             .directory(context.appCacheDirectory())
-            .maxSize(150 * 1024 * 1024).build()
+            .maxSize(250 * 1024 * 1024L).build()
 
         memoryCache {
             MemoryCache.Builder(context)
-                .maxSizePercent(0.70)
+                .maxSizePercent(0.25)
                 .build()
         }
 
@@ -148,13 +148,15 @@ class GalleryApp : Application(), SingletonSketch.Factory, Configuration.Provide
             SandboxedDecoderHolder.init(isolatedImageDecoder, this)
         }
 
-        StartupTracer.trace("WorkManager.enqueueMetadata") {
-            workManager.enqueueUniqueWork(
-                uniqueWorkName = "MetadataCollection",
-                existingWorkPolicy = ExistingWorkPolicy.APPEND_OR_REPLACE,
-                request = OneTimeWorkRequestBuilder<MetadataCollectionWorker>()
-                    .build()
-            )
+        if (BuildConfig.ENABLE_INDEXING) {
+            StartupTracer.trace("WorkManager.enqueueMetadata") {
+                workManager.enqueueUniqueWork(
+                    uniqueWorkName = "MetadataCollection",
+                    existingWorkPolicy = ExistingWorkPolicy.APPEND_OR_REPLACE,
+                    request = OneTimeWorkRequestBuilder<MetadataCollectionWorker>()
+                        .build()
+                )
+            }
         }
 
         StartupTracer.trace("TempVaultCleanupWorker.schedule") {

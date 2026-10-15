@@ -37,11 +37,11 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
 import com.dot.gallery.feature_node.domain.model.editor.Adjustment
 import com.dot.gallery.feature_node.domain.model.editor.ImageFilter
 import com.dot.gallery.feature_node.presentation.edit.adjustments.filters.ImageFilterTypes
@@ -61,7 +61,6 @@ fun WindowInsets.Companion.horizontalSystemGesturesPadding(): PaddingValues {
     }
 }
 
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun FiltersSelector(
     modifier: Modifier = Modifier,
@@ -114,7 +113,7 @@ fun FiltersSelector(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    GlideImage(
+                    Image(
                         modifier = Modifier
                             .aspectRatio(1f)
                             .clip(RoundedCornerShape(16.dp))
@@ -126,7 +125,7 @@ fun FiltersSelector(
                             .clickable {
                                 if (!isSelected) onClick(imageFilter)
                             },
-                        model = thumbnailBitmap,
+                        bitmap = thumbnailBitmap.asImageBitmap(),
                         colorFilter = remember(imageFilter) {
                             imageFilter.colorMatrix()?.let { ColorFilter.colorMatrix(it) }
                         },
@@ -186,7 +185,7 @@ fun FiltersSelector(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        GlideImage(
+                        Image(
                             modifier = Modifier
                                 .size(100.dp)
                                 .clip(RoundedCornerShape(20.dp))
@@ -198,7 +197,7 @@ fun FiltersSelector(
                                 .clickable {
                                     onClick(imageFilter)
                                 },
-                            model = thumbnailBitmap,
+                            bitmap = thumbnailBitmap.asImageBitmap(),
                             colorFilter = remember(imageFilter) {
                                 imageFilter.colorMatrix()?.let { ColorFilter.colorMatrix(it) }
                             },

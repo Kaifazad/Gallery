@@ -65,6 +65,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onVisibilityChanged
@@ -700,9 +702,9 @@ fun <T : Media> MediaViewScreen(
                                 (if (media?.isVideo == true) isVisible && playWhenReady else false)
                             canAnimateContent = isVisible
                         },
-                    visible = media != null && initialPageSetup,
-                    enter = enterAnimation,
-                    exit = exitAnimation
+                    visible = media != null,
+                    enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(100)),
+                    exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(100))
                 ) {
                     var offset by remember {
                         mutableStateOf(IntOffset(0, 0))
@@ -1159,28 +1161,6 @@ fun <T : Media> MediaViewScreen(
                         enter = enterAnimation,
                         exit = exitAnimation
                     ) {
-                        val bottomBarFollowTheme = if (autoContrast) {
-                            !isBottomDark
-                        } else {
-                            true
-                        }
-                        val surfaceContainer by animateColorAsState(
-                            targetValue = when {
-                                autoContrast && !isBottomDark -> Color.White.copy(0.5f)
-                                autoContrast -> Color.Black.copy(0.5f)
-                                bottomBarFollowTheme -> MaterialTheme.colorScheme.surfaceContainer.copy(
-                                    if (isDarkTheme) 0.5f else 0.8f
-                                )
-                                else -> Color.Black.copy(0.5f)
-                            },
-                            label = "BottomBarSurfaceContainer"
-                        )
-                        val backgroundModifier = if (!allowBlur) {
-                            Modifier.background(
-                                color = surfaceContainer,
-                                shape = RoundedCornerShape(100)
-                            )
-                        } else Modifier
                         Box(
                             modifier = Modifier
                                 .graphicsLayer {
@@ -1189,22 +1169,28 @@ fun <T : Media> MediaViewScreen(
                                     translationY =
                                         bottomBarHeightDefault.toPx() * progress
                                 }
+                                .fillMaxWidth()
+                                .drawBehind {
+                                    val strokeWidth = 1.dp.toPx()
+                                    drawLine(
+                                        color = if (isDarkTheme) Color(0x1FFFFFFF) else Color(0x14000000),
+                                        start = Offset(0f, 0f),
+                                        end = Offset(size.width, 0f),
+                                        strokeWidth = strokeWidth
+                                    )
+                                }
+                                .background(MaterialTheme.colorScheme.surface)
                                 .padding(
                                     bottom = bottomPadding + extraPaddingWithNavButtons
-                                )
-                                .fillMaxWidth(),
+                                ),
                             contentAlignment = Alignment.BottomCenter
                         ) {
-                            androidx.compose.material3.NavigationBar(
+                            Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .hazeEffectScaled(
-                                        state = LocalHazeState.current,
-                                        style = HazeMaterials.ultraThin(
-                                            containerColor = surfaceContainer
-                                        )
-                                    ),
-                                containerColor = if (allowBlur) Color.Transparent else surfaceContainer,
+                                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceEvenly
                             ) {
                                 MediaViewQuickBottomBar(
                                     currentMedia = currentMedia,

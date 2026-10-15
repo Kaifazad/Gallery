@@ -30,6 +30,8 @@ import com.dot.gallery.core.Constants.Animation.exitAnimation
 import com.dot.gallery.core.LocalMediaSelector
 import com.dot.gallery.feature_node.presentation.mediaview.rememberedDerivedState
 
+import androidx.compose.ui.unit.sp
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MediaItemHeader(
@@ -45,7 +47,7 @@ fun MediaItemHeader(
         modifier
             .padding(
                 horizontal = 16.dp,
-                vertical = 24.dp
+                vertical = 20.dp
             )
             .fillMaxWidth()
     }
@@ -55,9 +57,13 @@ fun MediaItemHeader(
             .padding(top = 80.dp, bottom = if (bigHeaderOnly) 16.dp else 0.dp)
     }
     val bigTextStyle = MaterialTheme.typography.headlineMedium.copy(
-        fontWeight = FontWeight.Bold
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = (-0.5).sp
     )
-    val smallTextStyle = MaterialTheme.typography.titleMedium
+    val smallTextStyle = MaterialTheme.typography.titleMedium.copy(
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = 0.25.sp
+    )
     val headerModifier by rememberedDerivedState(showAsBig) {
         if (showAsBig) bigModifier else smallModifier
     }

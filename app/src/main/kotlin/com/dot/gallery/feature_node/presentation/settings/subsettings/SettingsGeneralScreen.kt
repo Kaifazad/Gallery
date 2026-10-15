@@ -1,219 +1,157 @@
-﻿package com.dot.gallery.feature_node.presentation.settings.subsettings
+/*
+ * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
-import androidx.activity.compose.BackHandler
-import androidx.appcompat.content.res.AppCompatResources
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.Image
+package com.dot.gallery.feature_node.presentation.settings.subsettings
+
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material3.Icon
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.rememberLazyListState
 import com.dot.gallery.R
-import com.dot.gallery.core.Position
 import com.dot.gallery.core.Settings
-
-
-import com.dot.gallery.core.SettingsEntity
+import com.dot.gallery.core.presentation.components.NavigationBackButton
 import com.dot.gallery.core.util.SdkCompat
-import com.dot.gallery.feature_node.presentation.settings.components.BaseSettingsScreen
-import com.dot.gallery.feature_node.presentation.settings.components.ChooserPreferenceDetailScreen
-import com.dot.gallery.feature_node.presentation.settings.components.PreferenceOption
-import com.dot.gallery.feature_node.presentation.settings.components.SwitchPreferenceDetailScreen
-import com.dot.gallery.feature_node.presentation.settings.components.rememberPreference
-import com.dot.gallery.feature_node.presentation.settings.components.rememberSwitchPreference
+import com.dot.gallery.core.util.VibratorHelper
 
-import com.google.accompanist.drawablepainter.rememberDrawablePainter
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-
-private const val DETAIL_TRASH = "trash"
-private const val DETAIL_SECURE = "secure"
-private const val DETAIL_VIBRATIONS = "vibrations"
-
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsGeneralScreen() {
-    
-    val listState = rememberLazyListState()
-
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
+    val context = LocalContext.current
     var trashCanEnabled by Settings.Misc.rememberTrashEnabled()
-    var secureMode by Settings.Misc.rememberSecureMode()
     var allowVibrations by Settings.Misc.rememberAllowVibrations()
 
-    GeneralListScreen(
-                trashCanEnabled = trashCanEnabled,
-                onTrashChange = { trashCanEnabled = it },
-                secureMode = secureMode,
-                onSecureChange = { secureMode = it },
-                allowVibrations = allowVibrations,
-                onVibrationsChange = { allowVibrations = it },
-                
-                listState = listState,
+    Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = stringResource(R.string.settings_general),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                },
+                navigationIcon = { NavigationBackButton() },
+                scrollBehavior = scrollBehavior,
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    scrolledContainerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface
+                )
             )
-}
-
-@Composable
-private fun GeneralListScreen(
-    trashCanEnabled: Boolean,
-    onTrashChange: (Boolean) -> Unit,
-    secureMode: Boolean,
-    onSecureChange: (Boolean) -> Unit,
-    allowVibrations: Boolean,
-    onVibrationsChange: (Boolean) -> Unit,
-    
-    listState: LazyListState,
-) {
-    @Composable
-    fun settings(): SnapshotStateList<SettingsEntity> {
-        val res = LocalResources.current
-
-        val trashSectionPref = remember(res) {
-            SettingsEntity.Header(title = res.getString(R.string.trash))
         }
-
-        val trashCanEnabledPref = rememberSwitchPreference(
-            trashCanEnabled,
-            title = stringResource(R.string.settings_trash_title),
-            summary = stringResource(R.string.settings_trash_summary),
-            isChecked = trashCanEnabled,
-            onCheck = onTrashChange,
-            screenPosition = Position.Alone
-        )
-
-        val otherSectionPref = remember(res) {
-            SettingsEntity.Header(title = res.getString(R.string.other))
-        }
-
-        val secureModePref = rememberSwitchPreference(
-            secureMode,
-            title = stringResource(R.string.secure_mode_title),
-            summary = stringResource(R.string.secure_mode_summary),
-            isChecked = secureMode,
-            onCheck = onSecureChange,
-            screenPosition = Position.Top
-        )
-
-        val allowVibrationsPref = rememberSwitchPreference(
-            allowVibrations,
-            title = stringResource(R.string.allow_vibrations),
-            summary = stringResource(R.string.allow_vibrations_summary),
-            isChecked = allowVibrations,
-            onCheck = onVibrationsChange,
-            screenPosition = Position.Bottom
-        )
-
-        return remember(
-            trashCanEnabledPref,
-            secureModePref, allowVibrationsPref
+    ) { padding ->
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                top = 16.dp + padding.calculateTopPadding(),
+                bottom = 24.dp + padding.calculateBottomPadding()
+            ),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            mutableStateListOf<SettingsEntity>().apply {
-                if (SdkCompat.supportsTrash) {
-                    add(trashSectionPref)
-                    add(trashCanEnabledPref)
+            item(key = "general_card") {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                ) {
+                    if (SdkCompat.supportsTrash) {
+                        GeneralSwitchRow(
+                            title = stringResource(R.string.settings_trash_title),
+                            isChecked = trashCanEnabled,
+                            onCheckedChange = { trashCanEnabled = it }
+                        )
+
+                        HorizontalDivider(
+                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                            thickness = 0.5.dp,
+                            modifier = Modifier.padding(horizontal = 20.dp)
+                        )
+                    }
+
+                    GeneralSwitchRow(
+                        title = stringResource(R.string.allow_vibrations),
+                        isChecked = allowVibrations,
+                        onCheckedChange = {
+                            allowVibrations = it
+                            if (it) {
+                                VibratorHelper.vibrate(context)
+                            }
+                        }
+                    )
                 }
-                add(otherSectionPref)
-                add(secureModePref)
-                add(allowVibrationsPref)
             }
         }
     }
-
-    BaseSettingsScreen(
-        title = stringResource(R.string.settings_general),
-        settingsList = settings(),
-        listState = listState,
-    )
 }
 
 @Composable
-private fun SecureModePreview(isChecked: Boolean) {
-    val overlayAlpha by animateFloatAsState(if (isChecked) 1f else 0f, label = "overlay")
-    val cellColor = MaterialTheme.colorScheme.surfaceContainerHighest
-    Box(
+private fun GeneralSwitchRow(
+    title: String,
+    isChecked: Boolean,
+    onCheckedChange: (Boolean) -> Unit
+) {
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(24.dp)
-            .height(140.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surface),
-        contentAlignment = Alignment.Center
+            .heightIn(min = 54.dp)
+            .clickable { onCheckedChange(!isChecked) }
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            Box(Modifier.fillMaxWidth().height(12.dp).clip(RoundedCornerShape(3.dp)).background(cellColor))
-            repeat(2) {
-                Row(Modifier.weight(1f).fillMaxWidth(), Arrangement.spacedBy(4.dp)) {
-                    repeat(3) {
-                        Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(4.dp)).background(cellColor))
-                    }
-                }
-            }
-        }
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            MaterialTheme.colorScheme.surface.copy(alpha = 0.9f * overlayAlpha),
-                            MaterialTheme.colorScheme.surface.copy(alpha = 0.95f * overlayAlpha)
-                        )
-                    )
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            if (overlayAlpha > 0f) {
-                Icon(
-                    imageVector = Icons.Rounded.Shield,
-                    contentDescription = null,
-                    modifier = Modifier.size(40.dp),
-                    tint = MaterialTheme.colorScheme.primary.copy(alpha = overlayAlpha)
-                )
-            }
-        }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f)
+        )
+
+        Spacer(modifier = Modifier.width(16.dp))
+
+        Switch(
+            checked = isChecked,
+            colors = com.dot.gallery.ui.theme.hardwareSwitchColors(),
+            onCheckedChange = onCheckedChange
+        )
     }
 }
-
-
-
-
-

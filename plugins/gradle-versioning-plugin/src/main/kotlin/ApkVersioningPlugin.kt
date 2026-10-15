@@ -75,9 +75,10 @@ class ApkVersioningPlugin : Plugin<Project> {
                     ) {
                         inputDir.set(apkDir)
                         newFileName.set(resolvedName)
+                        val outSubPath = if (flavorName.isNotEmpty()) "$flavorName/$buildType" else buildType
                         outputDir.set(
                             project.layout.buildDirectory.dir(
-                                "outputs/apk-renamed/$flavorName/$buildType"
+                                "outputs/apk-renamed/$outSubPath"
                             )
                         )
                     }

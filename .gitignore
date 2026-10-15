@@ -23,3 +23,5 @@ new_release.jks
 *.lineage
 *.keystore*.jks
 *.keystore
+bin/
+**/bin/

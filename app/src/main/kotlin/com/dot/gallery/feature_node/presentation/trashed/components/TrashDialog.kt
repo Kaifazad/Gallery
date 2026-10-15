@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -56,20 +57,18 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
 import com.dot.gallery.R
 import com.dot.gallery.core.Constants.Animation.enterAnimation
 import com.dot.gallery.core.Constants.Animation.exitAnimation
 import com.dot.gallery.core.Settings.Misc.rememberTrashConfirmationEnabled
 import com.dot.gallery.core.presentation.components.DragHandle
+import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import com.dot.gallery.feature_node.domain.model.Media
 import com.dot.gallery.feature_node.domain.util.getUri
 import com.dot.gallery.feature_node.presentation.trashed.components.TrashDialogAction.DELETE
 import com.dot.gallery.feature_node.presentation.trashed.components.TrashDialogAction.RESTORE
 import com.dot.gallery.feature_node.presentation.trashed.components.TrashDialogAction.TRASH
 import com.dot.gallery.feature_node.presentation.util.AppBottomSheetState
-import com.dot.gallery.feature_node.presentation.util.GlideInvalidation
 import com.dot.gallery.core.util.SdkCompat
 import com.dot.gallery.feature_node.presentation.util.canBeTrashed
 import com.dot.gallery.feature_node.presentation.util.mediaPair
@@ -77,7 +76,7 @@ import com.dot.gallery.feature_node.presentation.util.rememberFeedbackManager
 import com.dot.gallery.ui.theme.Shapes
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalGlideComposeApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T : Media> TrashDialog(
     appBottomSheetState: AppBottomSheetState,
@@ -303,57 +302,75 @@ fun <T : Media> TrashDialog(
                                     }
                                 )
                         ) {
-                            GlideImage(
+                            LocalMediaImageRenderer.current.RenderImage(
                                 modifier = Modifier.fillMaxSize(),
                                 model = it.getUri(),
                                 contentDescription = it.label,
                                 contentScale = ContentScale.Crop,
-                                requestBuilderTransform = { builder ->
-                                    builder.signature(GlideInvalidation.signature(it))
-                                }
+                                signature = it
                             )
                         }
                     }
                 }
 
                 Row(
-                    modifier = Modifier.padding(24.dp),
-                    horizontalArrangement = Arrangement
-                        .spacedBy(24.dp, Alignment.CenterHorizontally)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
+                    val isDark = com.dot.gallery.ui.theme.isDarkTheme()
                     AnimatedVisibility(
                         visible = !confirmed,
                         modifier = Modifier.weight(1f)
                     ) {
-                        SetupButton(
+                        androidx.compose.material3.Button(
                             onClick = {
                                 scope.launch {
                                     appBottomSheetState.hide()
                                 }
                             },
-                            containerColor = tertiaryContainer,
-                            contentColor = tertiaryOnContainer,
-                            applyHorizontalPadding = false,
-                            applyBottomPadding = false,
-                            applyInsets = false,
-                            text = stringResource(R.string.action_cancel)
-                        )
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp),
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+                            colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                                containerColor = if (isDark) androidx.compose.ui.graphics.Color(0xFF222222) else androidx.compose.ui.graphics.Color(0xFFF2F2F2),
+                                contentColor = MaterialTheme.colorScheme.onSurface
+                            )
+                        ) {
+                            Text(
+                                text = stringResource(R.string.action_cancel),
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold
+                            )
+                        }
                     }
-                    SetupButton(
+                    androidx.compose.material3.Button(
                         enabled = !confirmed,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp),
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+                        colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
                         onClick = {
                             confirmed = true
                             scope.launch {
                                 onConfirm.invoke(dataCopy)
                                 appBottomSheetState.hide()
                             }
-                        },
-                        applyHorizontalPadding = false,
-                        applyBottomPadding = false,
-                        applyInsets = false,
-                        text = mainButtonText
-                    )
+                        }
+                    ) {
+                        Text(
+                            text = mainButtonText,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                        )
+                    }
                 }
             }
             Spacer(modifier = Modifier)

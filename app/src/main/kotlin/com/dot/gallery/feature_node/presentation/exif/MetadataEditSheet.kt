@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.feature_node.presentation.exif
+package com.dot.gallery.feature_node.presentation.exif
 
 import android.media.MediaScannerConnection
 import androidx.compose.animation.AnimatedVisibility
@@ -15,7 +15,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Info
-import com.dot.gallery.core.presentation.components.SetupButton
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +25,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -187,25 +190,34 @@ fun <T: Media> MetadataEditSheet(
                 }
 
                 Row(
-                    modifier = Modifier.padding(24.dp),
-                    horizontalArrangement = Arrangement
-                        .spacedBy(24.dp, Alignment.CenterHorizontally)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    val tertiaryContainer = MaterialTheme.colorScheme.tertiaryContainer
-                    val tertiaryOnContainer = MaterialTheme.colorScheme.onTertiaryContainer
-                    SetupButton(
+                    Button(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp),
                         onClick = {
                             scope.launch { state.hide() }
                         },
-                        containerColor = tertiaryContainer,
-                        contentColor = tertiaryOnContainer,
-                        applyHorizontalPadding = false,
-                        applyBottomPadding = false,
-                        applyInsets = false,
-                        modifier = Modifier.weight(1f),
-                        text = stringResource(R.string.action_cancel)
-                    )
-                    SetupButton(
+                        shape = RoundedCornerShape(24.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = MaterialTheme.colorScheme.onSurface
+                        ),
+                        elevation = null
+                    ) {
+                        Text(
+                            text = stringResource(R.string.action_cancel),
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                    Button(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp),
                         onClick = {
                             scope.launch(Dispatchers.Main) {
                                 request.launchWriteRequest(
@@ -214,12 +226,18 @@ fun <T: Media> MetadataEditSheet(
                                 )
                             }
                         },
-                        applyHorizontalPadding = false,
-                        applyBottomPadding = false,
-                        applyInsets = false,
-                        modifier = Modifier.weight(1f),
-                        text = stringResource(R.string.action_confirm)
-                    )
+                        shape = RoundedCornerShape(24.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
+                        elevation = null
+                    ) {
+                        Text(
+                            text = stringResource(R.string.action_confirm),
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
             Spacer(modifier = Modifier)

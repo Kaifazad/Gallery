@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -34,13 +34,13 @@ import androidx.compose.material.icons.rounded.CloudSync
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.rememberTopAppBarState
@@ -70,9 +70,7 @@ import androidx.compose.ui.util.fastMap
 import com.dot.gallery.feature_node.presentation.util.Screen
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
-import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import com.dot.gallery.feature_node.presentation.common.components.GridPinchZoomLayout
 import com.dot.gallery.feature_node.presentation.common.components.rememberGridPinchZoomState
 import com.dot.gallery.R
@@ -157,10 +155,9 @@ fun AlbumPhotosScreen(
     // Media state is already sorted by MediaDistributor based on albumMediaSort
     val mediaState = albumMediaState
 
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(
         state = rememberTopAppBarState(),
-        canScroll = { canScroll },
-        flingAnimationSpec = null
+        canScroll = { canScroll }
     )
 
     val dpCacheWindow = LazyLayoutCacheWindow(ahead = 200.dp, behind = 100.dp)
@@ -189,7 +186,7 @@ fun AlbumPhotosScreen(
             modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
             snackbarHost = { SnackbarHost(snackbarHostState) },
             topBar = {
-                LargeTopAppBar(
+                TopAppBar(
                     modifier = Modifier.hazeEffect(
                         state = LocalHazeState.current,
                         style = LocalHazeStyle.current
@@ -218,6 +215,7 @@ fun AlbumPhotosScreen(
                     },
                     scrollBehavior = scrollBehavior,
                     colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = androidx.compose.ui.graphics.Color.Transparent,
                         scrolledContainerColor = MaterialTheme.colorScheme.surface,
                     ),
                 )
@@ -321,7 +319,7 @@ fun AlbumPhotosScreen(
                         metadataState = metadataState,
                         allowSelection = true,
                         showSearchBar = false,
-                        enableStickyHeaders = !hidePhotosOnAlbum,
+                        enableStickyHeaders = false,
                         groupMethod = if (!hidePhotosOnAlbum) albumsGroupMethod else Settings.Misc.GROUP_NORMAL,
                         paddingValues = PaddingValues(
                             top = it.calculateTopPadding(),
@@ -361,7 +359,6 @@ fun AlbumPhotosScreen(
     }
 }
 
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 private fun AlbumsMergedBanner(
     constituentAlbums: List<Album>,
@@ -421,18 +418,13 @@ private fun AlbumsMergedBanner(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.width(72.dp)
                     ) {
-                        GlideImage(
+                        LocalMediaImageRenderer.current.RenderImage(
                             modifier = Modifier
                                 .size(64.dp)
                                 .clip(RoundedCornerShape(12.dp)),
                             model = album.uri,
                             contentDescription = album.label,
-                            contentScale = ContentScale.Crop,
-                            requestBuilderTransform = {
-                                it.centerCrop()
-                                    .diskCacheStrategy(DiskCacheStrategy.ALL)
-                                    .thumbnail(it.clone().sizeMultiplier(0.4f))
-                            }
+                            contentScale = ContentScale.Crop
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(

@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -429,7 +429,19 @@ fun VideoPlayerController(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 4.dp),
+                    .padding(bottom = 4.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .hazeEffectScaled(
+                        state = hazeState,
+                        style = HazeMaterials.ultraThin(
+                            containerColor = surfaceContainer
+                        )
+                    )
+                    .background(
+                        surfaceContainer,
+                        RoundedCornerShape(24.dp)
+                    )
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {

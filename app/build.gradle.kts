@@ -24,21 +24,9 @@ manifestConfig {
         )
     )
 }
-
-val abiVersionCodes = mapOf(
-    "arm64-v8a" to 4,
-    "armeabi-v7a" to 3,
-    "x86_64" to 2,
-    "x86" to 1,
-    "universal" to 0
-)
-
 apkVersioning {
-    flavorVersionCodes.set(abiVersionCodes)
-    versionCodeMultiplier.set(10)
-    outputFileName.set("{appName}-{versionName}-{versionCode}{suffix}-{ml}-{abi}-{buildType}")
+    outputFileName.set("{appName}-v{versionName}-{buildType}")
     variables.put("appName", "Gallery")
-    variables.put("suffix", "-offline")
 }
 
 android {
@@ -46,12 +34,11 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.dot.gallery"
+        applicationId = "com.kaifazad.gallery"
         minSdk = 29
         targetSdk = 37
         versionCode = 10000
         versionName = "1.0.0"
-        buildConfigField("Boolean", "ML_MODELS_BUNDLED", "false")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -76,23 +63,20 @@ android {
         getByName("debug") {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            manifestPlaceholders["appProvider"] = "com.dot.gallery.debug.media_provider"
+            manifestPlaceholders["appProvider"] = "com.kaifazad.gallery.debug.media_provider"
             buildConfigField("Boolean", "ALLOW_ALL_FILES_ACCESS", "true")
             buildConfigField("Boolean", "OFFLINE_MODE", "true")
             buildConfigField("Boolean", "MAPS_ENABLED", "false")
-            buildConfigField("Boolean", "IMMICH_ENABLED", "false")
-            buildConfigField("Boolean", "OWNCLOUD_ENABLED", "false")
             buildConfigField(
                 "String",
                 "CONTENT_AUTHORITY",
-                "\"com.dot.gallery.debug.media_provider\""
+                "\"com.kaifazad.gallery.debug.media_provider\""
             )
             buildConfigField("Boolean", "ENABLE_INDEXING", "false")
-            buildConfigField("Boolean", "ALLOW_INSECURE_TLS", "true")
         }
         getByName("release") {
             manifestPlaceholders += mapOf(
-                "appProvider" to "com.dot.gallery.media_provider"
+                "appProvider" to "com.kaifazad.gallery.media_provider"
             )
             isMinifyEnabled = true
             isShrinkResources = true
@@ -102,15 +86,16 @@ android {
                     "proguard-rules.pro"
                 )
             )
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (file("release_key.jks").exists()) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
             buildConfigField("Boolean", "ALLOW_ALL_FILES_ACCESS", "true")
             buildConfigField("Boolean", "OFFLINE_MODE", "true")
             buildConfigField("Boolean", "MAPS_ENABLED", "false")
-            buildConfigField("Boolean", "IMMICH_ENABLED", "false")
-            buildConfigField("Boolean", "OWNCLOUD_ENABLED", "false")
-            buildConfigField("String", "CONTENT_AUTHORITY", "\"com.dot.gallery.media_provider\"")
+            buildConfigField("String", "CONTENT_AUTHORITY", "\"com.kaifazad.gallery.media_provider\"")
             buildConfigField("Boolean", "ENABLE_INDEXING", "false")
-            buildConfigField("Boolean", "ALLOW_INSECURE_TLS", "false")
         }
         create("staging") {
             initWith(getByName("release"))
@@ -119,34 +104,27 @@ android {
             isShrinkResources = false
             applicationIdSuffix = ".staging"
             versionNameSuffix = "-staging"
-            manifestPlaceholders["appProvider"] = "com.dot.staging.debug.media_provider"
+            manifestPlaceholders["appProvider"] = "com.kaifazad.staging.debug.media_provider"
             buildConfigField(
                 "String",
                 "CONTENT_AUTHORITY",
-                "\"com.dot.staging.debug.media_provider\""
+                "\"com.kaifazad.staging.debug.media_provider\""
             )
             buildConfigField("Boolean", "ALLOW_ALL_FILES_ACCESS", "true")
             buildConfigField("Boolean", "ENABLE_INDEXING", "false")
             buildConfigField("Boolean", "OFFLINE_MODE", "true")
             buildConfigField("Boolean", "MAPS_ENABLED", "false")
-            buildConfigField("Boolean", "IMMICH_ENABLED", "false")
-            buildConfigField("Boolean", "OWNCLOUD_ENABLED", "false")
-            buildConfigField("Boolean", "ALLOW_INSECURE_TLS", "false")
         }
         create("gplay") {
             initWith(getByName("release"))
             matchingFallbacks += "release"
-            applicationIdSuffix = ".gplay"
             ndk.debugSymbolLevel = "FULL"
-            manifestPlaceholders["appProvider"] = "com.dot.gallery.gplay.media_provider"
+            manifestPlaceholders["appProvider"] = "com.kaifazad.gallery.media_provider"
             buildConfigField("Boolean", "ALLOW_ALL_FILES_ACCESS", "false")
             buildConfigField("Boolean", "OFFLINE_MODE", "true")
             buildConfigField("Boolean", "MAPS_ENABLED", "false")
-            buildConfigField("Boolean", "IMMICH_ENABLED", "false")
-            buildConfigField("Boolean", "OWNCLOUD_ENABLED", "false")
-            buildConfigField("String", "CONTENT_AUTHORITY", "\"com.dot.gallery.gplay.media_provider\"")
+            buildConfigField("String", "CONTENT_AUTHORITY", "\"com.kaifazad.gallery.media_provider\"")
             buildConfigField("Boolean", "ENABLE_INDEXING", "false")
-            buildConfigField("Boolean", "ALLOW_INSECURE_TLS", "false")
         }
     }
 
@@ -158,31 +136,25 @@ android {
         compose = true
         buildConfig = true
     }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+    
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            isUniversalApk = true // Generates both split APKs and one universal APK
         }
     }
 
     dependenciesInfo {
         // Disables dependency metadata when building APKs.
         includeInApk = false
-    }
-
-
-
-    flavorDimensions += listOf("abi")
-    productFlavors {
-        abiVersionCodes.forEach { (abi, _) ->
-            create(abi) {
-                dimension = "abi"
-                if (abi == "universal") {
-                    ndk.abiFilters.addAll(listOf("x86", "x86_64", "armeabi-v7a", "arm64-v8a"))
-                } else {
-                    ndk.abiFilters.add(abi)
-                }
-            }
-        }
     }
 
 }
@@ -192,7 +164,7 @@ room {
 }
 
 composeCompiler {
-    includeSourceInformation = true
+    includeSourceInformation = false
     stabilityConfigurationFiles = listOf(
         rootProject.layout.projectDirectory.file("stability_config.conf")
     )
@@ -290,17 +262,11 @@ dependencies {
     implementation(libs.sketch.svg)
     implementation(libs.sketch.video)
 
-    // Glide
-    implementation(libs.glide.compose)
-    ksp(libs.glide.ksp)
-
     // Exo Player
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.ui)
     implementation(libs.androidx.media3.ui.compose)
     implementation(libs.androidx.media3.session)
-    implementation(libs.androidx.media3.exoplayer.dash)
-    implementation(libs.androidx.media3.exoplayer.hls)
 
     // Exif Interface
     implementation(libs.androidx.exifinterface)
@@ -317,7 +283,6 @@ dependencies {
     implementation(libs.aire)
 
     // Subsampling
-    implementation(libs.zoomimage.compose.glide)
     implementation(libs.zoomimage.compose.sketch)
 
     // Splashscreen

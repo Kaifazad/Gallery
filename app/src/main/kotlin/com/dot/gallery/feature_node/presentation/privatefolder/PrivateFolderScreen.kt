@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -17,16 +17,21 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
+import com.dot.gallery.ui.theme.isDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -39,6 +44,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -188,10 +194,9 @@ fun PrivateFolderScreen(
     var canScroll by rememberSaveable { mutableStateOf(true) }
     var lastCellIndex by rememberGridSize()
 
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(
         state = rememberTopAppBarState(),
-        canScroll = { canScroll },
-        flingAnimationSpec = null
+        canScroll = { canScroll }
     )
 
     val dpCacheWindow = LazyLayoutCacheWindow(ahead = 200.dp, behind = 100.dp)
@@ -217,7 +222,11 @@ fun PrivateFolderScreen(
         Scaffold(
             modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
             topBar = {
-                LargeTopAppBar(
+                val isDark = isDarkTheme()
+                val surfaceContainer = if (isDark) androidx.compose.ui.graphics.Color(0xFF1C1C1C) else androidx.compose.ui.graphics.Color(0xFFF2F2F2)
+                val borderColor = if (isDark) androidx.compose.ui.graphics.Color(0xFF282828) else androidx.compose.ui.graphics.Color(0xFFE8E8E8)
+
+                TopAppBar(
                     modifier = Modifier.hazeEffect(
                         state = LocalHazeState.current,
                         style = LocalHazeStyle.current
@@ -236,17 +245,27 @@ fun PrivateFolderScreen(
                         )
                     },
                     actions = {
-                        IconButton(onClick = {
-                            eventHandler.navigate(Screen.PrivateFolderSecurityScreen())
-                        }) {
+                        IconButton(
+                            modifier = Modifier
+                                .size(42.dp)
+                                .clip(CircleShape)
+                                .background(surfaceContainer)
+                                .border(1.dp, borderColor, CircleShape),
+                            onClick = {
+                                eventHandler.navigate(Screen.PrivateFolderSecurityScreen())
+                            }
+                        ) {
                             Icon(
                                 imageVector = Icons.Rounded.Lock,
-                                contentDescription = stringResource(R.string.private_folder_security_title)
+                                contentDescription = stringResource(R.string.private_folder_security_title),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(20.dp)
                             )
                         }
                     },
                     scrollBehavior = scrollBehavior,
                     colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = androidx.compose.ui.graphics.Color.Transparent,
                         scrolledContainerColor = MaterialTheme.colorScheme.surface,
                     ),
                 )

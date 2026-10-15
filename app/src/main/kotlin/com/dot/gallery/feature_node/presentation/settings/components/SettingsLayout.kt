@@ -36,9 +36,7 @@ fun LazyGridScope.settings(
     itemsIndexed(
         items = options,
         span = { _, _ -> GridItemSpan(maxLineSpan) },
-        key = { _, item ->
-            item.toString() + Clock.System.now().toEpochMilliseconds() + Random.nextInt()
-        }
+        key = { index, item -> "${item.type}_${item.title}_$index" }
     ) { index, item ->
         val position: Position = remember(options, index, item) {
             when (index) {
@@ -111,9 +109,7 @@ fun LazyListScope.settings(
 
     itemsIndexed(
         items = options,
-        key = { _, item ->
-            item.toString() + Clock.System.now().toEpochMilliseconds() + Random.nextInt()
-        }
+        key = { index, item -> "${item.type}_${item.title}_$index" }
     ) { index, item ->
         val position: Position = remember(options, index, item) {
             when (index) {

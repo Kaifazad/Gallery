@@ -39,8 +39,11 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import com.github.panpf.sketch.rememberAsyncImagePainter
+import com.github.panpf.sketch.request.ComposableImageRequest
 import com.dot.gallery.feature_node.domain.model.editor.DrawMode
 import com.dot.gallery.feature_node.domain.model.editor.PainterMotionEvent
 import com.dot.gallery.feature_node.domain.model.editor.PathProperties
@@ -50,7 +53,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun MarkupPainter(
     modifier: Modifier = Modifier,
@@ -129,8 +131,13 @@ fun MarkupPainter(
         }
     }
 
-    GlideImage(
-        model = bitmap,
+    val imagePainter = when (bitmap) {
+        is Bitmap -> remember(bitmap) { BitmapPainter(bitmap.asImageBitmap()) }
+        else -> rememberAsyncImagePainter(request = ComposableImageRequest(bitmap?.toString() ?: ""))
+    }
+
+    Image(
+        painter = imagePainter,
         contentDescription = null,
         modifier = Modifier
             .wrapContentSize()

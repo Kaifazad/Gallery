@@ -33,6 +33,7 @@ import com.dot.gallery.core.sandbox.IsolatedDecoderService.Companion.KEY_TARGET_
 import com.dot.gallery.core.sandbox.IsolatedDecoderService.Companion.MSG_DECODE
 import com.dot.gallery.feature_node.presentation.util.printDebug
 import com.dot.gallery.feature_node.presentation.util.printWarning
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
@@ -64,18 +65,24 @@ class IsolatedImageDecoder(private val context: Context) {
     @Volatile
     private var bound = false
 
+    @Volatile
+    private var connectDeferred: CompletableDeferred<Messenger?>? = null
+
     private val bindMutex = Mutex()
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
-            serviceMessenger = Messenger(binder)
+            val messenger = Messenger(binder)
+            serviceMessenger = messenger
             bound = true
+            connectDeferred?.complete(messenger)
             printDebug("IsolatedImageDecoder: service connected")
         }
 
         override fun onServiceDisconnected(name: ComponentName?) {
             serviceMessenger = null
             bound = false
+            connectDeferred?.complete(null)
             printWarning("IsolatedImageDecoder: service disconnected")
         }
     }
@@ -86,17 +93,17 @@ class IsolatedImageDecoder(private val context: Context) {
         if (bound && serviceMessenger != null) return
         bindMutex.withLock {
             if (bound && serviceMessenger != null) return
+            val deferred = CompletableDeferred<Messenger?>()
+            connectDeferred = deferred
             withContext(Dispatchers.Main) {
                 val intent = Intent(context, IsolatedDecoderService::class.java)
                 context.bindService(intent, connection, Context.BIND_AUTO_CREATE)
             }
-            var attempts = 0
-            while (serviceMessenger == null && attempts < 50) {
-                kotlinx.coroutines.delay(100)
-                attempts++
+            withTimeoutOrNull(3_000L) {
+                deferred.await()
             }
             if (serviceMessenger == null) {
-                printWarning("IsolatedImageDecoder: bind timed out after 5s")
+                printWarning("IsolatedImageDecoder: bind timed out")
             }
         }
     }
@@ -234,6 +241,6 @@ class IsolatedImageDecoder(private val context: Context) {
     }
 
     companion object {
-        private const val SERVICE_TIMEOUT_MS = 30_000L
+        private const val SERVICE_TIMEOUT_MS = 8_000L
     }
 }

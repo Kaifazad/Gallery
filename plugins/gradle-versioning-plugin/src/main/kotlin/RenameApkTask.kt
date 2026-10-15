@@ -21,10 +21,21 @@ abstract class RenameApkTask : DefaultTask() {
     @TaskAction
     fun taskAction() {
         val outDir = outputDir.get().asFile
+        if (!outDir.exists()) {
+            outDir.mkdirs()
+        }
         outDir.listFiles()?.forEach { it.delete() }
 
-        inputDir.get().asFile.listFiles()?.filter { it.extension == "apk" }?.forEach { apk ->
-            apk.copyTo(File(outDir, "${newFileName.get()}.apk"), overwrite = true)
+        val apks = inputDir.get().asFile.listFiles()?.filter { it.extension == "apk" } ?: emptyList()
+        val abis = listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86", "universal")
+        apks.forEach { apk ->
+            val foundAbi = abis.firstOrNull { apk.nameWithoutExtension.contains(it) }
+            val finalName = if (foundAbi != null) {
+                "${newFileName.get()}-$foundAbi.apk"
+            } else {
+                "${newFileName.get()}.apk"
+            }
+            apk.copyTo(File(outDir, finalName), overwrite = true)
         }
     }
 }

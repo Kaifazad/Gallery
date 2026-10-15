@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -27,6 +27,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Collections
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.ui.unit.dp
+import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -41,10 +43,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
-import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.dot.gallery.R
 import com.dot.gallery.feature_node.domain.model.AlbumGroupWithAlbums
 import com.dot.gallery.feature_node.presentation.common.components.OptionItem
@@ -54,7 +52,7 @@ import com.dot.gallery.feature_node.presentation.util.rememberAppBottomSheetStat
 import com.dot.gallery.feature_node.presentation.util.rememberFeedbackManager
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalGlideComposeApi::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AlbumGroupComponent(
     modifier: Modifier = Modifier,
@@ -256,7 +254,7 @@ fun AlbumGroupComponent(
                 )
             } else {
                 // 2x2 grid of album thumbnails
-                val innerCornerRadius = (cornerRadius.value * 0.5f).dp
+                val innerCornerRadius = cornerRadius * 0.5f
                 val gap = 2.dp
                 Column(
                     modifier = Modifier.fillMaxSize(),
@@ -345,7 +343,7 @@ fun AlbumGroupComponent(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalGlideComposeApi::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AlbumGroupRowComponent(
     modifier: Modifier = Modifier,
@@ -539,7 +537,6 @@ fun AlbumGroupRowComponent(
     }
 }
 
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 internal fun GroupThumbnailCell(
     modifier: Modifier = Modifier,
@@ -547,18 +544,13 @@ internal fun GroupThumbnailCell(
     cornerShape: RoundedCornerShape
 ) {
     if (album != null) {
-        GlideImage(
+        LocalMediaImageRenderer.current.RenderImage(
             modifier = modifier
                 .fillMaxSize()
                 .clip(cornerShape),
             model = album.uri,
             contentDescription = album.label,
-            contentScale = ContentScale.Crop,
-            requestBuilderTransform = {
-                it.centerCrop()
-                    .diskCacheStrategy(DiskCacheStrategy.ALL)
-                    .thumbnail(it.clone().sizeMultiplier(0.4f))
-            }
+            contentScale = ContentScale.Crop
         )
     } else {
         Box(

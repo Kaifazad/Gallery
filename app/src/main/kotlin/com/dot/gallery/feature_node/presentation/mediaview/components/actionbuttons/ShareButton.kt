@@ -1,7 +1,5 @@
-﻿package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
+package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -14,6 +12,8 @@ import com.dot.gallery.feature_node.domain.model.Vault
 import com.dot.gallery.feature_node.domain.util.isEncrypted
 import com.dot.gallery.feature_node.presentation.util.shareEncryptedMedia
 import com.dot.gallery.feature_node.presentation.util.shareMedia
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Share
 import kotlinx.coroutines.launch
 
 @Composable
@@ -48,4 +48,3 @@ fun <T : Media> RowScope.ShareButton(
         }
     }
 }
-

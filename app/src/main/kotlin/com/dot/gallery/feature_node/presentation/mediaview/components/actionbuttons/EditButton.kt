@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
+package com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Edit
@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 fun <T : Media> RowScope.EditButton(
     media: T,
     enabled: Boolean,
-    followTheme: Boolean = false
+    followTheme: Boolean = true
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()

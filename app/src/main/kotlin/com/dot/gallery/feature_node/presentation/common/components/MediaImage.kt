@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -7,8 +7,10 @@ package com.dot.gallery.feature_node.presentation.common.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -121,22 +123,26 @@ fun <T : Media> MediaImage(
     val strokeColor: Color
     if (selectionState) {
         selectedSize = animateDpAsState(
-            targetValue = if (isSelected) 12.dp else 0.dp,
+            targetValue = if (isSelected) 8.dp else 0.dp,
+            animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
             label = "selectedSize"
         ).value
         scale = animateFloatAsState(
-            targetValue = if (isSelected) 0.5f else 1f,
+            targetValue = if (isSelected) 0.88f else 1f,
+            animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow),
             label = "scale"
         ).value
         selectedShapeSize = animateDpAsState(
-            targetValue = if (isSelected) 16.dp else 0.dp,
+            targetValue = if (isSelected) 24.dp else 0.dp,
+            animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
             label = "selectedShapeSize"
         ).value
         strokeSize = animateDpAsState(
-            targetValue = if (isSelected) 2.dp else 0.dp,
+            targetValue = if (isSelected) 3.dp else 0.dp,
+            animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
             label = "strokeSize"
         ).value
-        val primaryContainerColor = MaterialTheme.colorScheme.primaryContainer
+        val primaryContainerColor = MaterialTheme.colorScheme.primary
         strokeColor = animateColorAsState(
             targetValue = if (isSelected) primaryContainerColor else Color.Transparent,
             label = "strokeColor"
@@ -292,16 +298,10 @@ fun <T : Media> MediaImage(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(4.dp)
+                    .padding(8.dp)
             ) {
-                val number by rememberedDerivedState {
-                    if (isSelected) {
-                        selectedMedia.indexOf(media.id) + 1
-                    } else null
-                }
                 CheckBox(
-                    isChecked = isSelected,
-                    number = number
+                    isChecked = isSelected
                 )
             }
         }

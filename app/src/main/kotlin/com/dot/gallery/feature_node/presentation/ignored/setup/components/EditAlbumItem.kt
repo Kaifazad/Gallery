@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.feature_node.presentation.ignored.setup.components
+package com.dot.gallery.feature_node.presentation.ignored.setup.components
 
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -26,12 +26,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
+import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import com.dot.gallery.feature_node.domain.model.Album
 import com.dot.gallery.feature_node.presentation.util.PreviewHost
 
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun EditAlbumItem(
     album: Album,
@@ -59,11 +57,12 @@ fun EditAlbumItem(
                 .clickable(onClick = onClick)
                 .fillMaxSize(),
         ) {
-            GlideImage(
+            LocalMediaImageRenderer.current.RenderImage(
                 modifier = Modifier.fillMaxSize(),
                 model = album.uri,
                 contentDescription = album.label,
                 contentScale = ContentScale.Crop,
+                signature = album
             )
             // Selection indicator
             if (isSelected) {

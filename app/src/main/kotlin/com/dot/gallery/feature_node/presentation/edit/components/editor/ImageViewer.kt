@@ -50,8 +50,10 @@ import com.dot.gallery.feature_node.domain.model.editor.TextAnnotation
 import com.dot.gallery.feature_node.presentation.edit.components.markup.MarkupPainter
 import com.dot.gallery.feature_node.presentation.util.resizeBitmap
 import com.dot.gallery.feature_node.presentation.util.safeSystemGesturesPadding
-import com.github.panpf.zoomimage.GlideZoomAsyncImage
-import com.github.panpf.zoomimage.compose.glide.ExperimentalGlideComposeApi
+import com.github.panpf.sketch.rememberAsyncImagePainter
+import com.github.panpf.sketch.request.ComposableImageRequest
+import com.github.panpf.zoomimage.ZoomImage
+import com.github.panpf.zoomimage.rememberSketchZoomState
 import com.smarttoolfactory.cropper.ImageCropper
 import com.smarttoolfactory.cropper.model.AspectRatio
 import com.smarttoolfactory.cropper.model.OutlineType
@@ -60,7 +62,6 @@ import com.smarttoolfactory.cropper.settings.CropDefaults
 import com.smarttoolfactory.cropper.settings.CropOutlineProperty
 
 
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun ImageViewer(
     modifier: Modifier = Modifier,
@@ -176,7 +177,11 @@ fun ImageViewer(
                 contentAlignment = Alignment.Center
             ) {
                 if (!showMarkup) {
-                    GlideZoomAsyncImage(
+                    val zoomState = rememberSketchZoomState()
+                    val painter = remember(resizedBitmap) {
+                        androidx.compose.ui.graphics.painter.BitmapPainter(resizedBitmap!!.asImageBitmap())
+                    }
+                    ZoomImage(
                         modifier = Modifier
                             .fillMaxSize()
                             .then(
@@ -185,7 +190,8 @@ fun ImageViewer(
                                     radiusY = (blurRadius * 2f).dp
                                 ) else Modifier
                             ),
-                        model = resizedBitmap!!,
+                        zoomState = zoomState,
+                        painter = painter,
                         contentDescription = null,
                         scrollBar = null,
                         colorFilter = effectiveMatrix?.let { ColorFilter.colorMatrix(it) },

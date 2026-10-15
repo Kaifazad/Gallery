@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.feature_node.presentation.settings.components
+package com.dot.gallery.feature_node.presentation.settings.components
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -73,12 +73,10 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
-import com.bumptech.glide.integration.compose.GlideImage
-import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.dot.gallery.core.Position
 import com.dot.gallery.core.PreferenceType
 import com.dot.gallery.core.SettingsEntity
+import com.dot.gallery.core.presentation.components.LocalMediaImageRenderer
 import com.dot.gallery.feature_node.presentation.mediaview.rememberedDerivedState
 import com.dot.gallery.feature_node.presentation.util.PreviewHost
 import com.dot.gallery.feature_node.presentation.util.maybeApply
@@ -193,6 +191,7 @@ fun SettingsItem(
         Switch(
             modifier = Modifier.padding(start = 16.dp),
             checked = checked,
+            colors = com.dot.gallery.ui.theme.hardwareSwitchColors(),
             onCheckedChange = { isChecked ->
                 item.onCheck?.let {
                     checked = isChecked
@@ -210,11 +209,11 @@ fun SettingsItem(
         isPressed.value || isFocused.value || isDragged.value || isHovered.value
     }
     val fullCornerRadius by animateDpAsState(
-        targetValue = if (isInteracting) 48.dp else 24.dp,
+        targetValue = if (isInteracting) 22.dp else 20.dp,
         label = "fullCornerRadius"
     )
     val normalCornerRadius by animateDpAsState(
-        targetValue = if (isInteracting) 48.dp else 8.dp,
+        targetValue = if (isInteracting) 8.dp else 6.dp,
         label = "normalCornerRadius"
     )
 
@@ -300,29 +299,9 @@ fun SettingsItem(
         }
     }
 
-    val isSplitSwitch = item.type == PreferenceType.Switch && item.onClick != null
-    val splitSwitchTrailing: @Composable () -> Unit = {
-        Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            VerticalDivider(
-                modifier = Modifier.height(32.dp).padding(horizontal = 16.dp),
-                color = MaterialTheme.colorScheme.outlineVariant
-            )
-            Switch(
-                checked = checked,
-                onCheckedChange = { isChecked ->
-                    item.onCheck?.let {
-                        checked = isChecked
-                        it(isChecked)
-                    }
-                },
-            )
-        }
-    }
+    val isSplitSwitch = false
     val trailingContent: (@Composable () -> Unit)? = when {
         customTrailingContent != null -> customTrailingContent
-        isSplitSwitch -> splitSwitchTrailing
         item.type == PreferenceType.Switch -> switch
         item.type == PreferenceType.Seek -> seekTrailing
         else -> {
@@ -331,7 +310,7 @@ fun SettingsItem(
         }
     }
     val hasClickAction = remember(item) {
-        (item.onClick != null || item.onLongClick != null)
+        (item.type == PreferenceType.Switch || item.onClick != null || item.onLongClick != null)
     }
     @OptIn(ExperimentalFoundationApi::class)
     val clickableModifier =
@@ -341,9 +320,14 @@ fun SettingsItem(
                 interactionSource = mutableInteractionSource,
                 indication = LocalIndication.current,
                 onClick = {
-                    if (isSplitSwitch) {
+                    if (item.type == PreferenceType.Switch) {
+                        item.onCheck?.let {
+                            checked = !checked
+                            it(checked)
+                        }
+                    } else {
                         item.onClick?.invoke()
-                    } else item.onClick?.invoke()
+                    }
                 },
                 onLongClick = item.onLongClick
             )
@@ -536,7 +520,6 @@ fun SettingsItem(
  * A preference item that displays an album thumbnail.
  * Used for displaying ignored albums with their cover images.
  */
-@OptIn(ExperimentalGlideComposeApi::class)
 @Composable
 fun AlbumPreferenceItem(
     item: SettingsEntity.AlbumPreference,
@@ -634,15 +617,11 @@ fun AlbumPreferenceItem(
                         .clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                 ) {
-                    GlideImage(
+                    LocalMediaImageRenderer.current.RenderImage(
                         model = item.secondaryAlbumUri,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                        requestBuilderTransform = {
-                            it.centerCrop()
-                                .diskCacheStrategy(DiskCacheStrategy.ALL)
-                        }
+                        modifier = Modifier.fillMaxSize()
                     )
                     // Dark scrim overlay on back thumbnail
                     Box(
@@ -659,15 +638,11 @@ fun AlbumPreferenceItem(
                         .clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                 ) {
-                    GlideImage(
+                    LocalMediaImageRenderer.current.RenderImage(
                         model = item.albumUri,
                         contentDescription = item.albumLabel,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                        requestBuilderTransform = {
-                            it.centerCrop()
-                                .diskCacheStrategy(DiskCacheStrategy.ALL)
-                        }
+                        modifier = Modifier.fillMaxSize()
                     )
                 }
                 // +N badge showing total matched albums count
@@ -699,15 +674,11 @@ fun AlbumPreferenceItem(
                 ) {
                     when {
                         item.albumUri != null -> {
-                            GlideImage(
+                            LocalMediaImageRenderer.current.RenderImage(
                                 model = item.albumUri,
                                 contentDescription = item.albumLabel,
                                 contentScale = ContentScale.Crop,
-                                modifier = Modifier.fillMaxSize(),
-                                requestBuilderTransform = {
-                                    it.centerCrop()
-                                        .diskCacheStrategy(DiskCacheStrategy.ALL)
-                                }
+                                modifier = Modifier.fillMaxSize()
                             )
                         }
                         item.isWildcard -> {

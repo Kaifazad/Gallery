@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -14,18 +14,24 @@ import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -34,6 +40,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -72,28 +80,40 @@ import com.dot.gallery.feature_node.presentation.collection.components.Collectio
 import com.dot.gallery.feature_node.presentation.collection.components.CollectionRowComponent
 import com.dot.gallery.feature_node.presentation.collection.components.CreateCollectionComponent
 import com.dot.gallery.feature_node.presentation.collection.components.CreateCollectionRowComponent
-import com.dot.gallery.feature_node.presentation.search.MainSearchBar
 import com.dot.gallery.feature_node.presentation.photos.components.PhotosNavActions
 import com.dot.gallery.feature_node.presentation.util.LocalHazeState
 import com.dot.gallery.feature_node.presentation.util.mediaSharedElement
 import com.dot.gallery.feature_node.presentation.util.rememberActivityResult
 import com.dot.gallery.feature_node.presentation.util.rememberBottomBarInset
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material3.Icon
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextOverflow
 import com.dot.gallery.core.util.SdkCompat
-import com.dot.gallery.feature_node.presentation.library.components.LibrarySmallItem
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.rounded.Delete
 import com.dot.gallery.feature_node.presentation.util.Screen
 import com.dot.gallery.ui.core.Icons as GalleryIcons
 import com.dot.gallery.ui.core.icons.Encrypted
+import com.dot.gallery.ui.core.icons.HeartMinimal
+import com.dot.gallery.ui.core.icons.TrashMinimal
+import com.dot.gallery.ui.theme.isDarkTheme
+import dev.chrisbanes.haze.LocalHazeStyle
+import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import kotlinx.coroutines.Dispatchers
 
-@OptIn(ExperimentalSharedTransitionApi::class, ExperimentalHazeMaterialsApi::class)
+@OptIn(ExperimentalSharedTransitionApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun AlbumsScreen(
     onNavigate: (String) -> Unit = {},
@@ -156,13 +176,34 @@ fun AlbumsScreen(
         )
     }
 
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(
+        state = rememberTopAppBarState()
+    )
+
     Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            MainSearchBar(
-                isScrolling = isScrolling,
-                sharedTransitionScope = sharedTransitionScope,
-                animatedContentScope = animatedContentScope,
-                menuItems = { PhotosNavActions() },
+            TopAppBar(
+                modifier = Modifier.hazeEffect(
+                    state = LocalHazeState.current,
+                    style = LocalHazeStyle.current
+                ),
+                title = {
+                    Text(
+                        text = stringResource(R.string.nav_albums),
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            fontWeight = FontWeight.Bold
+                        )
+                    )
+                },
+                actions = {
+                    PhotosNavActions()
+                },
+                scrollBehavior = scrollBehavior,
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = MaterialTheme.colorScheme.surface
+                )
             )
         }
     ) { innerPaddingValues ->
@@ -186,11 +227,17 @@ fun AlbumsScreen(
                             columns = gridCells,
                             contentPadding = PaddingValues(
                                 top = innerPaddingValues.calculateTopPadding(),
-                                bottom = bottomBarInset + 16.dp + 64.dp
+                                bottom = bottomBarInset + 88.dp
                             ),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
+                            item(
+                                span = { GridItemSpan(maxLineSpan) },
+                                key = "libraryQuickSection"
+                            ) {
+                                LibraryQuickSection(onNavigate = onNavigate)
+                            }
                             item(
                                 span = { GridItemSpan(maxLineSpan) },
                                 key = "pinnedAlbums"
@@ -242,7 +289,7 @@ fun AlbumsScreen(
                                 AlbumGroupComponent(
                                     modifier = Modifier
                                         .pinchItem(key = "group_${group.group.id}")
-                                        .animateItem(),
+                                        .animateItem(placementSpec = null, fadeInSpec = null),
                                     groupWithAlbums = group,
                                     onGroupClick = onGroupClick,
                                     onRenameGroup = onRenameGroup,
@@ -257,7 +304,7 @@ fun AlbumsScreen(
                                     key = "section_header_${sectionWithAlbums.section.id}"
                                 ) {
                                     AlbumSectionHeader(
-                                        modifier = Modifier.animateItem(),
+                                        modifier = Modifier.animateItem(placementSpec = null, fadeInSpec = null),
                                         sectionWithAlbums = sectionWithAlbums,
                                         onToggleExpanded = { expanded ->
                                             onToggleSectionExpanded(sectionWithAlbums, expanded)
@@ -274,7 +321,7 @@ fun AlbumsScreen(
                                             AlbumComponent(
                                                 modifier = Modifier
                                                     .pinchItem(key = "section_${sectionWithAlbums.section.id}_${item}")
-                                                    .animateItem(),
+                                                    .animateItem(placementSpec = null, fadeInSpec = null),
                                                 thumbnailModifier = Modifier
                                                     .mediaSharedElement(
                                                         album = item,
@@ -307,7 +354,7 @@ fun AlbumsScreen(
                                     AlbumComponent(
                                         modifier = Modifier
                                             .pinchItem(key = item.toString())
-                                            .animateItem(),
+                                            .animateItem(placementSpec = null, fadeInSpec = null),
                                         thumbnailModifier = Modifier
                                             .mediaSharedElement(
                                                 album = item,
@@ -412,60 +459,6 @@ fun AlbumsScreen(
                                     LoadingAlbum()
                                 }
                             }
-
-                            item(
-                                span = { GridItemSpan(maxLineSpan) },
-                                key = "libraryButtons"
-                            ) {
-                                Column(
-                                    modifier = Modifier
-                                        .animateItem()
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 16.dp)
-                                        .padding(vertical = 16.dp),
-                                    verticalArrangement = Arrangement.spacedBy(16.dp)
-                                ) {
-                                    if (SdkCompat.supportsTrash || SdkCompat.supportsFavorites) {
-                                        Row(
-                                            horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)
-                                        ) {
-                                            if (SdkCompat.supportsTrash) {
-                                                LibrarySmallItem(
-                                                    title = stringResource(R.string.trash),
-                                                    icon = Icons.Rounded.Delete,
-                                                    contentColor = MaterialTheme.colorScheme.primary,
-                                                    modifier = Modifier.weight(1f).clickable { onNavigate(Screen.TrashedScreen.route) }
-                                                )
-                                            }
-                                            if (SdkCompat.supportsFavorites) {
-                                                LibrarySmallItem(
-                                                    title = stringResource(R.string.favorites),
-                                                    icon = Icons.Rounded.Favorite,
-                                                    contentColor = MaterialTheme.colorScheme.error,
-                                                    modifier = Modifier.weight(1f).clickable { onNavigate(Screen.FavoriteScreen.route) }
-                                                )
-                                            }
-                                        }
-                                    }
-                                    Row(
-                                        horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)
-                                    ) {
-                                        LibrarySmallItem(
-                                            title = stringResource(R.string.vault),
-                                            icon = GalleryIcons.Encrypted,
-                                            contentColor = MaterialTheme.colorScheme.secondary,
-                                            modifier = Modifier.weight(1f).clickable { onNavigate(Screen.VaultScreen()) },
-                                            contentDescription = stringResource(R.string.vault)
-                                        )
-                                        LibrarySmallItem(
-                                            title = stringResource(R.string.ignored),
-                                            icon = Icons.Rounded.VisibilityOff,
-                                            contentColor = MaterialTheme.colorScheme.tertiary,
-                                            modifier = Modifier.weight(1f).clickable { onNavigate(Screen.IgnoredScreen()) }
-                                        )
-                                    }
-                                }
-                            }
                         }
                     }
                 }
@@ -484,10 +477,13 @@ fun AlbumsScreen(
                             .fillMaxSize(),
                         contentPadding = PaddingValues(
                             top = innerPaddingValues.calculateTopPadding(),
-                            bottom = bottomBarInset + 16.dp + 64.dp
+                            bottom = bottomBarInset + 88.dp
                         ),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
+                        item(key = "libraryQuickSection") {
+                            LibraryQuickSection(onNavigate = onNavigate)
+                        }
                         item("pinnedAlbums") {
                             AnimatedVisibility(
                                 visible = albumsState.value.albumsPinned.isNotEmpty(),
@@ -532,7 +528,7 @@ fun AlbumsScreen(
                             key = { group -> "group_${group.group.id}" }
                         ) { group ->
                             AlbumGroupRowComponent(
-                                modifier = Modifier.animateItem(),
+                                modifier = Modifier.animateItem(placementSpec = null, fadeInSpec = null),
                                 groupWithAlbums = group,
                                 onGroupClick = onGroupClick,
                                 onRenameGroup = onRenameGroup,
@@ -545,7 +541,7 @@ fun AlbumsScreen(
                         albumsState.value.albumSections.forEach { sectionWithAlbums ->
                             item(key = "section_header_${sectionWithAlbums.section.id}") {
                                 AlbumSectionHeader(
-                                    modifier = Modifier.animateItem(),
+                                    modifier = Modifier.animateItem(placementSpec = null, fadeInSpec = null),
                                     sectionWithAlbums = sectionWithAlbums,
                                     onToggleExpanded = { expanded ->
                                         onToggleSectionExpanded(sectionWithAlbums, expanded)
@@ -560,7 +556,7 @@ fun AlbumsScreen(
                                     val trashResult = rememberActivityResult()
                                     with(sharedTransitionScope) {
                                         AlbumRowComponent(
-                                            modifier = Modifier.animateItem(),
+                                            modifier = Modifier.animateItem(placementSpec = null, fadeInSpec = null),
                                             thumbnailModifier = Modifier
                                                 .mediaSharedElement(
                                                     album = item,
@@ -593,7 +589,7 @@ fun AlbumsScreen(
                             with(sharedTransitionScope) {
                                 AlbumRowComponent(
                                     modifier = Modifier
-                                        .animateItem(),
+                                        .animateItem(placementSpec = null, fadeInSpec = null),
                                     thumbnailModifier = Modifier
                                         .mediaSharedElement(
                                             album = item,
@@ -683,57 +679,6 @@ fun AlbumsScreen(
                                 LoadingAlbum()
                             }
                         }
-
-                        item(key = "libraryButtons") {
-                            Column(
-                                modifier = Modifier
-                                    .animateItem()
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 16.dp)
-                                    .padding(vertical = 16.dp),
-                                verticalArrangement = Arrangement.spacedBy(16.dp)
-                            ) {
-                                if (SdkCompat.supportsTrash || SdkCompat.supportsFavorites) {
-                                    Row(
-                                        horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)
-                                    ) {
-                                        if (SdkCompat.supportsTrash) {
-                                            LibrarySmallItem(
-                                                title = stringResource(R.string.trash),
-                                                icon = Icons.Rounded.Delete,
-                                                contentColor = MaterialTheme.colorScheme.primary,
-                                                modifier = Modifier.weight(1f).clickable { onNavigate(Screen.TrashedScreen.route) }
-                                            )
-                                        }
-                                        if (SdkCompat.supportsFavorites) {
-                                            LibrarySmallItem(
-                                                title = stringResource(R.string.favorites),
-                                                icon = Icons.Rounded.Favorite,
-                                                contentColor = MaterialTheme.colorScheme.error,
-                                                modifier = Modifier.weight(1f).clickable { onNavigate(Screen.FavoriteScreen.route) }
-                                            )
-                                        }
-                                    }
-                                }
-                                Row(
-                                    horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)
-                                ) {
-                                    LibrarySmallItem(
-                                        title = stringResource(R.string.vault),
-                                        icon = GalleryIcons.Encrypted,
-                                        contentColor = MaterialTheme.colorScheme.secondary,
-                                        modifier = Modifier.weight(1f).clickable { onNavigate(Screen.VaultScreen()) },
-                                        contentDescription = stringResource(R.string.vault)
-                                    )
-                                    LibrarySmallItem(
-                                        title = stringResource(R.string.ignored),
-                                        icon = Icons.Rounded.VisibilityOff,
-                                        contentColor = MaterialTheme.colorScheme.tertiary,
-                                        modifier = Modifier.weight(1f).clickable { onNavigate(Screen.IgnoredScreen()) }
-                                    )
-                                }
-                            }
-                        }
                     }
                 }
             }
@@ -750,6 +695,90 @@ fun AlbumsScreen(
     /** ************ **/
 }
 
+@Composable
+private fun LibraryQuickSection(
+    onNavigate: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val isDark = isDarkTheme()
+    val cardBackground = if (isDark) Color(0xFF18181B) else Color(0xFFF4F4F8)
+    val cardBorder = if (isDark) Color(0xFF2E2E34) else Color(0xFFE2E2E8)
+    val textColor = MaterialTheme.colorScheme.onSurface
 
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        NordicCollectionCard(
+            modifier = Modifier.weight(1f),
+            title = stringResource(R.string.vault),
+            icon = GalleryIcons.Encrypted,
+            backgroundColor = cardBackground,
+            borderColor = cardBorder,
+            contentColor = textColor,
+            onClick = { onNavigate(Screen.VaultScreen()) }
+        )
+        if (SdkCompat.supportsTrash) {
+            NordicCollectionCard(
+                modifier = Modifier.weight(1f),
+                title = stringResource(R.string.trash),
+                icon = androidx.compose.material.icons.Icons.Rounded.Delete,
+                backgroundColor = cardBackground,
+                borderColor = cardBorder,
+                contentColor = textColor,
+                onClick = { onNavigate(Screen.TrashedScreen.route) }
+            )
+        }
+    }
+}
 
-
+@Composable
+private fun NordicCollectionCard(
+    modifier: Modifier = Modifier,
+    title: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    backgroundColor: Color,
+    borderColor: Color,
+    contentColor: Color,
+    onClick: () -> Unit
+) {
+    val isDark = isDarkTheme()
+    Row(
+        modifier = modifier
+            .height(52.dp)
+            .clip(RoundedCornerShape(26.dp))
+            .background(backgroundColor)
+            .border(1.dp, borderColor, RoundedCornerShape(26.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .clip(CircleShape)
+                .background(if (isDark) Color(0xFF26262C) else Color(0xFFE6E6EE)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = title,
+                tint = contentColor,
+                modifier = Modifier.size(18.dp)
+            )
+        }
+        Spacer(modifier = Modifier.width(10.dp))
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelLarge.copy(
+                fontWeight = FontWeight.SemiBold
+            ),
+            color = contentColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}

@@ -11,6 +11,7 @@
   <a href="#tech-stack">Tech Stack</a> •
   <a href="#performance">Performance</a> •
   <a href="#build-instructions">Build Instructions</a> •
+  <a href="PRIVACY_POLICY.md">Privacy Policy</a> •
   <a href="#developer">Developer</a>
 </p>
 

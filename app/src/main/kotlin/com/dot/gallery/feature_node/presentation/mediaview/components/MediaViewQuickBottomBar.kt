@@ -1,9 +1,9 @@
-﻿package com.dot.gallery.feature_node.presentation.mediaview.components
+package com.dot.gallery.feature_node.presentation.mediaview.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.RestoreFromTrash
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.RestoreFromTrash
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -29,7 +29,6 @@ import com.dot.gallery.feature_node.domain.util.isEncrypted
 import com.dot.gallery.feature_node.domain.util.isTrashed
 import com.dot.gallery.feature_node.domain.util.isVideo
 import com.dot.gallery.feature_node.domain.util.readUriOnly
-import com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons.CopyToClipboardButton
 import com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons.EditButton
 import com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons.FavoriteButton
 import com.dot.gallery.feature_node.presentation.mediaview.components.actionbuttons.MediaViewButton
@@ -85,7 +84,7 @@ fun <T : Media> RowScope.MediaViewQuickBottomBar(
             // Restore Component
             MediaViewButton(
                 currentMedia = currentMedia,
-                imageVector = Icons.Rounded.RestoreFromTrash,
+                imageVector = Icons.Outlined.RestoreFromTrash,
                 title = stringResource(id = R.string.trash_restore),
                 followTheme = followTheme,
                 enabled = enabled
@@ -108,13 +107,6 @@ fun <T : Media> RowScope.MediaViewQuickBottomBar(
         } else {
             // Share Component
             ShareButton(
-                media = currentMedia,
-                enabled = enabled,
-                followTheme = followTheme,
-                currentVault = currentVault
-            )
-            // Copy to Clipboard
-            CopyToClipboardButton(
                 media = currentMedia,
                 enabled = enabled,
                 followTheme = followTheme,

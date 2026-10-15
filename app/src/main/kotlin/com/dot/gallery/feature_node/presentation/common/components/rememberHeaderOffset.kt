@@ -82,7 +82,7 @@ inline fun <LazyState : ScrollableState, LazyItem> StickyHeaderLayout(
     stickyHeader: @Composable () -> Unit,
     content: @Composable () -> Unit
 ) {
-    val headerOffset by remember(lazyState) {
+    val headerOffset = remember(lazyState) {
         derivedStateOf {
             val searchBarOffsetValue = searchBarOffset()
             val startOffset = viewportStart(lazyState)
@@ -101,24 +101,19 @@ inline fun <LazyState : ScrollableState, LazyItem> StickyHeaderLayout(
     }
     val toolbarOffsetValue = toolbarOffset()
 
-    val totalOffsetY by remember {
-        derivedStateOf { headerOffset + toolbarOffsetValue }
+    val totalOffsetY = remember(headerOffset, toolbarOffsetValue) {
+        derivedStateOf { headerOffset.value + toolbarOffsetValue }
     }
-
-    val alphaAnimation by animateFloatAsState(
-        targetValue = if (totalOffsetY < -100) 0f else 1f,
-        label = "alphaAnimation",
-        animationSpec = tween(100, 10),
-    )
 
     Box(modifier = modifier) {
         content()
         Box(
             modifier = Modifier
                 .graphicsLayer {
-                    alpha = alphaAnimation
+                    val offsetY = totalOffsetY.value
+                    alpha = if (offsetY < -100) 0f else 1f
+                    translationY = offsetY.toFloat()
                 }
-                .offset { IntOffset(x = 0, y = totalOffsetY) }
         ) {
             stickyHeader()
         }

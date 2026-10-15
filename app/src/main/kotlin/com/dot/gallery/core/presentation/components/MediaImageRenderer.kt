@@ -13,7 +13,7 @@ import androidx.compose.ui.layout.ContentScale
 /**
  * Abstraction for rendering media/album thumbnails.
  *
- * The default implementation uses GlideImage. Override via CompositionLocalProvider
+ * The default implementation uses Sketch. Override via CompositionLocalProvider
  * to render colored placeholders in preview contexts (e.g. Help & Tips previews).
  *
  * [model] is the image source — typically a [Uri] from [Media.getUri()] or [Album.uri].

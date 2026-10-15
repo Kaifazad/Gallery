@@ -9,8 +9,10 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Size
-import com.bumptech.glide.Glide
-import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.github.panpf.sketch.BitmapImage
+import com.github.panpf.sketch.request.ImageRequest
+import com.github.panpf.sketch.resize.Precision
+import com.github.panpf.sketch.sketch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -68,17 +70,14 @@ object WidgetBitmapLoader {
     ): Bitmap? = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
 
-        // Try Glide first (handles HEIF, JXL, RAW, video thumbnails, GIF, etc.)
+        // Try Sketch first (handles HEIF, JXL, RAW, video thumbnails, GIF, etc.)
         try {
-            val bitmap = Glide.with(appContext)
-                .asBitmap()
-                .load(uri)
-                .centerCrop()
-                .override(maxWidth, maxHeight)
-                .diskCacheStrategy(DiskCacheStrategy.ALL)
-                .submit()
-                .get()
-            return@withContext bitmap
+            val request = ImageRequest(appContext, uri.toString()) {
+                resize(maxWidth, maxHeight, Precision.LESS_PIXELS)
+            }
+            val result = appContext.sketch.execute(request)
+            val bitmap = (result.image as? BitmapImage)?.bitmap
+            if (bitmap != null) return@withContext bitmap
         } catch (_: Exception) {
         }
 

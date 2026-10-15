@@ -224,12 +224,7 @@ fun VaultScreen(
                 navBackStackEntry?.destination?.route?.contains("EncryptedMediaViewScreen") == false
             )
         }
-        val forcedTheme by rememberForceTheme()
-        val localDarkTheme by rememberIsDarkMode()
-        val systemDarkTheme = isSystemInDarkTheme()
-        val darkTheme by remember(forcedTheme, localDarkTheme, systemDarkTheme) {
-            mutableStateOf(if (forcedTheme) localDarkTheme else systemDarkTheme)
-        }
+        val darkTheme by rememberIsDarkMode()
         LaunchedEffect(darkTheme, systemBarFollowThemeState.value) {
             (context as? ComponentActivity)?.enableEdgeToEdge(
                 statusBarStyle = SystemBarStyle.auto(

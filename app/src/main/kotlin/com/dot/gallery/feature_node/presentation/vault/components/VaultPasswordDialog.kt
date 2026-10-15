@@ -1,6 +1,10 @@
 package com.dot.gallery.feature_node.presentation.vault.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,12 +14,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.GridOn
 import androidx.compose.material.icons.rounded.Password
 import androidx.compose.material.icons.rounded.Pin
@@ -23,6 +30,9 @@ import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import com.dot.gallery.ui.theme.isDarkTheme
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -444,6 +454,9 @@ fun VaultPasswordSetupSheet(
                     modifier = Modifier.fillMaxWidth()
                 )
 
+                val isDark = isDarkTheme()
+                val backButtonBg = if (isDark) Color(0xFF222224) else Color(0xFFEEEEF0)
+
                 when (step) {
                     SetupStep.CHOOSE_TYPE -> {
                         Text(
@@ -454,41 +467,44 @@ fun VaultPasswordSetupSheet(
                             modifier = Modifier.fillMaxWidth()
                         )
                         Spacer(modifier = Modifier.height(8.dp))
-                        val options = remember(pinLabel, patternLabel, passwordLabel) {
-                            listOf(
-                                OptionItem(
-                                    icon = Icons.Rounded.Pin,
-                                    text = pinLabel,
-                                    onClick = {
-                                        feedbackManager.vibrate()
-                                        selectedType = VaultAuthType.PIN
-                                        step = SetupStep.ENTER_FIRST
-                                    }
-                                ),
-                                OptionItem(
-                                    icon = Icons.Rounded.GridOn,
-                                    text = patternLabel,
-                                    onClick = {
-                                        feedbackManager.vibrate()
-                                        selectedType = VaultAuthType.PATTERN
-                                        step = SetupStep.ENTER_FIRST
-                                    }
-                                ),
-                                OptionItem(
-                                    icon = Icons.Rounded.Password,
-                                    text = passwordLabel,
-                                    onClick = {
-                                        feedbackManager.vibrate()
-                                        selectedType = VaultAuthType.PASSWORD
-                                        step = SetupStep.ENTER_FIRST
-                                    }
-                                )
-                            ).toMutableStateList()
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            LockTypeCard(
+                                icon = Icons.Rounded.Pin,
+                                title = pinLabel,
+                                subtitle = "Numeric PIN with 6 or more digits",
+                                isDark = isDark,
+                                onClick = {
+                                    feedbackManager.vibrate()
+                                    selectedType = VaultAuthType.PIN
+                                    step = SetupStep.ENTER_FIRST
+                                }
+                            )
+                            LockTypeCard(
+                                icon = Icons.Rounded.GridOn,
+                                title = patternLabel,
+                                subtitle = "Connect a sequence of at least 4 dots",
+                                isDark = isDark,
+                                onClick = {
+                                    feedbackManager.vibrate()
+                                    selectedType = VaultAuthType.PATTERN
+                                    step = SetupStep.ENTER_FIRST
+                                }
+                            )
+                            LockTypeCard(
+                                icon = Icons.Rounded.Password,
+                                title = passwordLabel,
+                                subtitle = "Alphanumeric password with letters, numbers, and symbols",
+                                isDark = isDark,
+                                onClick = {
+                                    feedbackManager.vibrate()
+                                    selectedType = VaultAuthType.PASSWORD
+                                    step = SetupStep.ENTER_FIRST
+                                }
+                            )
                         }
-                        OptionLayout(
-                            modifier = Modifier.fillMaxWidth(),
-                            optionList = options
-                        )
                     }
                     SetupStep.ENTER_FIRST -> {
                         AuthInput(
@@ -518,8 +534,8 @@ fun VaultPasswordSetupSheet(
                                 feedbackManager.vibrate()
                                 reset()
                             },
-                            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                            containerColor = backButtonBg,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
                             applyHorizontalPadding = false,
                             applyBottomPadding = false,
                             applyInsets = false,
@@ -548,8 +564,8 @@ fun VaultPasswordSetupSheet(
                                 firstEntry = ""
                                 errorMessage = null
                             },
-                            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                            containerColor = backButtonBg,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
                             applyHorizontalPadding = false,
                             applyBottomPadding = false,
                             applyInsets = false,
@@ -655,5 +671,66 @@ private fun ErrorText(message: String?) {
         modifier = Modifier.padding(horizontal = 4.dp)
     )
 }
+
+@Composable
+private fun LockTypeCard(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    subtitle: String,
+    isDark: Boolean,
+    onClick: () -> Unit
+) {
+    val borderColor = if (isDark) Color(0xFF282828) else Color(0xFFE4E4E4)
+    val cardBg = if (isDark) Color(0xFF18181A) else Color(0xFFF7F7FA)
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(cardBg)
+            .border(1.dp, borderColor, RoundedCornerShape(18.dp))
+            .clickable(onClick = onClick)
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(if (isDark) Color(0xFF222224) else Color(0xFFEAEAEE)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(22.dp)
+            )
+        }
+
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        Icon(
+            imageVector = Icons.Rounded.ChevronRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+            modifier = Modifier.size(20.dp)
+        )
+    }
+}
+
 
 

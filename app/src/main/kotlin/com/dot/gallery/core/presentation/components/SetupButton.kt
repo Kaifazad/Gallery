@@ -39,13 +39,12 @@ fun SetupButton(
     applyBottomPadding: Boolean = true,
     applyInsets: Boolean = true,
     enabled: Boolean = true,
-    shape: Shape = RoundedCornerShape(24.dp),
+    shape: Shape = RoundedCornerShape(100),
     contentColor: Color = MaterialTheme.colorScheme.onPrimary,
     containerColor: Color = MaterialTheme.colorScheme.primary,
     text: String,
     onClick: () -> Unit,
 ) {
-
     val layoutDirection = LocalLayoutDirection.current
     val displayCutoutInsets = WindowInsets.displayCutout.asPaddingValues()
     val horizontalDisplayCutoutInsets = PaddingValues(
@@ -66,19 +65,21 @@ fun SetupButton(
                 )
                 .maybeApply(
                     condition = applyBottomPadding,
-                    modifier = Modifier.padding(bottom = 32.dp)
+                    modifier = Modifier.padding(bottom = 20.dp)
                 )
                 .maybeApply(
                     condition = applyHorizontalPadding,
                     modifier = Modifier.padding(horizontal = 24.dp)
                 )
-                .height(64.dp),
+                .height(50.dp),
             onClick = onClick,
             shape = shape,
             enabled = enabled,
             colors = ButtonDefaults.buttonColors(
                 containerColor = containerColor,
                 contentColor = contentColor,
+                disabledContainerColor = containerColor.copy(alpha = 0.38f),
+                disabledContentColor = contentColor.copy(alpha = 0.38f)
             )
         ) {
             Text(
