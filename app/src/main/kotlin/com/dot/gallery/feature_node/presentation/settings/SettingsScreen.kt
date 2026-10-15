@@ -195,8 +195,9 @@ fun SettingsScreen() {
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(4.dp))
+                    val cleanVersion = com.dot.gallery.BuildConfig.VERSION_NAME.removeSuffix("-debug").removeSuffix("-staging")
                     Text(
-                        text = "Version 1.0.0 · 100% Offline & Secure",
+                        text = "Version $cleanVersion · 100% Offline & Secure",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                     )

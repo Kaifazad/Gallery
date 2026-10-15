@@ -60,6 +60,7 @@ fun AboutScreen(onBackClick: () -> Unit) {
 
     val isDark = isDarkTheme()
     val cardBg = if (isDark) Color(0xFF161619) else Color(0xFFFFFFFF)
+    val cleanVersion = BuildConfig.VERSION_NAME.removeSuffix("-debug").removeSuffix("-staging")
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -120,7 +121,6 @@ fun AboutScreen(onBackClick: () -> Unit) {
                         modifier = Modifier.padding(horizontal = 24.dp)
                     )
                     Spacer(modifier = Modifier.height(14.dp))
-                    val cleanVersion = BuildConfig.VERSION_NAME.removeSuffix("-debug").removeSuffix("-staging")
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
@@ -333,7 +333,7 @@ fun AboutScreen(onBackClick: () -> Unit) {
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Version 1.0.0 · 100% Offline & Secure",
+                        text = "Version $cleanVersion · 100% Offline & Secure",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                     )
