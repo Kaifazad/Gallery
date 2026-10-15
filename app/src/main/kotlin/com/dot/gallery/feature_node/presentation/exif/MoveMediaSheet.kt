@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.feature_node.presentation.exif
+package com.dot.gallery.feature_node.presentation.exif
 
 import android.media.MediaScannerConnection
 import android.os.Build
@@ -125,6 +125,12 @@ fun <T: Media> MoveMediaSheet(
                 context.contentResolver.notifyChange(
                     MediaStore.Files.getContentUri("external"), null
                 )
+                context.contentResolver.notifyChange(
+                    MediaStore.Images.Media.EXTERNAL_CONTENT_URI, null
+                )
+                context.contentResolver.notifyChange(
+                    MediaStore.Video.Media.EXTERNAL_CONTENT_URI, null
+                )
                 sheetState.hide()
                 onFinish()
             } else {
@@ -135,7 +141,12 @@ fun <T: Media> MoveMediaSheet(
         }
     }
 
-    val request = rememberActivityResult { doMove() }
+    val request = rememberActivityResult(
+        onResultOk = { doMove() },
+        onResultCanceled = {
+            scope.launch { sheetState.hide() }
+        }
+    )
 
     fun startMove(albumPath: String) {
         val cloudMedia = mediaList.filter { it.isCloud }
@@ -337,10 +348,7 @@ fun <T: Media> MoveMediaSheet(
                                 AlbumComponent(
                                     modifier = Modifier.animateItem(),
                                     album = item,
-                                    isEnabled = hasFullMediaAccess || (item.volume == mediaVolume
-                                            && albumOwnership == "allow"
-                                            && mediaOwnership == "allow"
-                                            && item.label != mediaAlbum),
+                                    isEnabled = (item.label != mediaAlbum),
                                     onItemClick = { album ->
                                         if (album.isLocked) {
                                             if (!biometricState.isSupported) {
@@ -397,10 +405,7 @@ fun <T: Media> MoveMediaSheet(
                                 val mediaAlbum = mediaList.firstOrNull()?.albumLabel ?: item.label
                                 AlbumComponent(
                                     album = item,
-                                    isEnabled = hasFullMediaAccess || (item.volume == mediaVolume
-                                            && albumOwnership == "allow"
-                                            && mediaOwnership == "allow"
-                                            && item.label != mediaAlbum),
+                                    isEnabled = (item.label != mediaAlbum),
                                     onItemClick = { album ->
                                         if (album.isLocked) {
                                             if (!biometricState.isSupported) {

@@ -147,13 +147,20 @@ class MediaCopyWorker @AssistedInject constructor(
         withContext(Dispatchers.IO) {
             val cr: ContentResolver = appContext.contentResolver
             try {
-                val (volumeName, relPath) = resolveMediaStoreVolume(destPath)
-                val mediaType = cr.getType(src) ?: return@withContext false
-                val displayName = src.lastPathSegment ?: "media"
+                val (volumeName, rawRelPath) = resolveMediaStoreVolume(destPath)
+                val relPath = if (rawRelPath.endsWith("/")) rawRelPath else "$rawRelPath/"
+                val mediaType = mimeTypeHint?.takeIf { it.isNotBlank() } ?: cr.getType(src) ?: "image/jpeg"
+                val displayName = labelHint?.takeIf { it.isNotBlank() } ?: src.lastPathSegment ?: "media.jpg"
                 val isVideo = mediaType.startsWith("video")
+                val insertUri = if (relPath.startsWith("Download", ignoreCase = true)) {
+                    MediaStore.Downloads.getContentUri(volumeName)
+                } else if (isVideo) {
+                    MediaStore.Video.Media.getContentUri(volumeName)
+                } else {
+                    MediaStore.Images.Media.getContentUri(volumeName)
+                }
                 val targetUri = cr.insert(
-                    if (isVideo) MediaStore.Video.Media.getContentUri(volumeName)
-                    else MediaStore.Images.Media.getContentUri(volumeName),
+                    insertUri,
                     ContentValues().apply {
                         put(MediaStore.MediaColumns.DISPLAY_NAME, displayName)
                         put(MediaStore.MediaColumns.MIME_TYPE, mediaType)
@@ -164,18 +171,19 @@ class MediaCopyWorker @AssistedInject constructor(
 
                 val inputStream: InputStream? = cr.openInputStream(src)
 
-                inputStream.use { input ->
-                    cr.openOutputStream(targetUri).use { output ->
-                        if (input != null && output != null) {
-                            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-                            while (true) {
-                                val read = input.read(buffer)
-                                if (read == -1) break
-                                output.write(buffer, 0, read)
-                                onBytesCopied(read)
-                            }
+                inputStream?.use { input ->
+                    cr.openOutputStream(targetUri)?.use { output ->
+                        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                        while (true) {
+                            val read = input.read(buffer)
+                            if (read == -1) break
+                            output.write(buffer, 0, read)
+                            onBytesCopied(read)
                         }
                     }
+                } ?: run {
+                    cr.delete(targetUri, null, null)
+                    return@withContext false
                 }
 
                 val updateValues = ContentValues().apply {
@@ -185,9 +193,19 @@ class MediaCopyWorker @AssistedInject constructor(
                         System.currentTimeMillis() / 1000
                     )
                 }
-                return@withContext cr.update(targetUri, updateValues, null, null) > 0
-            } catch (e: IOException) {
-                if (e.message?.contains("ENOSPC") == true) return@withContext false
+                val updated = cr.update(targetUri, updateValues, null, null) > 0
+                if (updated) {
+                    val fullFilePath = destPath.trimEnd('/') + "/" + displayName
+                    android.media.MediaScannerConnection.scanFile(
+                        appContext,
+                        arrayOf(fullFilePath),
+                        arrayOf(mediaType),
+                        null
+                    )
+                }
+                return@withContext updated
+            } catch (e: Exception) {
+                android.util.Log.w("MediaCopyWorker", "copyOne failed: ${e.message}")
                 return@withContext false
             }
         }

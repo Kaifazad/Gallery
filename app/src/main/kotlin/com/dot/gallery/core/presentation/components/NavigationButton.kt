@@ -5,6 +5,8 @@
 
 package com.dot.gallery.core.presentation.components
 
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -32,15 +34,24 @@ fun NavigationButton(
 ) {
     val eventHandler = LocalEventHandler.current
     val selector = LocalMediaSelector.current
+    val activity = LocalActivity.current
     val isSelectionActive by selector.isSelectionActive.collectAsStateWithLifecycle()
-    val isChildRoute = albumId != -1L || target != null
-    val onClick: () -> Unit =
-        if (isChildRoute && !isSelectionActive) eventHandler::navigateUp
-        else selector::clearSelection
-    val icon = if (isChildRoute && !isSelectionActive) Icons.AutoMirrored.Filled.ArrowBack
-    else Icons.Rounded.Close
+    val isChildRoute = albumId != -1L || target != null || alwaysGoBack
+    val onClick: () -> Unit = {
+        if (isSelectionActive) {
+            selector.clearSelection()
+        } else if (isChildRoute) {
+            runCatching {
+                (activity as? ComponentActivity)?.onBackPressedDispatcher?.onBackPressed()
+            }.getOrElse {
+                eventHandler.navigateUp()
+            }
+        }
+    }
+    val icon = if (isSelectionActive) Icons.Rounded.Close
+    else Icons.AutoMirrored.Filled.ArrowBack
 
-    if (isChildRoute || isSelectionActive || alwaysGoBack) {
+    if (isChildRoute || isSelectionActive) {
         IconButton(
             modifier = Modifier.padding(start = 4.dp),
             onClick = onClick

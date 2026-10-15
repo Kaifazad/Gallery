@@ -94,7 +94,7 @@ fun <T: Media> MetadataEditSheet(
             }
         }
     }
-    val request = rememberActivityResult { doUpdate() }
+    val request = rememberActivityResult(onResultOk = { doUpdate() })
 
     if (state.isVisible) {
         ModalBottomSheet(

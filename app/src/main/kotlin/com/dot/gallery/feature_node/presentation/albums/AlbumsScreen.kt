@@ -78,6 +78,9 @@ import com.dot.gallery.feature_node.presentation.albums.components.AlbumRowCompo
 import com.dot.gallery.feature_node.presentation.albums.components.CarouselPinnedAlbums
 import com.dot.gallery.feature_node.presentation.collection.components.CollectionComponent
 import com.dot.gallery.feature_node.presentation.collection.components.CollectionRowComponent
+import com.dot.gallery.core.Constants.ALBUM_ID_VIDEOS
+import com.dot.gallery.feature_node.domain.util.isVideo
+import com.dot.gallery.feature_node.presentation.albums.components.VideoCardComponent
 import com.dot.gallery.feature_node.presentation.collection.components.CreateCollectionComponent
 import com.dot.gallery.feature_node.presentation.collection.components.CreateCollectionRowComponent
 import com.dot.gallery.feature_node.presentation.photos.components.PhotosNavActions
@@ -151,6 +154,12 @@ fun AlbumsScreen(
         initialValue = MediaState()
     )
     val albumsState = distributor.albumsFlow.collectAsStateWithLifecycle()
+    val videoCount = remember(mediaState.value.media) {
+        mediaState.value.media.count { it.isVideo }
+    }
+    val latestVideo = remember(mediaState.value.media) {
+        mediaState.value.media.firstOrNull { it.isVideo }
+    }
 
     var lastCellIndex by rememberAlbumGridSize()
 
@@ -408,6 +417,25 @@ fun AlbumsScreen(
                                 }
                             }
 
+                            if (videoCount > 0) {
+                                item(
+                                    span = { GridItemSpan(maxLineSpan) },
+                                    key = "videosAlbumCard"
+                                ) {
+                                    VideoCardComponent(
+                                        modifier = Modifier
+                                            .pinchItem(key = "videosAlbumCard")
+                                            .animateItem()
+                                            .padding(horizontal = 4.dp, vertical = 6.dp),
+                                        videoCount = videoCount,
+                                        thumbnailMedia = latestVideo,
+                                        onClick = {
+                                            onNavigate(Screen.AlbumViewScreen.route + "?albumId=$ALBUM_ID_VIDEOS&albumName=Videos")
+                                        }
+                                    )
+                                }
+                            }
+
                             item(
                                 span = { GridItemSpan(maxLineSpan) },
                                 key = "albumDetails"
@@ -638,6 +666,21 @@ fun AlbumsScreen(
                             }
                         }
 
+                        if (videoCount > 0) {
+                            item(key = "videosAlbumCard") {
+                                VideoCardComponent(
+                                    modifier = Modifier
+                                        .animateItem()
+                                        .padding(horizontal = 4.dp, vertical = 6.dp),
+                                    videoCount = videoCount,
+                                    thumbnailMedia = latestVideo,
+                                    onClick = {
+                                        onNavigate(Screen.AlbumViewScreen.route + "?albumId=$ALBUM_ID_VIDEOS&albumName=Videos")
+                                    }
+                                )
+                            }
+                        }
+
                         item(key = "albumDetails") {
                             AnimatedVisibility(
                                 visible = mediaState.value.media.isNotEmpty() && albumsState.value.albums.isNotEmpty(),
@@ -700,34 +743,29 @@ private fun LibraryQuickSection(
     onNavigate: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isDark = isDarkTheme()
-    val cardBackground = if (isDark) Color(0xFF18181B) else Color(0xFFF4F4F8)
-    val cardBorder = if (isDark) Color(0xFF2E2E34) else Color(0xFFE2E2E8)
-    val textColor = MaterialTheme.colorScheme.onSurface
-
     Row(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 4.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        NordicCollectionCard(
+        CollectionActionCard(
             modifier = Modifier.weight(1f),
             title = stringResource(R.string.vault),
+            subtitle = stringResource(R.string.encrypted),
             icon = GalleryIcons.Encrypted,
-            backgroundColor = cardBackground,
-            borderColor = cardBorder,
-            contentColor = textColor,
+            badgeColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+            iconColor = MaterialTheme.colorScheme.primary,
             onClick = { onNavigate(Screen.VaultScreen()) }
         )
         if (SdkCompat.supportsTrash) {
-            NordicCollectionCard(
+            CollectionActionCard(
                 modifier = Modifier.weight(1f),
                 title = stringResource(R.string.trash),
+                subtitle = stringResource(R.string.bin),
                 icon = androidx.compose.material.icons.Icons.Rounded.Delete,
-                backgroundColor = cardBackground,
-                borderColor = cardBorder,
-                contentColor = textColor,
+                badgeColor = MaterialTheme.colorScheme.error.copy(alpha = 0.10f),
+                iconColor = MaterialTheme.colorScheme.error,
                 onClick = { onNavigate(Screen.TrashedScreen.route) }
             )
         }
@@ -735,50 +773,62 @@ private fun LibraryQuickSection(
 }
 
 @Composable
-private fun NordicCollectionCard(
+private fun CollectionActionCard(
     modifier: Modifier = Modifier,
     title: String,
+    subtitle: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
-    backgroundColor: Color,
-    borderColor: Color,
-    contentColor: Color,
+    badgeColor: Color,
+    iconColor: Color,
     onClick: () -> Unit
 ) {
     val isDark = isDarkTheme()
+    val cardBackground = if (isDark) Color(0xFF161619) else Color(0xFFF2F2F7)
+
     Row(
         modifier = modifier
-            .height(52.dp)
-            .clip(RoundedCornerShape(26.dp))
-            .background(backgroundColor)
-            .border(1.dp, borderColor, RoundedCornerShape(26.dp))
+            .height(64.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(cardBackground)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             modifier = Modifier
-                .size(34.dp)
-                .clip(CircleShape)
-                .background(if (isDark) Color(0xFF26262C) else Color(0xFFE6E6EE)),
+                .size(42.dp)
+                .clip(RoundedCornerShape(13.dp))
+                .background(badgeColor),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = title,
-                tint = contentColor,
-                modifier = Modifier.size(18.dp)
+                tint = iconColor,
+                modifier = Modifier.size(22.dp)
             )
         }
-        Spacer(modifier = Modifier.width(10.dp))
-        Text(
-            text = title,
-            style = MaterialTheme.typography.labelLarge.copy(
-                fontWeight = FontWeight.SemiBold
-            ),
-            color = contentColor,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+        Spacer(modifier = Modifier.width(12.dp))
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontWeight = FontWeight.SemiBold
+                ),
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 }

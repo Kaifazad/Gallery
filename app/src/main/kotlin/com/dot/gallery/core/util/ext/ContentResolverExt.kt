@@ -6,6 +6,7 @@
 package com.dot.gallery.core.util.ext
 
 import android.content.ContentResolver
+import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
 import android.database.ContentObserver
@@ -25,6 +26,7 @@ import androidx.exifinterface.media.ExifInterface
 import com.dot.gallery.core.metrics.StartupTracer
 import com.dot.gallery.feature_node.domain.model.Media
 import com.dot.gallery.feature_node.domain.util.getUri
+import com.dot.gallery.feature_node.domain.util.mediaStoreVolumeName
 import com.dot.gallery.feature_node.presentation.util.printWarning
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
@@ -361,26 +363,54 @@ suspend fun <T : Media> Context.updateMedia(
     contentValues: ContentValues
 ): Boolean = withContext(Dispatchers.IO) {
     runCatching {
-        contentResolver.update(media.getUri(), contentValues, null, null) > 0
+        val cr = contentResolver
+        var updated = try {
+            cr.update(media.getUri(), contentValues, null, null) > 0
+        } catch (e: Exception) {
+            false
+        }
+        if (!updated) {
+            // When updating relative_path to directories like "Download/" or custom paths,
+            // Images.Media / Video.Media URIs are rejected by MediaProvider with IllegalArgumentException.
+            // However, updating via the generic MediaStore.Files URI allows ANY valid relative_path.
+            val volume = media.mediaStoreVolumeName
+            val fileUri = ContentUris.withAppendedId(
+                MediaStore.Files.getContentUri(volume),
+                media.id
+            )
+            updated = try {
+                cr.update(fileUri, contentValues, null, null) > 0
+            } catch (e: Exception) {
+                false
+            }
+        }
+        updated
     }.onSuccess { updated ->
         if (updated) {
-            // If RELATIVE_PATH changed (move), scan the new file location;
+            // If RELATIVE_PATH changed (move), scan both old and new locations;
             // otherwise scan the current file path.
             val newRelPath = contentValues.getAsString(MediaStore.MediaColumns.RELATIVE_PATH)
-            val scanPath = if (newRelPath != null) {
+            if (newRelPath != null) {
                 // Derive volume prefix from the media's current path so this
                 // works for both primary storage and SD cards.
                 val volumePrefix = media.path.substringBeforeLast("/")
                     .removeSuffix(media.relativePath.removeSuffix("/"))
                     .trimEnd('/')
-                volumePrefix + "/" + newRelPath.trimEnd('/') + "/" + media.label
+                val scanPath = volumePrefix + "/" + newRelPath.trimEnd('/') + "/" + media.label
+                MediaScannerConnection.scanFile(
+                    this@updateMedia,
+                    arrayOf(media.path, scanPath),
+                    arrayOf(media.mimeType, media.mimeType),
+                    null
+                )
             } else {
-                media.path
+                MediaScannerConnection.scanFile(
+                    this@updateMedia,
+                    arrayOf(media.path),
+                    arrayOf(media.mimeType),
+                    null
+                )
             }
-            MediaScannerConnection.scanFile(
-                this@updateMedia, arrayOf(scanPath),
-                arrayOf(media.mimeType), null
-            )
         }
     }.getOrElse {
         printWarning(it.message.toString())

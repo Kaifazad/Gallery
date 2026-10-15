@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -34,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -44,6 +46,7 @@ import com.dot.gallery.core.Settings
 import com.dot.gallery.core.presentation.components.NavigationBackButton
 import com.dot.gallery.core.util.SdkCompat
 import com.dot.gallery.core.util.VibratorHelper
+import com.dot.gallery.ui.theme.isDarkTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,6 +55,9 @@ fun SettingsGeneralScreen() {
     val context = LocalContext.current
     var trashCanEnabled by Settings.Misc.rememberTrashEnabled()
     var allowVibrations by Settings.Misc.rememberAllowVibrations()
+
+    val isDark = isDarkTheme()
+    val cardBg = if (isDark) Color(0xFF161619) else Color(0xFFFFFFFF)
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -91,18 +97,19 @@ fun SettingsGeneralScreen() {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(cardBg)
                 ) {
                     if (SdkCompat.supportsTrash) {
                         GeneralSwitchRow(
                             title = stringResource(R.string.settings_trash_title),
+                            description = "Move deleted photos and videos to the Recycle Bin for safe recovery instead of permanently deleting them",
                             isChecked = trashCanEnabled,
                             onCheckedChange = { trashCanEnabled = it }
                         )
 
                         HorizontalDivider(
-                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                            color = if (isDark) Color(0xFF26262B) else Color(0xFFF0F0F4),
                             thickness = 0.5.dp,
                             modifier = Modifier.padding(horizontal = 20.dp)
                         )
@@ -110,6 +117,7 @@ fun SettingsGeneralScreen() {
 
                     GeneralSwitchRow(
                         title = stringResource(R.string.allow_vibrations),
+                        description = "Provide tactile vibration feedback on touches, gestures, and media selection",
                         isChecked = allowVibrations,
                         onCheckedChange = {
                             allowVibrations = it
@@ -127,30 +135,38 @@ fun SettingsGeneralScreen() {
 @Composable
 private fun GeneralSwitchRow(
     title: String,
+    description: String,
     isChecked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 54.dp)
+            .heightIn(min = 64.dp)
             .clickable { onCheckedChange(!isChecked) }
-            .padding(horizontal = 20.dp, vertical = 14.dp),
+            .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f)
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
         Spacer(modifier = Modifier.width(16.dp))
 
         Switch(
             checked = isChecked,
-            colors = com.dot.gallery.ui.theme.hardwareSwitchColors(),
             onCheckedChange = onCheckedChange
         )
     }

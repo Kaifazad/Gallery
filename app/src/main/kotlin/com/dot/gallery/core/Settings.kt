@@ -33,6 +33,7 @@ import androidx.core.content.edit
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -129,7 +130,7 @@ object Settings {
         fun rememberLastViewType() =
             rememberPreferenceSerializable(
                 keyString = LAST_VIEW,
-                defaultValue = ViewType.GRID
+                defaultValue = ViewType.LIST
             )
 
         @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
@@ -435,6 +436,16 @@ object Settings {
         @Composable
         fun rememberForceTheme() =
             rememberPreference(key = FORCE_THEME, defaultValue = false)
+
+        const val THEME_MODE_SYSTEM = 0
+        const val THEME_MODE_LIGHT = 1
+        const val THEME_MODE_DARK = 2
+
+        private val THEME_MODE = intPreferencesKey("theme_mode")
+
+        @Composable
+        fun rememberThemeMode() =
+            rememberPreference(key = THEME_MODE, defaultValue = THEME_MODE_SYSTEM)
 
         private val DARK_MODE = booleanPreferencesKey("dark_mode")
 

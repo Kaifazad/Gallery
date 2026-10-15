@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -81,6 +82,9 @@ fun SettingsNavigationScreen() {
             )
         }
     ) { padding ->
+        val isDark = com.dot.gallery.ui.theme.isDarkTheme()
+        val cardBg = if (isDark) androidx.compose.ui.graphics.Color(0xFF161619) else androidx.compose.ui.graphics.Color(0xFFFFFFFF)
+
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
@@ -96,29 +100,30 @@ fun SettingsNavigationScreen() {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(cardBg)
                 ) {
                     Text(
                         text = stringResource(R.string.set_default_launch_screen),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 4.dp)
+                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 6.dp)
                     )
 
                     LaunchRadioRow(
                         title = stringResource(R.string.launch_auto),
+                        description = "Remember and restore the last screen you opened",
                         selected = !forcedLastScreen,
                         onClick = { forcedLastScreen = false }
                     )
                     HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                        color = if (isDark) androidx.compose.ui.graphics.Color(0xFF26262B) else androidx.compose.ui.graphics.Color(0xFFF0F0F4),
                         thickness = 0.5.dp,
                         modifier = Modifier.padding(horizontal = 20.dp)
                     )
                     LaunchRadioRow(
                         title = stringResource(R.string.photos),
+                        description = "Always launch into the Photos timeline on app startup",
                         selected = forcedLastScreen && lastScreen == Screen.PhotosScreen(),
                         onClick = {
                             forcedLastScreen = true
@@ -126,12 +131,13 @@ fun SettingsNavigationScreen() {
                         }
                     )
                     HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                        color = if (isDark) androidx.compose.ui.graphics.Color(0xFF26262B) else androidx.compose.ui.graphics.Color(0xFFF0F0F4),
                         thickness = 0.5.dp,
                         modifier = Modifier.padding(horizontal = 20.dp)
                     )
                     LaunchRadioRow(
                         title = stringResource(R.string.albums),
+                        description = "Always launch into the Albums list on app startup",
                         selected = forcedLastScreen && lastScreen == Screen.AlbumsScreen(),
                         onClick = {
                             forcedLastScreen = true
@@ -146,23 +152,14 @@ fun SettingsNavigationScreen() {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(cardBg)
                 ) {
                     NavSwitchRow(
                         title = stringResource(R.string.auto_hide_navigationbar),
+                        description = "Hide the navigation bar automatically when scrolling media",
                         isChecked = autoHideNavBar,
                         onCheckedChange = { autoHideNavBar = it }
-                    )
-                    HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
-                        thickness = 0.5.dp,
-                        modifier = Modifier.padding(horizontal = 20.dp)
-                    )
-                    NavSwitchRow(
-                        title = stringResource(R.string.auto_hide_searchbar),
-                        isChecked = autoHideSearch,
-                        onCheckedChange = { autoHideSearch = it }
                     )
                 }
             }
@@ -173,24 +170,32 @@ fun SettingsNavigationScreen() {
 @Composable
 private fun LaunchRadioRow(
     title: String,
+    description: String,
     selected: Boolean,
     onClick: () -> Unit
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 52.dp)
+            .heightIn(min = 60.dp)
             .clickable(onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 12.dp),
+            .padding(horizontal = 20.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f)
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(modifier = Modifier.height(3.dp))
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
         RadioButton(selected = selected, onClick = onClick)
     }
 }
@@ -198,30 +203,37 @@ private fun LaunchRadioRow(
 @Composable
 private fun NavSwitchRow(
     title: String,
+    description: String,
     isChecked: Boolean,
     onCheckedChange: (Boolean) -> Unit
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 54.dp)
+            .heightIn(min = 64.dp)
             .clickable { onCheckedChange(!isChecked) }
-            .padding(horizontal = 20.dp, vertical = 14.dp),
+            .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f)
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
         Spacer(modifier = Modifier.width(16.dp))
 
         Switch(
             checked = isChecked,
-            colors = com.dot.gallery.ui.theme.hardwareSwitchColors(),
             onCheckedChange = onCheckedChange
         )
     }

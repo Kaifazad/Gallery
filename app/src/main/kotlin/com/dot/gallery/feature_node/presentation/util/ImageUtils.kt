@@ -172,7 +172,10 @@ fun Media.canBeTrashed(hasFullAccess: Boolean = false): Boolean {
 }
 
 @Composable
-fun rememberActivityResult(onResultCanceled: () -> Unit = {}, onResultOk: () -> Unit = {}) =
+fun rememberActivityResult(
+    onResultOk: () -> Unit = {},
+    onResultCanceled: () -> Unit = {}
+) =
     rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartIntentSenderForResult(),
         onResult = {

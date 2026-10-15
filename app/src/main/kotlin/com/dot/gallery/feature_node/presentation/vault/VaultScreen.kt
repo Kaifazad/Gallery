@@ -45,7 +45,7 @@ import com.dot.gallery.core.Constants.Animation.navigateUpAnimation
 import com.dot.gallery.core.DefaultEventHandler
 import com.dot.gallery.core.LocalEventHandler
 import com.dot.gallery.core.Settings.Misc.rememberForceTheme
-import com.dot.gallery.core.Settings.Misc.rememberIsDarkMode
+import com.dot.gallery.ui.theme.isDarkTheme
 import com.dot.gallery.core.navigateUp
 import com.dot.gallery.feature_node.domain.model.UIEvent
 import com.dot.gallery.feature_node.domain.model.Vault
@@ -224,7 +224,7 @@ fun VaultScreen(
                 navBackStackEntry?.destination?.route?.contains("EncryptedMediaViewScreen") == false
             )
         }
-        val darkTheme by rememberIsDarkMode()
+        val darkTheme = isDarkTheme()
         LaunchedEffect(darkTheme, systemBarFollowThemeState.value) {
             (context as? ComponentActivity)?.enableEdgeToEdge(
                 statusBarStyle = SystemBarStyle.auto(

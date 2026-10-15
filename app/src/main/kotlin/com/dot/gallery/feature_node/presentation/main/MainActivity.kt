@@ -33,7 +33,7 @@ import com.dot.gallery.core.MediaSelector
 import com.dot.gallery.core.Settings.Misc.getSecureMode
 import com.dot.gallery.core.presentation.components.util.permissionGranted
 import com.dot.gallery.core.Settings.Misc.rememberAllowBlur
-import com.dot.gallery.core.Settings.Misc.rememberIsDarkMode
+import com.dot.gallery.ui.theme.isDarkTheme
 import com.dot.gallery.core.presentation.components.AppBarContainer
 import com.dot.gallery.core.presentation.components.NavigationComp
 import com.dot.gallery.core.util.SetupMediaProviders
@@ -103,7 +103,7 @@ class MainActivity : AppCompatActivity() {
                 val isScrolling = remember { mutableStateOf(false) }
                 val bottomBarState = rememberSaveable { mutableStateOf(true) }
                 val systemBarFollowThemeState = rememberSaveable { mutableStateOf(true) }
-                val darkTheme by rememberIsDarkMode()
+                val darkTheme = isDarkTheme()
                 LaunchedEffect(eventHandler, navController) {
                     eventHandler.navigateAction = {
                         navController.navigate(it) {
@@ -114,7 +114,11 @@ class MainActivity : AppCompatActivity() {
                     eventHandler.toggleNavigationBarAction = { isVisible ->
                         bottomBarState.value = isVisible
                     }
-                    eventHandler.navigateUpAction = navController::navigateUp
+                    eventHandler.navigateUpAction = {
+                        if (!navController.popBackStack()) {
+                            navController.navigateUp()
+                        }
+                    }
                     eventHandler.setFollowThemeAction = { followTheme ->
                         systemBarFollowThemeState.value = followTheme
                     }

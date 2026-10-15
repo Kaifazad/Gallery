@@ -65,6 +65,7 @@ sealed class Screen(val route: String) {
 
     data object SetupScreen: Screen("setup_screen")
     data object AboutScreen : Screen("about_screen")
+    data object PrivacyPolicyScreen : Screen("privacy_policy_screen")
 
     data object VaultScreen : Screen("vault_screen")
     data object PrivateFolderScreen : Screen("private_folder_screen")

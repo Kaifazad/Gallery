@@ -47,9 +47,6 @@
         Requested to create albums outside Internal Storage/Pictures or Internal Storage/DCIM
     -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
-    <!-- Foreground service type required for encryption/decryption background tasks on SDK 34+ -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <queries>
         <intent>
@@ -77,6 +74,18 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Gallery"
         tools:targetApi="33">
+
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
         <activity
             android:name=".feature_node.presentation.main.MainActivity"
             android:exported="true"
@@ -300,11 +309,6 @@
             android:exported="false"
             android:isolatedProcess="true" />
 
-        <service
-            android:name="androidx.work.impl.foreground.SystemForegroundService"
-            android:exported="false"
-            tools:node="merge"
-            android:foregroundServiceType="dataSync|mediaProcessing" />
 
     </application>
 

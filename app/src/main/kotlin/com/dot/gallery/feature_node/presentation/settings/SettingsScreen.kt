@@ -5,16 +5,18 @@
 
 package com.dot.gallery.feature_node.presentation.settings
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -36,7 +38,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -48,7 +52,7 @@ import com.dot.gallery.feature_node.presentation.util.Screen
 import com.dot.gallery.ui.theme.isDarkTheme
 
 data class SettingsNavEntry(
-    val titleRes: Int,
+    val title: String,
     val onClick: () -> Unit
 )
 
@@ -56,40 +60,81 @@ data class SettingsNavEntry(
 @Composable
 fun SettingsScreen() {
     val eventHandler = LocalEventHandler.current
+    val context = LocalContext.current
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
 
-    // Group 1: Core Settings
+    // Group 1: Core App Settings
     val mainSettings = remember {
         listOf(
             SettingsNavEntry(
-                titleRes = R.string.settings_appearance,
+                title = "Theme",
                 onClick = { eventHandler.navigate(Screen.ColorPaletteScreen()) }
             ),
             SettingsNavEntry(
-                titleRes = R.string.settings_general,
+                title = "General",
                 onClick = { eventHandler.navigate(Screen.SettingsGeneralScreen()) }
             ),
             SettingsNavEntry(
-                titleRes = R.string.settings_photos_albums,
+                title = "Photos & Albums",
                 onClick = { eventHandler.navigate(Screen.SettingsPhotosAlbumsScreen()) }
             ),
             SettingsNavEntry(
-                titleRes = R.string.settings_media_viewer,
+                title = "Media Viewer",
                 onClick = { eventHandler.navigate(Screen.SettingsMediaViewerScreen()) }
             ),
             SettingsNavEntry(
-                titleRes = R.string.settings_navigation,
+                title = "Navigation",
                 onClick = { eventHandler.navigate(Screen.SettingsNavigationScreen()) }
             )
         )
     }
 
-    // Group 2: About only (Widget, Bug Report, Privacy removed as requested)
-    val aboutSetting = remember {
+    // Group 2: Support, Info & Legal
+    val supportSettings = remember {
         listOf(
             SettingsNavEntry(
-                titleRes = R.string.about,
+                title = "About Us",
                 onClick = { eventHandler.navigate(Screen.AboutScreen()) }
+            ),
+            SettingsNavEntry(
+                title = "Privacy Policy",
+                onClick = { eventHandler.navigate(Screen.PrivacyPolicyScreen()) }
+            ),
+            SettingsNavEntry(
+                title = "Share App",
+                onClick = {
+                    try {
+                        val sendIntent = Intent().apply {
+                            action = Intent.ACTION_SEND
+                            type = "text/plain"
+                            putExtra(
+                                Intent.EXTRA_TEXT,
+                                "Check out Gallery: Simple & Private - fast and offline media gallery! https://play.google.com/store/apps/details?id=com.kaifazad.gallery"
+                            )
+                        }
+                        context.startActivity(Intent.createChooser(sendIntent, "Share Gallery"))
+                    } catch (_: Exception) {}
+                }
+            ),
+            SettingsNavEntry(
+                title = "Rate Us",
+                onClick = {
+                    try {
+                        val uri = Uri.parse("market://details?id=com.kaifazad.gallery")
+                        val intent = Intent(Intent.ACTION_VIEW, uri).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        context.startActivity(intent)
+                    } catch (_: Exception) {
+                        try {
+                            val webIntent = Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse("https://play.google.com/store/apps/details?id=com.kaifazad.gallery")
+                            ).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+                            context.startActivity(webIntent)
+                        } catch (_: Exception) {}
+                    }
+                }
             )
         )
     }
@@ -132,8 +177,37 @@ fun SettingsScreen() {
                 SettingsSectionCard(items = mainSettings)
             }
 
-            item(key = "about_settings_group") {
-                SettingsSectionCard(items = aboutSetting)
+            item(key = "support_settings_group") {
+                SettingsSectionCard(items = supportSettings)
+            }
+
+            item(key = "settings_footer") {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 20.dp, bottom = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = "Gallery: Simple & Private",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "Version 1.0.0 · 100% Offline & Secure",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        text = "🇮🇳 Made in India · ❤️ Crafted in Kolkata",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }
@@ -146,14 +220,12 @@ private fun SettingsSectionCard(
 ) {
     val isDark = isDarkTheme()
     val cardBg = if (isDark) Color(0xFF161619) else Color(0xFFFFFFFF)
-    val cardBorder = if (isDark) Color(0xFF2C2C32) else Color(0xFFE5E5EB)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(20.dp))
             .background(cardBg)
-            .border(1.dp, cardBorder, RoundedCornerShape(24.dp))
     ) {
         items.forEachIndexed { index, item ->
             if (index > 0) {
@@ -176,13 +248,13 @@ private fun SettingsNavRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 54.dp)
+            .heightIn(min = 56.dp)
             .clickable(onClick = item.onClick)
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = stringResource(item.titleRes),
+            text = item.title,
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,

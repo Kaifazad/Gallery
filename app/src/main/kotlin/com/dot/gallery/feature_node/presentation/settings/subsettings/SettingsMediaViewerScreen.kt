@@ -29,6 +29,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
+import com.dot.gallery.ui.theme.isDarkTheme
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
 import androidx.compose.material3.RadioButton
@@ -73,11 +75,9 @@ fun SettingsMediaViewerScreen() {
 
     var fullBrightnessView by rememberFullBrightnessView()
     var showMediaDateHeader by rememberShowMediaViewDateHeader()
-    var showFavoriteButton by rememberShowFavoriteButton()
     var defaultEditor by rememberDefaultImageEditor()
     var autoHideOnVideoPlay by rememberAutoHideOnVideoPlay()
     var autoPlayVideo by rememberVideoAutoplay()
-    var videoSurfaceRebind by rememberVideoSurfaceRebind()
 
     val editApps = remember(context, context::getEditImageCapableApps)
     var showEditorDialog by remember { mutableStateOf(false) }
@@ -287,6 +287,9 @@ fun SettingsMediaViewerScreen() {
             )
         }
     ) { padding ->
+        val isDark = isDarkTheme()
+        val cardBg = if (isDark) Color(0xFF161619) else Color(0xFFFFFFFF)
+
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
@@ -302,44 +305,32 @@ fun SettingsMediaViewerScreen() {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(cardBg)
                 ) {
                     ViewerSwitchRow(
                         title = stringResource(R.string.full_brightness_view_title),
+                        description = "Temporarily max out screen brightness when viewing photos and videos",
                         isChecked = fullBrightnessView,
                         onCheckedChange = { fullBrightnessView = it }
                     )
 
                     HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                        color = if (isDark) Color(0xFF26262B) else Color(0xFFF0F0F4),
                         thickness = 0.5.dp,
                         modifier = Modifier.padding(horizontal = 20.dp)
                     )
 
                     ViewerSwitchRow(
                         title = stringResource(R.string.show_date_header),
+                        description = "Display timestamp header in the viewer top bar",
                         isChecked = showMediaDateHeader,
                         onCheckedChange = { showMediaDateHeader = it }
                     )
 
-                    if (SdkCompat.supportsFavorites) {
-                        HorizontalDivider(
-                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
-                            thickness = 0.5.dp,
-                            modifier = Modifier.padding(horizontal = 20.dp)
-                        )
-
-                        ViewerSwitchRow(
-                            title = stringResource(R.string.show_favorite_button),
-                            isChecked = showFavoriteButton,
-                            onCheckedChange = { showFavoriteButton = it }
-                        )
-                    }
-
                     if (editApps.isNotEmpty()) {
                         HorizontalDivider(
-                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                            color = if (isDark) Color(0xFF26262B) else Color(0xFFF0F0F4),
                             thickness = 0.5.dp,
                             modifier = Modifier.padding(horizontal = 20.dp)
                         )
@@ -347,22 +338,30 @@ fun SettingsMediaViewerScreen() {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(min = 54.dp)
+                                .heightIn(min = 64.dp)
                                 .clickable { showEditorDialog = true }
-                                .padding(horizontal = 20.dp, vertical = 14.dp),
+                                .padding(horizontal = 20.dp, vertical = 16.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                text = stringResource(R.string.default_image_editor),
-                                style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.weight(1f)
-                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.default_image_editor),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = "Choose which editor opens when editing media",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                             Text(
                                 text = editorDisplayName,
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
@@ -374,37 +373,27 @@ fun SettingsMediaViewerScreen() {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(cardBg)
                 ) {
                     ViewerSwitchRow(
                         title = stringResource(R.string.auto_play_video),
+                        description = "Begin video playback automatically when opening a video",
                         isChecked = autoPlayVideo,
                         onCheckedChange = { autoPlayVideo = it }
                     )
 
                     HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                        color = if (isDark) Color(0xFF26262B) else Color(0xFFF0F0F4),
                         thickness = 0.5.dp,
                         modifier = Modifier.padding(horizontal = 20.dp)
                     )
 
                     ViewerSwitchRow(
                         title = stringResource(R.string.auto_hide_on_video_play),
+                        description = "Automatically hide playback controls when video starts playing",
                         isChecked = autoHideOnVideoPlay,
                         onCheckedChange = { autoHideOnVideoPlay = it }
-                    )
-
-                    HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
-                        thickness = 0.5.dp,
-                        modifier = Modifier.padding(horizontal = 20.dp)
-                    )
-
-                    ViewerSwitchRow(
-                        title = stringResource(R.string.video_surface_rebind),
-                        isChecked = videoSurfaceRebind,
-                        onCheckedChange = { videoSurfaceRebind = it }
                     )
                 }
             }
@@ -415,30 +404,38 @@ fun SettingsMediaViewerScreen() {
 @Composable
 private fun ViewerSwitchRow(
     title: String,
+    description: String,
     isChecked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 54.dp)
+            .heightIn(min = 64.dp)
             .clickable { onCheckedChange(!isChecked) }
-            .padding(horizontal = 20.dp, vertical = 14.dp),
+            .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f)
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
         Spacer(modifier = Modifier.width(16.dp))
 
         Switch(
             checked = isChecked,
-            colors = com.dot.gallery.ui.theme.hardwareSwitchColors(),
             onCheckedChange = onCheckedChange
         )
     }

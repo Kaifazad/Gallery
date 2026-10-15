@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2023-2026 IacobIacob01
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -12,6 +12,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,6 +28,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccountTree
@@ -42,9 +45,14 @@ import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.SdCard
 import androidx.compose.ui.graphics.Color
+import com.dot.gallery.core.presentation.components.ModalSheet
 import com.dot.gallery.core.presentation.components.util.advancedShadow
+import com.dot.gallery.ui.theme.isDarkTheme
 import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Wallpaper
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -52,6 +60,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -224,9 +234,9 @@ fun AlbumRowComponent(
         modifier = modifier
             .fillMaxWidth()
             .alpha(if (isEnabled) 1f else 0.4f)
-            .height(64.dp)
-            .padding(horizontal = 8.dp)
-            .clip(Shapes.large)
+            .height(72.dp)
+            .padding(horizontal = 8.dp, vertical = 4.dp)
+            .clip(RoundedCornerShape(16.dp))
             .combinedClickable(
                 enabled = isEnabled,
                 onClick = { onItemClick(album) },
@@ -238,27 +248,28 @@ fun AlbumRowComponent(
                     }
                 } else null
             ),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         AlbumOptionSheet(
             album = album,
             appBottomSheetState = appBottomSheetState,
             onMoveAlbumToTrash = onMoveAlbumToTrash,
             onTogglePinClick = onTogglePinClick,
-            onToggleIgnoreClick = onToggleIgnoreClick,
             onToggleLockClick = onToggleLockClick,
             onAddToGroup = onAddToGroup,
-            onMoveToSection = onMoveToSection,
-            onToggleMergeSubfolders = onToggleMergeSubfolders,
-            isMergedSubfolder = isMergedSubfolder
+            onMoveToSection = onMoveToSection
         )
         Box(
             modifier = Modifier
-                .aspectRatio(1f)
+                .padding(start = 8.dp)
+                .size(56.dp)
+                .clip(RoundedCornerShape(12.dp))
         ) {
             AlbumImage(
                 modifier = thumbnailModifier,
                 album = album,
                 isEnabled = isEnabled,
+                shape = RoundedCornerShape(12.dp),
                 onItemClick = onItemClick,
                 onItemLongClick = if (onTogglePinClick != null) {
                     {
@@ -271,8 +282,8 @@ fun AlbumRowComponent(
             if (album.isOnSdcard) {
                 Icon(
                     modifier = Modifier
-                        .padding(16.dp)
-                        .size(24.dp)
+                        .padding(4.dp)
+                        .size(18.dp)
                         .align(Alignment.BottomEnd),
                     imageVector = Icons.Rounded.SdCard,
                     contentDescription = null,
@@ -283,11 +294,11 @@ fun AlbumRowComponent(
                 Icon(
                     modifier = Modifier
                         .align(Alignment.BottomStart)
-                        .padding(8.dp)
-                        .size(18.dp)
+                        .padding(4.dp)
+                        .size(16.dp)
                         .advancedShadow(
-                            cornersRadius = 9.dp,
-                            shadowBlurRadius = 6.dp,
+                            cornersRadius = 8.dp,
+                            shadowBlurRadius = 4.dp,
                             alpha = 0.3f
                         ),
                     imageVector = Icons.Rounded.Cloud,
@@ -301,14 +312,17 @@ fun AlbumRowComponent(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxHeight()
-                .padding(horizontal = 12.dp),
+                .padding(horizontal = 14.dp),
             verticalArrangement = Arrangement.Center
         ) {
             Text(
                 text = album.label,
                 maxLines = 1,
-                style = MaterialTheme.typography.titleMedium
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold
+                )
             )
+            Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = pluralStringResource(
                     id = R.plurals.item_count,
@@ -316,6 +330,7 @@ fun AlbumRowComponent(
                     album.count
                 ) + if (album.size > 0) " (${formatSize(album.size)})" else "",
                 style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1
             )
         }
@@ -339,17 +354,6 @@ fun AlbumOptionSheet(
 ) {
     val isCloudAlbum = remember(album) { album.relativePath.startsWith("cloud/") }
     val scope = rememberCoroutineScope()
-    val trashTitle = stringResource(R.string.move_album_to_trash)
-    val pinTitle = stringResource(R.string.pin)
-    val changeThumbnailTitle = stringResource(R.string.change_thumbnail)
-    val ignoredTitle = stringResource(id = R.string.add_to_ignored)
-    val lockTitle = stringResource(if (album.isLocked) R.string.unlock_album else R.string.lock_album)
-    val addToGroupTitle = stringResource(R.string.add_to_group)
-    val removeFromGroupTitle = stringResource(R.string.remove_album_from_group)
-    val moveToSectionTitle = stringResource(R.string.move_to_section)
-    val mergeSubfoldersTitle = stringResource(
-        if (isMergedSubfolder) R.string.unmerge_subfolders else R.string.merge_subfolders
-    )
     var isSelectingThumbnail by rememberSaveable { mutableStateOf(false) }
     val handler = LocalMediaHandler.current
     val hasThumbnail by handler.hasAlbumThumbnail(album.id)
@@ -375,248 +379,346 @@ fun AlbumOptionSheet(
         }
     }
 
-    val changeThumbnailOptions = remember(hasThumbnail) {
-        listOf(
-            OptionItem(
-                text = "Select a new thumbnail",
-                icon = Icons.Rounded.FileOpen,
-                onClick = { pickerLauncher.launch(Unit) }
-            ),
-            OptionItem(
-                text = "Change to default",
-                icon = Icons.Rounded.Restore,
-                enabled = hasThumbnail,
-                onClick = {
-                    scope.launch {
-                        handler.deleteAlbumThumbnail(album.id)
-                        appBottomSheetState.hide()
-                    }
-                }
-            )
-        )
-    }
-    val optionList = remember(onMoveAlbumToTrash, onTogglePinClick, onToggleIgnoreClick, onToggleLockClick, album.isLocked, isCloudAlbum) {
-        mutableListOf<OptionItem>().apply {
-            add(
-                OptionItem(
-                    icon = Icons.Rounded.Delete,
-                    text = trashTitle,
-                    enabled = onMoveAlbumToTrash != null,
-                    onClick = {
-                        scope.launch {
-                            appBottomSheetState.hide()
-                            onMoveAlbumToTrash?.invoke(album)
-                        }
-                    }
-                )
-            )
-            if (!isCloudAlbum) {
-                add(
-                    OptionItem(
-                        icon = Icons.Rounded.PushPin,
-                        text = pinTitle,
-                        enabled = onTogglePinClick != null,
-                        onClick = {
-                            scope.launch {
-                                appBottomSheetState.hide()
-                                onTogglePinClick?.invoke(album)
-                            }
-                        }
-                    )
-                )
-                add(
-                    OptionItem(
-                        icon = Icons.Rounded.Wallpaper,
-                        text = changeThumbnailTitle,
-                        onClick = { isSelectingThumbnail = true }
-                    )
-                )
-            }
-            if (onToggleLockClick != null && !isCloudAlbum) {
-                add(
-                    OptionItem(
-                        icon = if (album.isLocked) Icons.Rounded.LockOpen else Icons.Rounded.Lock,
-                        text = lockTitle,
-                        onClick = {
-                            scope.launch {
-                                appBottomSheetState.hide()
-                                onToggleLockClick(album)
-                            }
-                        }
-                    )
-                )
-            }
-            if (onToggleIgnoreClick != null) {
-                add(
-                    OptionItem(
-                        icon = Icons.Rounded.VisibilityOff,
-                        text = ignoredTitle,
-                        onClick = {
-                            scope.launch {
-                                appBottomSheetState.hide()
-                                onToggleIgnoreClick(album)
-                            }
-                        }
-                    )
-                )
-            }
-            if (onAddToGroup != null && !isCloudAlbum) {
-                add(
-                    OptionItem(
-                        icon = Icons.Rounded.CreateNewFolder,
-                        text = addToGroupTitle,
-                        onClick = {
-                            scope.launch {
-                                appBottomSheetState.hide()
-                                onAddToGroup(album)
-                            }
-                        }
-                    )
-                )
-            }
-            if (onMoveToSection != null && !isCloudAlbum) {
-                add(
-                    OptionItem(
-                        icon = Icons.Rounded.Folder,
-                        text = moveToSectionTitle,
-                        onClick = {
-                            scope.launch {
-                                appBottomSheetState.hide()
-                                onMoveToSection(album)
-                            }
-                        }
-                    )
-                )
-            }
-            if (onRemoveFromGroup != null && !isCloudAlbum) {
-                add(
-                    OptionItem(
-                        icon = Icons.Rounded.RemoveCircleOutline,
-                        text = removeFromGroupTitle,
-                        onClick = {
-                            scope.launch {
-                                appBottomSheetState.hide()
-                                onRemoveFromGroup(album)
-                            }
-                        }
-                    )
-                )
-            }
-            if (onToggleMergeSubfolders != null && !isCloudAlbum) {
-                add(
-                    OptionItem(
-                        icon = Icons.Rounded.AccountTree,
-                        text = mergeSubfoldersTitle,
-                        onClick = {
-                            scope.launch {
-                                appBottomSheetState.hide()
-                                onToggleMergeSubfolders(album)
-                            }
-                        }
-                    )
-                )
-            }
-        }
-    }
-    val deleteThumbnailTitle = stringResource(R.string.delete_thumbnail)
-    LaunchedEffect(onDeleteAlbumThumbnailClick) {
-        if (onDeleteAlbumThumbnailClick != null) {
-            optionList.add(
-                OptionItem(
-                    text = deleteThumbnailTitle,
-                    onClick = {
-                        scope.launch {
-                            appBottomSheetState.hide()
-                            onDeleteAlbumThumbnailClick(album)
-                        }
-                    }
-                )
-            )
-        }
-    }
+    val isDark = isDarkTheme()
+    val sheetBg = if (isDark) Color(0xFF161619) else Color(0xFFFFFFFF)
+    val itemBg = if (isDark) Color(0xFF1E1E22) else Color(0xFFF7F8FA)
+    val dividerColor = if (isDark) Color(0xFF26262B) else Color(0xFFE9ECEF)
+    val textPrimary = if (isDark) Color(0xFFEEEEF0) else Color(0xFF111114)
+    val textSecondary = if (isDark) Color(0xFF909096) else Color(0xFF6B7280)
 
-    val options = remember(isSelectingThumbnail, optionList) {
-        (if (isSelectingThumbnail) {
-            changeThumbnailOptions
-        } else {
-            optionList
-        }).toMutableStateList()
-    }
-
-    OptionSheet(
-        state = appBottomSheetState,
-        optionList = arrayOf(options),
-        style = OptionLayoutStyle.Grid,
-        headerContent = {
-            BackHandler(isSelectingThumbnail) {
-                isSelectingThumbnail = false
-            }
-            Row(
-                verticalAlignment = Alignment.CenterVertically
+    ModalSheet(
+        sheetState = appBottomSheetState,
+        containerColor = sheetBg,
+        dragHandle = {
+            Box(
+                modifier = Modifier
+                    .padding(vertical = 12.dp)
+                    .size(width = 36.dp, height = 4.dp)
+                    .background(
+                        color = if (isDark) Color(0xFF333338) else Color(0xFFD1D5DB),
+                        shape = RoundedCornerShape(2.dp)
+                    )
+            )
+        },
+        content = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 16.dp)
             ) {
-                if (album.isLocked) {
-                    Box(
-                        modifier = Modifier
-                            .size(98.dp)
-                            .clip(Shapes.large)
-                            .background(MaterialTheme.colorScheme.surfaceVariant),
-                        contentAlignment = Alignment.Center
+                if (isSelectingThumbnail) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(
+                        onClick = { isSelectingThumbnail = false }
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Lock,
-                            contentDescription = stringResource(R.string.locked),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(36.dp)
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = "Back",
+                            tint = textPrimary
                         )
                     }
-                } else {
-                    val renderer = LocalMediaImageRenderer.current
-                    renderer.RenderImage(
-                        modifier = Modifier
-                            .size(98.dp)
-                            .clip(Shapes.large),
-                        contentScale = ContentScale.Crop,
-                        model = album.uri,
-                        contentDescription = album.label,
-                        signature = album
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "Change Album Cover",
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = textPrimary
                     )
                 }
-                Text(
-                    text = buildAnnotatedString {
-                        withStyle(
-                            style = SpanStyle(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontStyle = MaterialTheme.typography.titleLarge.fontStyle,
-                                fontSize = MaterialTheme.typography.titleLarge.fontSize,
-                                letterSpacing = MaterialTheme.typography.titleLarge.letterSpacing
-                            )
-                        ) {
-                            append(album.label)
-                        }
-                        append("\n")
-                        withStyle(
-                            style = SpanStyle(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontStyle = MaterialTheme.typography.bodyMedium.fontStyle,
-                                fontSize = MaterialTheme.typography.bodyMedium.fontSize,
-                                letterSpacing = MaterialTheme.typography.bodyMedium.letterSpacing
-                            )
-                        ) {
-                            append(
-                                stringResource(
-                                    R.string.s_items,
-                                    album.count
-                                ) + " (${formatSize(album.size)})"
-                            )
-                        }
-                    },
-                    modifier = Modifier
-                        .padding(16.dp)
-                        .fillMaxWidth()
+
+                AlbumCoverOptionItem(
+                    icon = Icons.Rounded.FileOpen,
+                    title = "Choose from Photos",
+                    subtitle = "Select an image to use as album cover",
+                    textColor = textPrimary,
+                    containerColor = itemBg,
+                    onClick = {
+                        pickerLauncher.launch(Unit)
+                    }
                 )
+
+                if (hasThumbnail) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    AlbumCoverOptionItem(
+                        icon = Icons.Rounded.Restore,
+                        title = "Restore Default Cover",
+                        subtitle = "Reset to first image in album",
+                        textColor = textPrimary,
+                        containerColor = itemBg,
+                        onClick = {
+                            scope.launch {
+                                handler.deleteAlbumThumbnail(album.id)
+                                appBottomSheetState.hide()
+                            }
+                        }
+                    )
+                }
+            } else {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (album.isLocked) {
+                        Box(
+                            modifier = Modifier
+                                .size(56.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(itemBg),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Lock,
+                                contentDescription = null,
+                                tint = textSecondary,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    } else {
+                        val renderer = LocalMediaImageRenderer.current
+                        renderer.RenderImage(
+                            modifier = Modifier
+                                .size(56.dp)
+                                .clip(RoundedCornerShape(14.dp)),
+                            contentScale = ContentScale.Crop,
+                            model = album.uri,
+                            contentDescription = album.label,
+                            signature = album
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(14.dp))
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = album.label,
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = textPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = pluralStringResource(
+                                id = R.plurals.item_count,
+                                count = album.count.toInt(),
+                                album.count
+                            ) + if (album.size > 0) " • ${formatSize(album.size)}" else "",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = textSecondary,
+                            maxLines = 1
+                        )
+                    }
+                }
+
+                HorizontalDivider(
+                    color = dividerColor,
+                    thickness = 0.5.dp,
+                    modifier = Modifier.padding(bottom = 12.dp)
+                )
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(itemBg),
+                    verticalArrangement = Arrangement.spacedBy(1.dp)
+                ) {
+                    if (!isCloudAlbum && onTogglePinClick != null) {
+                        AlbumActionRow(
+                            icon = Icons.Rounded.PushPin,
+                            title = if (album.isPinned) "Unpin Album" else "Pin Album",
+                            textColor = textPrimary,
+                            dividerColor = dividerColor,
+                            onClick = {
+                                scope.launch {
+                                    appBottomSheetState.hide()
+                                    onTogglePinClick.invoke(album)
+                                }
+                            }
+                        )
+                    }
+
+                    if (!isCloudAlbum) {
+                        AlbumActionRow(
+                            icon = Icons.Rounded.Wallpaper,
+                            title = "Change Cover",
+                            textColor = textPrimary,
+                            dividerColor = dividerColor,
+                            onClick = {
+                                isSelectingThumbnail = true
+                            }
+                        )
+                    }
+
+                    if (!isCloudAlbum && onToggleLockClick != null) {
+                        AlbumActionRow(
+                            icon = if (album.isLocked) Icons.Rounded.LockOpen else Icons.Rounded.Lock,
+                            title = if (album.isLocked) "Unlock Album" else "Lock Album",
+                            textColor = textPrimary,
+                            dividerColor = dividerColor,
+                            onClick = {
+                                scope.launch {
+                                    appBottomSheetState.hide()
+                                    onToggleLockClick.invoke(album)
+                                }
+                            }
+                        )
+                    }
+
+                    if (!isCloudAlbum && onAddToGroup != null) {
+                        AlbumActionRow(
+                            icon = Icons.Rounded.CreateNewFolder,
+                            title = "Add to Group",
+                            textColor = textPrimary,
+                            dividerColor = dividerColor,
+                            onClick = {
+                                scope.launch {
+                                    appBottomSheetState.hide()
+                                    onAddToGroup.invoke(album)
+                                }
+                            }
+                        )
+                    }
+
+                    if (!isCloudAlbum && onMoveToSection != null) {
+                        AlbumActionRow(
+                            icon = Icons.Rounded.Folder,
+                            title = "Move to Section",
+                            textColor = textPrimary,
+                            dividerColor = dividerColor,
+                            onClick = {
+                                scope.launch {
+                                    appBottomSheetState.hide()
+                                    onMoveToSection.invoke(album)
+                                }
+                            }
+                        )
+                    }
+
+                    if (!isCloudAlbum && onRemoveFromGroup != null) {
+                        AlbumActionRow(
+                            icon = Icons.Rounded.RemoveCircleOutline,
+                            title = "Remove from Group",
+                            textColor = textPrimary,
+                            dividerColor = dividerColor,
+                            onClick = {
+                                scope.launch {
+                                    appBottomSheetState.hide()
+                                    onRemoveFromGroup.invoke(album)
+                                }
+                            }
+                        )
+                    }
+
+                    if (onMoveAlbumToTrash != null) {
+                        AlbumActionRow(
+                            icon = Icons.Rounded.Delete,
+                            title = "Delete Album",
+                            textColor = MaterialTheme.colorScheme.error,
+                            iconTint = MaterialTheme.colorScheme.error,
+                            dividerColor = null,
+                            onClick = {
+                                scope.launch {
+                                    appBottomSheetState.hide()
+                                    onMoveAlbumToTrash.invoke(album)
+                                }
+                            }
+                        )
+                    }
+                }
             }
         }
-    )
+    }
+)
+}
+
+@Composable
+private fun AlbumActionRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    textColor: Color,
+    iconTint: Color = textColor,
+    dividerColor: Color? = null,
+    onClick: () -> Unit
+) {
+    Column {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = iconTint,
+                modifier = Modifier.size(22.dp)
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontWeight = FontWeight.Medium
+                ),
+                color = textColor
+            )
+        }
+        if (dividerColor != null) {
+            HorizontalDivider(
+                color = dividerColor,
+                thickness = 0.5.dp,
+                modifier = Modifier.padding(start = 54.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun AlbumCoverOptionItem(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    subtitle: String,
+    textColor: Color,
+    containerColor: Color,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(containerColor)
+            .clickable(onClick = onClick)
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = textColor,
+            modifier = Modifier.size(24.dp)
+        )
+        Spacer(modifier = Modifier.width(16.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
+                color = textColor
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = textColor.copy(alpha = 0.7f)
+            )
+        }
+    }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -625,6 +727,7 @@ fun AlbumImage(
     modifier: Modifier = Modifier,
     album: Album,
     isEnabled: Boolean,
+    shape: Shape? = null,
     onItemClick: (Album) -> Unit,
     onItemLongClick: ((Album) -> Unit)?
 ) {
@@ -634,24 +737,22 @@ fun AlbumImage(
         targetValue = if (isPressed.value) 32.dp else 16.dp,
         label = "cornerRadius"
     )
+    val actualShape = shape ?: RoundedCornerShape(cornerRadius)
     val feedbackManager = rememberFeedbackManager()
     if (album.isLocked) {
-        Icon(
-            imageVector = Icons.Rounded.Lock,
-            contentDescription = stringResource(R.string.locked),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        Box(
             modifier = modifier
                 .fillMaxSize()
                 .background(
                     color = MaterialTheme.colorScheme.surfaceVariant,
-                    shape = RoundedCornerShape(cornerRadius)
+                    shape = actualShape
                 )
                 .border(
                     width = 1.dp,
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
-                    shape = RoundedCornerShape(cornerRadius)
+                    shape = actualShape
                 )
-                .clip(RoundedCornerShape(cornerRadius))
+                .clip(actualShape)
                 .combinedClickable(
                     enabled = isEnabled,
                     interactionSource = interactionSource,
@@ -663,23 +764,27 @@ fun AlbumImage(
                             it(album)
                         }
                     }
-                )
-                .padding(48.dp)
-        )
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Lock,
+                contentDescription = stringResource(R.string.locked),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(28.dp)
+            )
+        }
     } else if (album.id == -200L && album.count == 0L) {
-        Icon(
-            imageVector = Icons.Rounded.AddCircleOutline,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        Box(
             modifier = modifier
                 .fillMaxSize()
                 .border(
                     width = 1.dp,
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
-                    shape = RoundedCornerShape(cornerRadius)
+                    shape = actualShape
                 )
                 .alpha(0.8f)
-                .clip(RoundedCornerShape(cornerRadius))
+                .clip(actualShape)
                 .combinedClickable(
                     enabled = isEnabled,
                     interactionSource = interactionSource,
@@ -691,20 +796,27 @@ fun AlbumImage(
                             it(album)
                         }
                     }
-                )
-                .padding(48.dp)
-        )
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.AddCircleOutline,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(28.dp)
+            )
+        }
     } else {
         val renderer = LocalMediaImageRenderer.current
         renderer.RenderImage(
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxSize()
                 .border(
                     width = 1.dp,
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
-                    shape = RoundedCornerShape(cornerRadius)
+                    shape = actualShape
                 )
-                .clip(RoundedCornerShape(cornerRadius))
+                .clip(actualShape)
                 .combinedClickable(
                     enabled = isEnabled,
                     interactionSource = interactionSource,

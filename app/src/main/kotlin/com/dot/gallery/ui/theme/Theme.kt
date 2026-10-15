@@ -24,10 +24,12 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import com.dot.gallery.core.util.VibratorHelper
+import com.dot.gallery.core.Settings
 import com.dot.gallery.core.Settings.Misc.rememberAllowVibrations
 import com.dot.gallery.core.Settings.Misc.rememberForceTheme
 import com.dot.gallery.core.Settings.Misc.rememberIsAmoledMode
 import com.dot.gallery.core.Settings.Misc.rememberIsDarkMode
+import com.dot.gallery.core.Settings.Misc.rememberThemeMode
 import com.dot.gallery.core.Settings.Misc.rememberUseSystemFont
 
 private val LightColors = lightColorScheme(
@@ -106,20 +108,23 @@ private val DarkColors = darkColorScheme(
 
 @Composable
 fun isDarkTheme(): Boolean {
-    val isDarkMode by rememberIsDarkMode()
-    return isDarkMode
+    val themeMode by rememberThemeMode()
+    return when (themeMode) {
+        Settings.Misc.THEME_MODE_LIGHT -> false
+        Settings.Misc.THEME_MODE_DARK -> true
+        else -> isSystemInDarkTheme()
+    }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun GalleryTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = isDarkTheme(),
     dynamicColor: Boolean = false,
     ignoreUserPreference: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val isDarkMode by rememberIsDarkMode()
-    val isDark = if (ignoreUserPreference) darkTheme else isDarkMode
+    val isDark = if (ignoreUserPreference) isSystemInDarkTheme() else darkTheme
     val colorScheme = if (isDark) DarkColors else LightColors
     val useSystemFont by rememberUseSystemFont()
 

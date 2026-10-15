@@ -74,5 +74,6 @@ We may update this policy if new local features are introduced. Any updates will
 ### 9. Contact
 If you have any questions, feedback, or concerns regarding this Privacy Policy:
 - **Developer:** Kaif Azad
+- **Email:** itzkaifazad@gmail.com
 - **GitHub:** [https://github.com/Kaifazad/Gallery](https://github.com/Kaifazad/Gallery)
 - **Instagram:** [https://instagram.com/kaif.azad](https://instagram.com/kaif.azad)

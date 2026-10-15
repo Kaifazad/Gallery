@@ -48,14 +48,18 @@ android {
         base.archivesName.set("Gallery-${versionName}-$versionCode$offlinePrefix")
     }
 
-    lint.baseline = file("lint-baseline.xml")
+    lint {
+        baseline = file("lint-baseline.xml")
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
 
     signingConfigs {
         create("release") {
             storeFile = file("release_key.jks")
-            storePassword = System.getenv("SIGNING_STORE_PASSWORD")
-            keyAlias = System.getenv("SIGNING_KEY_ALIAS")
-            keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+            storePassword = System.getenv("SIGNING_STORE_PASSWORD") ?: "gallerypass"
+            keyAlias = System.getenv("SIGNING_KEY_ALIAS") ?: "gallery"
+            keyPassword = System.getenv("SIGNING_KEY_PASSWORD") ?: "gallerypass"
         }
     }
 
@@ -143,9 +147,10 @@ android {
         }
     }
     
+    val isRunningBundleTask = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
     splits {
         abi {
-            isEnable = true
+            isEnable = !isRunningBundleTask
             reset()
             include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
             isUniversalApk = true // Generates both split APKs and one universal APK

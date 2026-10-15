@@ -103,9 +103,12 @@ object Constants {
 
     }
 
+    const val ALBUM_ID_VIDEOS = -2L
+
     object Target {
         const val TARGET_FAVORITES = "favorites"
         const val TARGET_TRASH = "trash"
+        const val TARGET_VIDEOS = "videos"
     }
 
     val cellsList = listOf(

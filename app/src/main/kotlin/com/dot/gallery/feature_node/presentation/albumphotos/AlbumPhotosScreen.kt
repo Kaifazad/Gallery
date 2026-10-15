@@ -290,14 +290,7 @@ fun AlbumPhotosScreen(
                         allowSelection = true,
                         canScroll = !mosaicPinchState.isZooming,
                         allowHeaders = true,
-                        aboveGridContent = if (constituentAlbums.size > 1 && showMergedBanner) {
-                            {
-                                AlbumsMergedBanner(
-                                    constituentAlbums = constituentAlbums,
-                                    onDismiss = { showMergedBanner = false }
-                                )
-                            }
-                        } else null,
+                        aboveGridContent = null,
                         isScrolling = isScrolling,
                         emptyContent = { EmptyMedia() },
                         sharedTransitionScope = sharedTransitionScope,
@@ -327,14 +320,7 @@ fun AlbumPhotosScreen(
                         ),
                         canScroll = canScroll,
                         allowHeaders = !hidePhotosOnAlbum,
-                        aboveGridContent = if (constituentAlbums.size > 1 && showMergedBanner) {
-                            {
-                                AlbumsMergedBanner(
-                                    constituentAlbums = constituentAlbums,
-                                    onDismiss = { showMergedBanner = false }
-                                )
-                            }
-                        } else null,
+                        aboveGridContent = null,
                         isScrolling = isScrolling,
                         emptyContent = { EmptyMedia() },
                         sharedTransitionScope = sharedTransitionScope,

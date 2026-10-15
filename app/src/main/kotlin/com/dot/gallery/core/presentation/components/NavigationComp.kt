@@ -17,22 +17,36 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.IntentSenderRequest
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.dot.gallery.ui.theme.isDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -100,6 +114,7 @@ import com.dot.gallery.feature_node.presentation.mediaview.MediaViewScreenRoute
 import com.dot.gallery.feature_node.presentation.mediaview.rememberedDerivedState
 import com.dot.gallery.feature_node.presentation.settings.SettingsScreen
 import com.dot.gallery.feature_node.presentation.settings.AboutScreen
+import com.dot.gallery.feature_node.presentation.settings.PrivacyPolicyScreen
 import com.dot.gallery.feature_node.presentation.settings.subsettings.ColorPaletteScreen
 
 import com.dot.gallery.feature_node.presentation.settings.subsettings.SettingsGeneralScreen
@@ -349,6 +364,7 @@ fun NavigationComp(
                 var pendingAlbum by remember { mutableStateOf<Album?>(null) }
                 var biometricAction by remember { mutableStateOf<String?>(null) }
                 var pendingLockAlbum by remember { mutableStateOf<Album?>(null) }
+                var pendingTrashResult by remember { mutableStateOf<ActivityResultLauncher<IntentSenderRequest>?>(null) }
                 val securitySheetState = rememberAppBottomSheetState()
                 val lockDisclaimerSheetState = rememberAppBottomSheetState()
                 val biometricState = rememberBiometricState(
@@ -362,13 +378,20 @@ fun NavigationComp(
                             "unlock" -> pendingAlbum?.let { album ->
                                 albumsViewModel.toggleAlbumLock(album)
                             }
+                            "delete" -> pendingAlbum?.let { album ->
+                                pendingTrashResult?.let { result ->
+                                    albumsViewModel.moveAlbumToTrash(result, album)
+                                }
+                            }
                         }
                         pendingAlbum = null
                         biometricAction = null
+                        pendingTrashResult = null
                     },
                     onFailed = {
                         pendingAlbum = null
                         biometricAction = null
+                        pendingTrashResult = null
                     }
                 )
                 val onAlbumClickWithLock: (Album) -> Unit = remember(biometricState) {
@@ -383,6 +406,22 @@ fun NavigationComp(
                             }
                         } else {
                             albumsViewModel.onAlbumClick(eventHandler::navigate)(album)
+                        }
+                    }
+                }
+                val onMoveAlbumToTrashWithLock: (ActivityResultLauncher<IntentSenderRequest>, Album) -> Unit = remember(biometricState) {
+                    { result, album ->
+                        if (album.isLocked) {
+                            if (!biometricState.isSupported) {
+                                scope.launch { securitySheetState.show() }
+                            } else {
+                                pendingAlbum = album
+                                pendingTrashResult = result
+                                biometricAction = "delete"
+                                biometricState.authenticate()
+                            }
+                        } else {
+                            albumsViewModel.moveAlbumToTrash(result, album)
                         }
                     }
                 }
@@ -514,7 +553,7 @@ fun NavigationComp(
                     onAlbumClick = onAlbumClickWithLock,
                     onAlbumLongClick = albumsViewModel.onAlbumLongClick,
                     filterOptions = albumsViewModel.rememberFilters(),
-                    onMoveAlbumToTrash = albumsViewModel::moveAlbumToTrash,
+                    onMoveAlbumToTrash = onMoveAlbumToTrashWithLock,
                     onIgnoreAlbum = albumsViewModel::addAlbumToIgnored,
                     onLockAlbum = onLockAlbumWithCheck,
                     onGroupClick = albumsViewModel.onGroupClick(eventHandler::navigate),
@@ -835,6 +874,11 @@ fun NavigationComp(
                 AboutScreen(onBackClick = { navController.navigateUp() })
             }
             composable(
+                route = Screen.PrivacyPolicyScreen()
+            ) {
+                PrivacyPolicyScreen(onBackClick = { navController.navigateUp() })
+            }
+            composable(
                 route = Screen.IgnoredScreen()
             ) {
                 IgnoredScreen(
@@ -1083,15 +1127,31 @@ private fun LockDisclaimerSheet(
     onConfirm: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
+    val isDark = isDarkTheme()
+    val sheetBg = if (isDark) Color(0xFF161619) else Color(0xFFFFFFFF)
+    val cardBg = if (isDark) Color(0xFF1E1E22) else Color(0xFFF7F8FA)
+    val textPrimary = if (isDark) Color(0xFFEEEEF0) else Color(0xFF111114)
+    val textSecondary = if (isDark) Color(0xFF909096) else Color(0xFF6B7280)
+
     if (sheetState.isVisible) {
         ModalBottomSheet(
             sheetState = sheetState.sheetState,
             onDismissRequest = {
                 scope.launch { sheetState.hide() }
             },
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            containerColor = sheetBg,
             tonalElevation = 0.dp,
-            dragHandle = { DragHandle() },
+            dragHandle = {
+                Box(
+                    modifier = Modifier
+                        .padding(vertical = 12.dp)
+                        .size(width = 36.dp, height = 4.dp)
+                        .background(
+                            color = if (isDark) Color(0xFF333338) else Color(0xFFD1D5DB),
+                            shape = RoundedCornerShape(2.dp)
+                        )
+                )
+            },
             contentWindowInsets = { WindowInsets(0, 0, 0, 0) }
         ) {
             Column(
@@ -1100,58 +1160,100 @@ private fun LockDisclaimerSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 32.dp, vertical = 16.dp)
+                    .padding(horizontal = 24.dp)
+                    .padding(bottom = 32.dp)
             ) {
-                Text(
-                    text = stringResource(R.string.lock_album),
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
+                Box(
                     modifier = Modifier
-                        .padding(bottom = 16.dp)
-                        .fillMaxWidth()
-                )
-                Text(
-                    modifier = Modifier
-                        .fillMaxWidth()
+                        .size(64.dp)
                         .background(
-                            color = MaterialTheme.colorScheme.surfaceVariant,
-                            shape = RoundedCornerShape(12.dp)
-                        )
-                        .padding(16.dp),
-                    text = stringResource(R.string.lock_album_disclaimer),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = cardBg,
+                            shape = RoundedCornerShape(20.dp)
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Lock,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(32.dp)
+                    )
+                }
+
+                Text(
+                    text = "Lock Album in Gallery",
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.Bold
+                    ),
+                    color = textPrimary,
                     textAlign = TextAlign.Center
                 )
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(cardBg)
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = "• Protects this album inside Gallery with your fingerprint or device PIN.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = textPrimary
+                    )
+                    Text(
+                        text = "• Photos remain in device storage and can still be accessed by other apps (like Instagram or File Manager).",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = textSecondary
+                    )
+                    Text(
+                        text = "• To completely hide and encrypt photos from all other apps, use the Vault feature instead.",
+                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    SetupButton(
-                        onClick = {
-                            scope.launch { sheetState.hide() }
-                        },
-                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                        applyHorizontalPadding = false,
-                        applyBottomPadding = false,
-                        applyInsets = false,
-                        modifier = Modifier.weight(1f),
-                        text = stringResource(R.string.action_cancel)
-                    )
-                    SetupButton(
+                    Button(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(50.dp),
+                        onClick = { scope.launch { sheetState.hide() } },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = cardBg,
+                            contentColor = textPrimary
+                        ),
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
+                        Text(
+                            text = "Cancel",
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+
+                    Button(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(50.dp),
                         onClick = {
                             onConfirm()
                             scope.launch { sheetState.hide() }
                         },
-                        applyHorizontalPadding = false,
-                        applyBottomPadding = false,
-                        applyInsets = false,
-                        modifier = Modifier.weight(1f),
-                        text = stringResource(R.string.lock_album)
-                    )
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
+                        Text(
+                            text = "Lock Album",
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
         }

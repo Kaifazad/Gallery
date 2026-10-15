@@ -29,6 +29,7 @@ import com.dot.gallery.feature_node.domain.util.MediaOrder
 import com.dot.gallery.feature_node.domain.util.MediaGroupType
 import com.dot.gallery.feature_node.domain.util.classifyGroupType
 import com.dot.gallery.feature_node.domain.util.groupKey
+import com.dot.gallery.feature_node.domain.util.isVideo
 import com.dot.gallery.feature_node.domain.util.selectRepresentative
 import com.dot.gallery.feature_node.presentation.mediaview.rememberedDerivedState
 import com.dot.gallery.feature_node.presentation.picker.AllowedMedia
@@ -110,7 +111,13 @@ fun MediaRepository.mediaFlowWithType(
     }).flowOn(Dispatchers.IO).conflate()
 
 fun MediaRepository.mediaFlow(albumId: Long, target: String?): Flow<Resource<List<UriMedia>>> =
-    (if (albumId != -1L) {
+    (if (albumId == Constants.ALBUM_ID_VIDEOS || target == Constants.Target.TARGET_VIDEOS) {
+        getMedia().map { res ->
+            if (res is Resource.Success) {
+                Resource.Success(res.data?.filter { it.isVideo } ?: emptyList())
+            } else res
+        }
+    } else if (albumId != -1L) {
         getMediaByAlbumId(albumId)
     } else if (!target.isNullOrEmpty()) {
         when (target) {

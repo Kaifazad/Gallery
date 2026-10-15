@@ -396,18 +396,22 @@ class MediaRepositoryImpl(
     override suspend fun <T : Media> moveMedia(
         media: T,
         newPath: String
-    ): Boolean {
-        val (destVolume, destRelPath) = resolveMediaStoreVolume(newPath)
+    ): Boolean = withContext(Dispatchers.IO) {
+        val (destVolume, rawDestRelPath) = resolveMediaStoreVolume(newPath)
+        val destRelPath = if (rawDestRelPath.endsWith("/")) rawDestRelPath else "$rawDestRelPath/"
         val sourceVolume = media.mediaStoreVolumeName
 
         if (destVolume == sourceVolume) {
-            return context.updateMedia(
+            val moved = context.updateMedia(
                 media = media,
                 contentValues = relativePath(destRelPath)
             )
+            if (moved) return@withContext true
         }
 
-        return crossVolumeMove(media, destVolume, destRelPath)
+        // If in-place RELATIVE_PATH update fails (scoped storage restriction or cross-volume),
+        // fallback to robust copy-to-destination + delete-source.
+        return@withContext crossVolumeMove(media, destVolume, destRelPath)
     }
 
     private suspend fun <T : Media> crossVolumeMove(
@@ -418,16 +422,24 @@ class MediaRepositoryImpl(
         val cr = context.contentResolver
         try {
             val srcUri = media.getUri()
-            val mediaType = cr.getType(srcUri) ?: return@withContext false
+            val mediaType = media.mimeType.ifBlank { cr.getType(srcUri) ?: "image/jpeg" }
             val isVideo = mediaType.startsWith("video")
+            val formattedRelPath = if (destRelPath.endsWith("/")) destRelPath else "$destRelPath/"
+
+            val insertUri = if (formattedRelPath.startsWith("Download", ignoreCase = true)) {
+                MediaStore.Downloads.getContentUri(destVolume)
+            } else if (isVideo) {
+                MediaStore.Video.Media.getContentUri(destVolume)
+            } else {
+                MediaStore.Images.Media.getContentUri(destVolume)
+            }
 
             val targetUri = cr.insert(
-                if (isVideo) MediaStore.Video.Media.getContentUri(destVolume)
-                else MediaStore.Images.Media.getContentUri(destVolume),
+                insertUri,
                 ContentValues().apply {
                     put(MediaStore.MediaColumns.DISPLAY_NAME, media.label)
-                    put(MediaStore.MediaColumns.MIME_TYPE, media.mimeType)
-                    put(MediaStore.MediaColumns.RELATIVE_PATH, destRelPath)
+                    put(MediaStore.MediaColumns.MIME_TYPE, mediaType)
+                    put(MediaStore.MediaColumns.RELATIVE_PATH, formattedRelPath)
                     put(MediaStore.MediaColumns.IS_PENDING, 1)
                 }
             ) ?: return@withContext false
@@ -450,7 +462,28 @@ class MediaRepositoryImpl(
                 null, null
             )
 
-            cr.delete(srcUri, null, null)
+            val destFullPath = media.path.substringBeforeLast("/")
+                .removeSuffix(media.relativePath.removeSuffix("/"))
+                .trimEnd('/') + "/" + formattedRelPath.trimEnd('/') + "/" + media.label
+            android.media.MediaScannerConnection.scanFile(
+                context,
+                arrayOf(media.path, destFullPath),
+                arrayOf(mediaType, mediaType),
+                null
+            )
+
+            try {
+                cr.delete(srcUri, null, null)
+            } catch (delEx: Exception) {
+                // If direct delete on typed URI fails, try deleting via Files URI with media ID
+                try {
+                    val fileUri = android.content.ContentUris.withAppendedId(
+                        MediaStore.Files.getContentUri(media.mediaStoreVolumeName),
+                        media.id
+                    )
+                    cr.delete(fileUri, null, null)
+                } catch (_: Exception) {}
+            }
             true
         } catch (e: Exception) {
             printWarning("Cross-volume move failed: ${e.message}")
@@ -1313,7 +1346,8 @@ class MediaRepositoryImpl(
 
     companion object {
         private fun relativePath(newPath: String) = ContentValues().apply {
-            put(MediaStore.MediaColumns.RELATIVE_PATH, newPath)
+            val formatted = if (newPath.endsWith("/")) newPath else "$newPath/"
+            put(MediaStore.MediaColumns.RELATIVE_PATH, formatted)
         }
     }
 }

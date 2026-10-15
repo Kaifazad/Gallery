@@ -83,6 +83,9 @@ class AlbumsViewModel @Inject constructor(
             val response = repository.getMediaByAlbumId(album.id).firstOrNull()
             val data = response?.data ?: emptyList()
             repository.trashMedia(result, data, true)
+            if (album.isLocked) {
+                repository.removeLockedAlbum(LockedAlbum(album.id))
+            }
         }
     }
 

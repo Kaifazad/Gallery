@@ -73,9 +73,6 @@ class VaultOperationWorker @AssistedInject constructor(
             return@withContext Result.success()
         }
 
-        // Set initial foreground notification
-        setForeground(createForegroundInfo(progress = 0f, operation = op))
-
         val processed = mutableListOf<Uri>()
         val result = when (op) {
             OP_ENCRYPT, OP_HIDE -> {
@@ -151,7 +148,6 @@ class VaultOperationWorker @AssistedInject constructor(
         val pctInt = pct.toInt()
         throttler.emit(pctInt) {
             setProgress(workDataOf(KEY_PROGRESS to it))
-            setForeground(createForegroundInfo(pct, operation))
         }
     }
 

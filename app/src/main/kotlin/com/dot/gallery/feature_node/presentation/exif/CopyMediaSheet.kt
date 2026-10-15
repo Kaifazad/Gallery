@@ -1,4 +1,4 @@
-﻿package com.dot.gallery.feature_node.presentation.exif
+package com.dot.gallery.feature_node.presentation.exif
 
 import android.os.Build
 import android.os.Environment
@@ -320,9 +320,7 @@ fun <T: Media> CopyMediaSheet(
                                 AlbumComponent(
                                     modifier = Modifier.animateItem(),
                                     album = item,
-                                    isEnabled = hasFullMediaAccess || (item.volume == mediaVolume
-                                            && albumOwnership == "allow"
-                                            && mediaOwnership == "allow"),
+                                    isEnabled = true,
                                     onItemClick = { album ->
                                         if (album.isLocked) {
                                             if (!biometricState.isSupported) {
@@ -378,9 +376,7 @@ fun <T: Media> CopyMediaSheet(
                                     ) ?: albumOwnership
                                 AlbumComponent(
                                     album = item,
-                                    isEnabled = hasFullMediaAccess || (item.volume == mediaVolume
-                                            && albumOwnership == "allow"
-                                            && mediaOwnership == "allow"),
+                                    isEnabled = true,
                                     onItemClick = { album ->
                                         if (album.isLocked) {
                                             if (!biometricState.isSupported) {
