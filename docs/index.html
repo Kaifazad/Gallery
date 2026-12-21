@@ -5,20 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — Gallery</title>
   <meta name="description" content="Privacy Policy for Gallery (com.kaifazad.gallery) — 100% offline, private, and secure photo & video gallery for Android.">
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Kaifazad/Gallery/main/assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0B0B0D;
-      --card-bg: #141417;
-      --card-border: #222228;
-      --text-main: #EDEDF0;
-      --text-muted: #8E8E9A;
-      --accent-blue: #2563EB;
-      --accent-sky: #38BDF8;
-      --accent-green: #10B981;
-      --pill-bg: #1A1A22;
+      --bg: #F5F5F7;
+      --surface: #FFFFFF;
+      --surface-subtle: #F0F0F3;
+      --border: #E5E5EA;
+      --text-main: #111114;
+      --text-body: #4A4A52;
+      --text-muted: #6E6E77;
+      --accent: #0B63F6;
+      --accent-soft: #EEF4FF;
+      --accent-border: #CFE0FF;
+      --green: #0F8A5F;
+      --green-soft: #ECFDF5;
+      --green-border: #BBF7D0;
+      --code-bg: #F1F3F6;
+      --code-text: #111827;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
     }
 
     * {
@@ -32,84 +40,109 @@
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.65;
-      padding: 40px 20px 80px;
+      padding: 40px 20px 72px;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 780px;
       margin: 0 auto;
     }
 
     header {
       text-align: center;
-      margin-bottom: 48px;
+      margin-bottom: 36px;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      margin-bottom: 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .logo-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    .logo-link img {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 6px 14px;
-      background: rgba(16, 185, 129, 0.12);
-      color: var(--accent-green);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.3px;
-      margin-bottom: 20px;
+      letter-spacing: 0.2px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-size: clamp(32px, 5vw, 44px);
+      font-size: clamp(30px, 5vw, 40px);
       font-weight: 800;
-      letter-spacing: -0.8px;
+      letter-spacing: -0.7px;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-body);
       margin-bottom: 12px;
-      background: linear-gradient(135deg, #FFFFFF 30%, #94A3B8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
 
     .meta-bar {
       display: flex;
       justify-content: center;
-      gap: 16px;
+      gap: 10px 14px;
       flex-wrap: wrap;
       color: var(--text-muted);
-      font-size: 14px;
-      margin-top: 8px;
+      font-size: 13.5px;
     }
 
-    .meta-bar span {
-      display: inline-flex;
-      align-items: center;
+    .meta-bar strong {
+      color: var(--text-main);
+      font-weight: 600;
     }
 
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 28px 32px;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      padding: 24px 28px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
     }
 
     .card h2 {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: -0.3px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #FFFFFF;
+      letter-spacing: -0.2px;
+      margin-bottom: 12px;
+      color: var(--text-main);
     }
 
     p {
-      color: #C2C2CD;
-      font-size: 15px;
-      margin-bottom: 14px;
+      color: var(--text-body);
+      font-size: 14.5px;
+      margin-bottom: 12px;
     }
 
     p:last-child {
@@ -119,32 +152,47 @@
     ul {
       list-style: none;
       padding-left: 0;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     li {
       position: relative;
-      padding-left: 22px;
-      margin-bottom: 10px;
+      padding-left: 18px;
+      margin-bottom: 9px;
       font-size: 14.5px;
-      color: #C2C2CD;
+      color: var(--text-body);
+    }
+
+    li:last-child {
+      margin-bottom: 0;
     }
 
     li::before {
-      content: "•";
+      content: "";
       position: absolute;
-      left: 6px;
-      color: var(--accent-sky);
-      font-weight: bold;
-      font-size: 18px;
-      line-height: 1;
+      left: 2px;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-main);
+    }
+
+    code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      border: 1px solid var(--border);
     }
 
     .table-wrapper {
       overflow-x: auto;
-      margin-top: 16px;
-      border-radius: 12px;
-      border: 1px solid var(--card-border);
+      margin-top: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
     }
 
     table {
@@ -155,80 +203,123 @@
     }
 
     th {
-      background: #191920;
-      color: #FFFFFF;
+      background: var(--surface-subtle);
+      color: var(--text-main);
       padding: 12px 16px;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
 
     td {
       padding: 12px 16px;
-      border-top: 1px solid var(--card-border);
-      color: #C2C2CD;
-    }
-
-    td code {
-      background: #1C1C24;
-      padding: 2px 8px;
-      border-radius: 6px;
-      color: var(--accent-sky);
-      font-size: 12.5px;
-      font-family: ui-monospace, monospace;
+      border-top: 1px solid var(--border);
+      color: var(--text-body);
+      vertical-align: top;
     }
 
     .highlight-box {
-      background: rgba(37, 99, 235, 0.08);
-      border: 1px solid rgba(37, 99, 235, 0.25);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       border-radius: 14px;
-      padding: 16px 20px;
-      margin: 16px 0;
+      padding: 14px 18px;
+      margin-top: 12px;
     }
 
     .highlight-box p {
-      color: #DDE7FF;
+      color: #163C7A;
       font-size: 14px;
+      margin: 0;
     }
 
-    footer {
-      text-align: center;
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid var(--card-border);
-      color: var(--text-muted);
-      font-size: 13.5px;
-    }
-
-    footer a {
-      color: var(--accent-sky);
+    a {
+      color: var(--accent);
       text-decoration: none;
       font-weight: 600;
     }
 
-    footer a:hover {
+    a:hover {
       text-decoration: underline;
+    }
+
+    .links-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-link:hover {
+      background: var(--surface-subtle);
+      border-color: #D2D2D8;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 28px 14px 56px;
+      }
+
+      .card {
+        padding: 20px 18px;
+        border-radius: 18px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="badge">
-        <span>●</span> 100% Offline & Private
+      <a class="logo-link" href="https://github.com/Kaifazad/Gallery" target="_blank" rel="noopener noreferrer" aria-label="Gallery Home">
+        <img src="https://raw.githubusercontent.com/Kaifazad/Gallery/main/assets/logo.png" alt="Gallery Logo">
+      </a>
+      <div>
+        <div class="badge">
+          <span>&#9679;</span> 100% Offline &amp; Private
+        </div>
       </div>
       <h1>Privacy Policy</h1>
+      <p class="subtitle">Gallery: Simple &amp; Private</p>
       <div class="meta-bar">
-        <span><strong>App:</strong>&nbsp;Gallery</span>
-        <span>•</span>
         <span><strong>Package:</strong>&nbsp;com.kaifazad.gallery</span>
-        <span>•</span>
+        <span>&bull;</span>
         <span><strong>Developer:</strong>&nbsp;Kaif Azad</span>
-        <span>•</span>
-        <span><strong>Updated:</strong>&nbsp;October 2026</span>
+        <span>&bull;</span>
+        <span><strong>Updated:</strong>&nbsp;December 2026</span>
+      </div>
+      <div class="links-row">
+        <a class="btn-link" href="https://play.google.com/store/apps/details?id=com.kaifazad.gallery" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a class="btn-link" href="https://github.com/Kaifazad/Gallery" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
       </div>
     </header>
 
     <div class="card">
-      <h2>1. Overview & Commitment</h2>
+      <h2>1. Overview &amp; Commitment</h2>
       <p>
         <strong>Gallery</strong> is built from the ground up with a strict privacy-first foundation. We believe that your personal photos, videos, and private moments belong solely to you.
       </p>
@@ -255,17 +346,17 @@
     </div>
 
     <div class="card">
-      <h2>3. Data Collection & Analytics</h2>
+      <h2>3. Data Collection &amp; Analytics</h2>
       <ul>
         <li><strong>Personal Information:</strong> Zero personal information (names, emails, contacts, phone numbers, or accounts) is collected.</li>
         <li><strong>Media Files:</strong> All indexing, thumbnail rendering, and playback occur entirely on-device via Android's local MediaStore.</li>
-        <li><strong>Analytics & Tracking:</strong> Gallery contains <strong>no trackers, no analytics SDKs, and no telemetry</strong> (no Google Analytics, Firebase, or third-party loggers).</li>
+        <li><strong>Analytics &amp; Tracking:</strong> Gallery contains <strong>no trackers, no analytics SDKs, and no telemetry</strong> (no Google Analytics, Firebase, or third-party loggers).</li>
         <li><strong>Advertisements:</strong> The application contains <strong>no ads</strong>.</li>
       </ul>
     </div>
 
     <div class="card">
-      <h2>4. Permissions & On-Device Usage</h2>
+      <h2>4. Permissions &amp; On-Device Usage</h2>
       <p>The app requests only standard Android permissions necessary for local media playback:</p>
       <div class="table-wrapper">
         <table>
@@ -282,7 +373,7 @@
             </tr>
             <tr>
               <td><code>ACCESS_MEDIA_LOCATION</code></td>
-              <td>Enables viewing EXIF geographic coordinates (latitude & longitude) locally in the info viewer. Data never leaves the device.</td>
+              <td>Enables viewing EXIF geographic coordinates (latitude &amp; longitude) locally in the info viewer. Data never leaves the device.</td>
             </tr>
             <tr>
               <td><code>MANAGE_MEDIA</code></td>
@@ -328,18 +419,18 @@
     </div>
 
     <div class="card">
-      <h2>8. Contact & Developer Details</h2>
+      <h2>8. Contact &amp; Developer Details</h2>
       <p>If you have any questions or feedback regarding this policy, feel free to reach out:</p>
       <ul>
         <li><strong>Developer:</strong> Kaif Azad</li>
-        <li><strong>Email:</strong> <a href="mailto:itzkaifazad@gmail.com" style="color: var(--accent-sky);">itzkaifazad@gmail.com</a></li>
-        <li><strong>GitHub:</strong> <a href="https://github.com/Kaifazad/Gallery" target="_blank" style="color: var(--accent-sky);">github.com/Kaifazad/Gallery</a></li>
-        <li><strong>Instagram:</strong> <a href="https://instagram.com/kaif.azad" target="_blank" style="color: var(--accent-sky);">@kaif.azad</a></li>
+        <li><strong>Email:</strong> <a href="mailto:itzkaifazad@gmail.com">itzkaifazad@gmail.com</a></li>
+        <li><strong>GitHub:</strong> <a href="https://github.com/Kaifazad/Gallery" target="_blank" rel="noopener noreferrer">github.com/Kaifazad/Gallery</a></li>
+        <li><strong>Instagram:</strong> <a href="https://instagram.com/kaif.azad" target="_blank" rel="noopener noreferrer">@kaif.azad</a></li>
       </ul>
     </div>
 
     <footer>
-      <p>&copy; 2026 Kaif Azad. All rights reserved. &bull; <a href="https://github.com/Kaifazad/Gallery">Gallery Repository</a></p>
+      <p>&copy; 2026 Kaif Azad. All rights reserved. &bull; <a href="https://github.com/Kaifazad/Gallery" target="_blank" rel="noopener noreferrer">Gallery Repository</a></p>
     </footer>
   </div>
 </body>
